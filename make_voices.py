@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Make the voice lines for Raya's Garden Day (the garden and the dollhouse) with ElevenLabs.
+
+Needs only Python 3 (no extra installs). Your API key is read from the
+ELEVENLABS_API_KEY environment variable and is never written to any file.
+
+  python3 make_voices.py voices          list the voices your account can use
+  python3 make_voices.py sample [WHO]    one test line per character (or just WHO), into samples/
+  python3 make_voices.py all             every line, into audio/ (skips lines already made)
+  python3 make_voices.py redo ID ...     remake chosen lines, e.g. redo raya-003 mama-010
+  python3 make_voices.py redo raya-name  remake every line that says "Raya"
+  python3 make_voices.py redo story      remake every line of one character
+  python3 make_voices.py redo letter-a   remake the spelled words that have the letter A
+  python3 make_voices.py game            put the audio into the game: Rayas-Garden-Day.html
+  python3 make_voices.py count           how many characters are still to make
+
+Options: --model MODEL_ID to try another model, --yes to skip the credit question.
+"""
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+
+# ---------------------------------------------------------------- settings
+# Who speaks with which voice. Use a voice ID, or the exact name of a voice in
+# your account (for example one you made in Voice Design). These five are
+# ElevenLabs default voices, from its Default Voices page.
+VOICES = {
+    'story':   'XrExE9yKIg1WjnnlVkGX',  # Matilda: American, friendly (the narrator and signs)
+    'mama':    'EXAVITQu4vr4xnSDxMaL',  # Sarah: young, soft
+    'baba':    'cjVigY5qzO86Huf0OWal',  # Eric: American, friendly
+    'raya':    'cgSgspJ2msm6clMCkdW9',  # Jessica: young, expressive
+    'joylina': 'FGY2WhTYpPnrIDTdsKH5',  # Laura: young, upbeat
+    # the dollhouse friends
+    'lulu':      'pFZP5JQG7iQjIQuC4Bku',  # Lily: warm, British
+    'bao':       'iP95p4xoKVk53GoZ742B',  # Chris: casual, American
+    'pip':       'bIHbv24MWmeRgasZH58o',  # Will: young, American (played higher, below)
+    'coral':     'Xb7hH8MSUJpSbSDYk0k2',  # Alice: clear, British
+    'sprinkles': 'TX3LPaxmHKxFdv7VOQHJ',  # Liam: young, American (played higher, below)
+}
+# Other default voices: Charlie (Australian) IKne3meq5aSn9XLyUdCD, George (British) JBFqnCBsd6RMkjVDRZzb.
+# Run "python3 make_voices.py voices" to see every voice your account can use.
+
+# Speaking speed for each character: 1.0 is normal, lower is slower.
+# A character who is played higher (PITCH_UP) also plays faster, so they get a lower speed here to even it out.
+SPEED = {'story': 0.9, 'mama': 1.0, 'baba': 1.0, 'raya': 1.0, 'joylina': 0.85,
+         'lulu': 0.89, 'bao': 0.95, 'pip': 0.79, 'coral': 0.89, 'sprinkles': 0.84}
+
+# ElevenLabs has no pitch setting, so the game plays these characters' clips a
+# little faster, which also makes them higher. 3 semitones = about 19% faster.
+# Change it and run "python3 make_voices.py game" again; no credits needed.
+PITCH_UP = {'joylina': 3, 'lulu': 2, 'pip': 4, 'coral': 2, 'sprinkles': 3}
+
+# eleven_multilingual_v2 is ElevenLabs' default and steadiest model.
+# eleven_v4 is its newest and most expressive, at the same price per character.
+# eleven_flash_v2_5 costs half as much per character, with plainer voices.
+MODEL = 'eleven_multilingual_v2'
+
+# How "Raya" is spelled for the voice, so it comes out "Rai-a" (rhymes with eye).
+# If a sample still says "Ray-a", try 'Rye-ya' or 'Rai-a', then: redo raya-name
+RAYA_SAY = 'Rye-uh'
+
+OUTPUT_FORMAT = 'mp3_44100_128'   # standard MP3, allowed on the free plan
+# ------------------------------------------------------------------------
+
+API = os.environ.get('ELEVENLABS_BASE_URL', 'https://api.elevenlabs.io')
+HERE = os.path.dirname(os.path.abspath(__file__))
+SAMPLE_IDS = ['story-005', 'mama-048', 'baba-085', 'raya-007', 'joylina-131']  # each says Raya or is a full sentence
+SAMPLE_TEXT = {'lulu': 'Welcome to the dollhouse!', 'bao': 'I love to paint.', 'pip': 'I have lots of toys.',
+               'coral': 'I am swimming in my pool.', 'sprinkles': 'I am baking yummy treats.'}
+
+
+class OutOfCredits(Exception):
+    pass
+
+
+def key():
+    k = os.environ.get('ELEVENLABS_API_KEY', '').strip()
+    if not k:
+        sys.exit('Set your key first (it stays in this terminal only):\n'
+                 '  macOS/Linux:  export ELEVENLABS_API_KEY=your_key_here\n'
+                 '  Windows:      set ELEVENLABS_API_KEY=your_key_here')
+    return k
+
+
+def call(method, path, body=None, query=None, tries=5):
+    url = API + path + ('?' + urllib.parse.urlencode(query) if query else '')
+    data = json.dumps(body).encode() if body is not None else None
+    for attempt in range(tries):
+        req = urllib.request.Request(url, data=data, method=method, headers={
+            'xi-api-key': key(), 'Content-Type': 'application/json', 'Accept': '*/*'})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode('utf-8', 'replace')[:400]
+            if e.code == 401 and 'quota' in detail.lower():
+                raise OutOfCredits(detail)
+            if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
+                wait = 5 * (attempt + 1)
+                print(f'  busy ({e.code}), waiting {wait}s...')
+                time.sleep(wait)
+                continue
+            sys.exit(f'ElevenLabs said {e.code}: {detail}')
+        except urllib.error.URLError as e:
+            if attempt < tries - 1:
+                time.sleep(5)
+                continue
+            sys.exit(f'Could not reach ElevenLabs: {e.reason}\n'
+                     '(On a Mac with Python from python.org, run "Install Certificates.command" once.)')
+
+
+def load_lines():
+    with open(os.path.join(HERE, 'lines.json'), encoding='utf-8') as f:
+        lines = json.load(f)
+    for ln in lines:
+        ln['say'] = ln['say'].replace('Raya', RAYA_SAY)
+    return lines
+
+
+def all_voices():
+    voices, token = [], None
+    while True:
+        q = {'page_size': 100}
+        if token:
+            q['next_page_token'] = token
+        page = json.loads(call('GET', '/v2/voices', query=q))
+        voices += page.get('voices', [])
+        token = page.get('next_page_token')
+        if not page.get('has_more') or not token:
+            return voices
+
+
+def resolve_voices():
+    ids = {}
+    looks_like_id = lambda v: len(v) == 20 and v.isalnum()
+    by_name = None
+    for who, v in VOICES.items():
+        if looks_like_id(v):
+            ids[who] = v
+            continue
+        if by_name is None:
+            by_name = {x['name'].lower(): x['voice_id'] for x in all_voices()}
+        if v.lower() not in by_name:
+            sys.exit(f'No voice named "{v}" for {who}. Run: python3 make_voices.py voices')
+        ids[who] = by_name[v.lower()]
+    return ids
+
+
+def credits_left():
+    try:
+        s = json.loads(call('GET', '/v1/user/subscription'))
+        return s['character_limit'] - s['character_count']
+    except (SystemExit, Exception):
+        return None  # some keys can't read usage; carry on without the check
+
+
+def make(line, voice_id, model, folder):
+    path = os.path.join(folder, line['id'] + '.mp3')
+    audio = call('POST', '/v1/text-to-speech/' + voice_id,
+                 body=dict({'text': line['say'], 'model_id': model},
+                           **({'voice_settings': {'speed': SPEED[line['voice']]}}
+                              if SPEED.get(line['voice'], 1.0) != 1.0 else {})),
+                 query={'output_format': OUTPUT_FORMAT})
+    tmp = path + '.part'
+    with open(tmp, 'wb') as f:
+        f.write(audio)
+    os.replace(tmp, path)  # a file only counts as made once it's complete
+
+
+def run(lines, folder, model, ask=True, redo=False):
+    os.makedirs(folder, exist_ok=True)
+    todo = lines if redo else [ln for ln in lines if not os.path.exists(os.path.join(folder, ln['id'] + '.mp3'))]
+    if not todo:
+        print(f'All {len(lines)} lines are already in {os.path.basename(folder)}/. Nothing to do.')
+        return
+    need = sum(len(ln['say']) for ln in todo)
+    left = credits_left()
+    print(f'{len(todo)} lines to make ({need:,} characters) with {model}.')
+    if left is not None:
+        print(f'Your account has {left:,} characters left this month.')
+        if need > left:
+            print('That is not enough for all of them. It will make what it can and stop;\n'
+                  'run the same command again after your credits refresh.')
+    if ask and sys.stdin.isatty() and input('Go ahead? [y/N] ').strip().lower() != 'y':
+        return
+    ids = resolve_voices()
+    done = 0
+    try:
+        for ln in todo:
+            make(ln, ids[ln['voice']], model, folder)
+            done += 1
+            print(f'  {ln["id"]}  {ln["say"]}')
+    except OutOfCredits:
+        print('\nOut of credits for now. Everything made so far is saved.')
+    except KeyboardInterrupt:
+        print('\nStopped. Everything made so far is saved.')
+    left_over = len(todo) - done
+    print(f'\nMade {done} lines.' + (f' {left_over} still to make; run the same command again later.'
+                                     if left_over else ' All done!'))
+
+
+def build_game(lines):
+    import base64
+    tpl_path = os.path.join(HERE, 'game-template.html')
+    with open(tpl_path, encoding='utf-8') as f:
+        html = f.read()
+    a, b = '/*VOICE_DATA*/', '/*END_VOICE_DATA*/'
+    i, j = html.index(a) + len(a), html.index(b)
+    clips = json.loads(html[i:j])
+    rates, made, missing = {}, 0, []
+    for ln in lines:
+        p = os.path.join(HERE, 'audio', ln['id'] + '.mp3')
+        if not (os.path.exists(p) and os.path.getsize(p) > 1000):
+            missing.append(ln['id'])  # keeps the game's earlier voice for this line
+            continue
+        key = ln['voice'] + '|' + ln['text']
+        with open(p, 'rb') as f:
+            clips[key] = base64.b64encode(f.read()).decode()
+        if PITCH_UP.get(ln['voice']):
+            rates[key] = round(2 ** (PITCH_UP[ln['voice']] / 12), 4)
+        made += 1
+    html = html[:i] + json.dumps(clips, separators=(',', ':')).replace('</', '<\\/') + html[j:]
+    r = '/*VOICE_RATE*/{}/*END_VOICE_RATE*/'
+    if r in html:
+        html = html.replace(r, '/*VOICE_RATE*/' + json.dumps(rates, separators=(',', ':')) + '/*END_VOICE_RATE*/')
+    out = os.path.join(HERE, 'Rayas-Garden-Day.html')
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(html)
+    print(f'Put {made} ElevenLabs lines into the game ({len(html) / 1e6:.1f} MB).')
+    if missing:
+        print(f'{len(missing)} lines have no new audio yet and keep their old voice.')
+    print('Open Rayas-Garden-Day.html in your browser. It works with no internet.')
+
+
+def main():
+    args = sys.argv[1:]
+    model, ask = MODEL, True
+    if '--model' in args:
+        i = args.index('--model'); model = args[i + 1]; del args[i:i + 2]
+    if '--yes' in args:
+        args.remove('--yes'); ask = False
+    cmd = args[0] if args else ''
+    if cmd in ('voices', 'sample', 'all', 'redo'):
+        key()
+    lines = load_lines()
+
+    if cmd == 'game':
+        build_game(lines)
+    elif cmd == 'count':
+        todo = [ln for ln in lines if not os.path.exists(os.path.join(HERE, 'audio', ln['id'] + '.mp3'))]
+        by = {}
+        for ln in todo:
+            by[ln['voice']] = by.get(ln['voice'], 0) + len(ln['say'])
+        print(f'{len(todo)} lines still to make, {sum(by.values()):,} characters.')
+        for w, n in by.items():
+            print(f'  {w:<10} {n:,}')
+    elif cmd == 'voices':
+        for v in sorted(all_voices(), key=lambda x: x['name'].lower()):
+            lab = v.get('labels') or {}
+            desc = ', '.join(str(lab[k]) for k in ('gender', 'age', 'accent', 'descriptive', 'description') if lab.get(k))
+            print(f'{v["voice_id"]}  {v["name"]:<28} {desc}')
+    elif cmd == 'sample':  # always remakes, so you can try new settings
+        who = args[1:] or list(VOICES)
+        pick = [ln for ln in lines if ln['id'] in SAMPLE_IDS and ln['voice'] in who]
+        for w in who:  # characters with no set sample line use their greeting
+            if not any(ln['voice'] == w for ln in pick):
+                pick += [ln for ln in lines if ln['voice'] == w and ln['text'] == SAMPLE_TEXT.get(w)][:1] \
+                        or [ln for ln in lines if ln['voice'] == w][:1]
+        run(pick, os.path.join(HERE, 'samples', model), model, ask, redo=True)
+        print('Listen in the samples folder. Change VOICES, MODEL or RAYA_SAY at the top and run sample again.')
+    elif cmd == 'all':
+        run(lines, os.path.join(HERE, 'audio'), model, ask)
+    elif cmd == 'redo' and len(args) > 1:
+        wanted = args[1:]
+        # each word can be a line id (raya-007), a character (story), raya-name
+        # (every line that says Raya) or letter-a (spelled words with the letter A)
+        known = {ln['id'] for ln in lines}
+        bad = [w for w in wanted if w not in known and w not in VOICES and w not in ('raya-name', 'letter-a')]
+        if bad:
+            sys.exit('Unknown line id: ' + ', '.join(bad) + ' (ids are in lines.json)')
+        pick = [ln for ln in lines if ln['id'] in wanted or ln['voice'] in wanted
+                or ('raya-name' in wanted and 'Raya' in ln['text'])
+                or (ln.get('fix') in wanted)]
+        run(pick, os.path.join(HERE, 'audio'), model, ask, redo=True)  # old file is replaced only once the new one arrives
+    else:
+        print(__doc__)
+
+
+if __name__ == '__main__':
+    main()
