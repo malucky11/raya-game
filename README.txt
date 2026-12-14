@@ -1,15 +1,16 @@
 Raya's Garden Day: voices kit for ElevenLabs
 =============================================
 
-This folder makes all 904 spoken lines of the game (the garden and the
+This folder makes all 985 spoken lines of the game (the garden and the
 dollhouse) with ElevenLabs, using your own account. It needs only Python 3, with nothing to install. Your API key stays in
 your terminal; the script never saves it anywhere.
 
-All 904 lines come to about 15,600 characters. If you already made the
-garden lines, "all" makes only the new ones (the dollhouse, plus Joylina's
-"minus" lines), about 7,400 characters; "python3 make_voices.py count" shows
-exactly what is left. The free plan gives 10,000 credits a month. If credits run
-out, the script stops, keeps everything it made, and carries on next time.
+985 lines come to about 18,000 characters. If you already made the original
+904 lines, "all" makes only the 81 new ones (the two new dollhouse friends and
+the swimming, painting, baking and dance-party fun), about 2,500 characters; "python3
+make_voices.py count" shows exactly what is left. The free plan gives 10,000
+credits a month. If credits run out, the script stops, keeps everything it
+made, and carries on next time.
 
 Steps
 -----
@@ -19,7 +20,7 @@ Steps
      Windows:        set ELEVENLABS_API_KEY=your_key_here
 3. Try one line per character first (about 140 characters):
      python3 make_voices.py sample
-   Listen to the files in the samples folder. Check that "Raya" sounds like "Rai-a".
+   Listen to the files in the samples folder. Check that "Raya" sounds like "Rye-uh" with no pause in the middle.
    "sample story" remakes just the narrator's test line (about 40 characters).
 4. Not happy with a voice? Open make_voices.py and change the top settings:
      VOICES    a voice ID or voice name for each character
@@ -28,9 +29,9 @@ Steps
      MODEL     eleven_multilingual_v2 by default; eleven_v4 is newer and
                more expressive at the same price
      SPEED     speaking speed per character (narrator now 0.9, a bit slower)
-     RAYA_SAY  how "Raya" is spelled for the voice (now "Rye-uh")
+     RAYA_SAY  how "Raya" is spelled for the voice (now "Raiya", with no pause)
      PITCH_UP  how much higher a character is played (Joylina, Pip, Sprinkles,
-               Lulu, Coral); changing it needs no remaking, only step 7
+               Lulu, Coral, Fairy, Pillow); changing it needs no remaking, only step 7
    Then run sample again.
 5. Make every line:
      python3 make_voices.py all
@@ -43,7 +44,9 @@ Steps
      python3 make_voices.py redo letter-a
    or every line that says Raya's name:
      python3 make_voices.py redo raya-name
-   You can put several on one line: redo raya-name letter-a
+   or every line whose old audio says different words:
+     python3 make_voices.py redo stale
+   You can put several on one line: redo raya-name stale letter-a
 
 Putting the voices into the game
 --------------------------------
@@ -51,15 +54,19 @@ Putting the voices into the game
      python3 make_voices.py game
    This writes Rayas-Garden-Day.html in this folder, with all your new audio
    inside it. Open it in a browser; it works with no internet. No key needed.
-   Any line you haven't made yet keeps its old voice.
+   Any line you haven't made yet uses the computer voice.
+   The script also keeps audio_texts.json, a note of which words each recording
+   says, so an old clip with a removed name is never played by mistake.
    Some characters' clips play a little faster, which makes them higher and
    younger (Joylina about 19% faster). To change that, edit PITCH_UP at the top
    of make_voices.py (in semitones, 0 turns it off) and run "game" again.
-
-Renaming the dollhouse friends
-------------------------------
-Their names are in Rayas-Garden-Day.html (search for "Dollhouse friends").
-A renamed friend's name shows in the game, but lines that say the old name are
-spoken by the computer voice until they are remade.
 8. If you'd like Claude to publish it or keep improving it, attach
    Rayas-Garden-Day.html in the chat. Nothing needs to be sent back otherwise.
+
+Dollhouse friends' names
+------------------------
+The dollhouse friends no longer show or say their names. Their speech bubbles
+use a picture badge instead (🧸 🎨 🐱 🐠 🧁 🧚 🌈). Old audio that still says an
+old name is never played; the game uses the computer voice for those lines.
+Run "python3 make_voices.py redo stale" with your key to remake them in their
+own voices.

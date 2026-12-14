@@ -22,6 +22,7 @@
   .tb-btn { font:inherit; font-size:15px; padding:5px 11px; border-radius:12px; border:2px solid var(--line);
     background:#fffaf0; color:var(--ink); cursor:pointer; }
   .tb-btn:hover { background:#fff; }
+  .tb-btn.on { background:#ffe6a8; border-color:#e0b45c; box-shadow:0 0 0 3px rgba(255,214,120,.4); }
   #wrap { position:relative; width:min(960px, calc(100vw - 16px), calc((100vh - 110px) * 1.4286));
     aspect-ratio: 640 / 448; }
   body.touch #wrap { width:min(960px, calc(100vw - 16px), calc((100vh - 250px) * 1.4286)); }
@@ -105,6 +106,57 @@
   #btnA { width:120px; height:120px; border-radius:50%; font-size:24px; font-weight:bold; border:4px solid #9fcb9c;
     background:#d9f0d6; color:var(--ink); touch-action:none; }
   #help { margin-top:8px; font-size:15px; opacity:.75; text-align:center; }
+
+  /* Painting, baking and copy-the-moves mini-games */
+  #paint, #bake, #simon { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
+    border:3px solid var(--line); border-radius:20px; padding:.6em .8em; display:flex; flex-direction:column;
+    gap:.45em; overflow:auto; font-size:clamp(13px, 1.8vw, 17px); }
+  .mini-head { display:flex; align-items:center; justify-content:space-between; gap:.5em; flex-wrap:wrap; }
+  .mini-head b { font-size:1.2em; }
+  .mini-btn { font:inherit; font-weight:bold; padding:.25em .8em; border-radius:12px; border:2px solid var(--line);
+    background:#fff; color:var(--ink); cursor:pointer; }
+  .mini-btn.good { border-color:#9fcb9c; background:#d9f0d6; }
+  .mini-btn.on { border-color:#6a9a6a; background:#d9f0d6; }
+  #paint-tools { display:flex; gap:.4em; align-items:center; flex-wrap:wrap; }
+  .sw2 { width:2.1em; height:2.1em; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 2px var(--line);
+    cursor:pointer; padding:0; }
+  .sw2.on { box-shadow:0 0 0 3px #6a9a6a; }
+  #paint-area { flex:1; min-height:170px; display:flex; justify-content:center; align-items:center; }
+  #paint-canvas { width:100%; max-width:660px; height:auto; max-height:52vh; aspect-ratio:16/9; background:#fffdf7;
+    border:3px solid #e4d3b8; border-radius:14px; touch-action:none; cursor:crosshair; }
+  #paint-msg, #bake-msg, #simon-msg { min-height:1.4em; }
+  #bake-steps { display:flex; gap:.5em; align-items:center; justify-content:center; flex-wrap:wrap;
+    font-size:clamp(24px, 4.5vw, 44px); min-height:1.6em; }
+  .bake-chip { padding:.1em .35em; border-radius:14px; border:3px solid transparent; opacity:.35; }
+  .bake-chip.on { opacity:1; border-color:#9fcb9c; background:#eef9eb; }
+  #bake-ingredients { display:flex; gap:.6em; justify-content:center; flex-wrap:wrap; }
+  .bake-ing { font:inherit; font-size:clamp(26px, 5vw, 50px); min-width:2.4em; padding:.15em .45em; border-radius:18px;
+    border:4px solid var(--line); background:#fff; cursor:pointer; }
+  .bake-ing.on { background:#d9f0d6; border-color:#7cb67c; }
+  .bake-ing.bad { animation: shake .3s; }
+  @keyframes shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+  #bake-bowl { font-size:clamp(52px, 10vw, 96px); text-align:center; cursor:pointer; user-select:none;
+    -webkit-user-select:none; transition:transform .1s; }
+  #bake-bowl:active { transform:scale(.94); }
+  #bake-bowl .spoon { display:inline-block; font-size:.48em; vertical-align:middle; margin-left:-.2em; }
+  #bake-cake { position:relative; width:min(320px, 84%); aspect-ratio:5/4; margin:0 auto; cursor:pointer;
+    filter:drop-shadow(0 6px 4px rgba(120,80,90,.16)); touch-action:manipulation; }
+  .cake-art { width:100%; height:100%; display:block; pointer-events:none; }
+  .deco { position:absolute; z-index:2; font-size:20px; transform:translate(-50%,-50%); pointer-events:none;
+    filter:drop-shadow(0 1px 1px rgba(90,60,60,.25)); }
+  .opt.social { font-size:clamp(13px, 2vw, 20px); font-weight:normal; min-width:0; padding:.45em .8em;
+    text-align:left; max-width:32em; line-height:1.25; }
+  #simon-seq { display:flex; gap:.5em; justify-content:center; align-items:center; flex-wrap:wrap; min-height:4.2em; }
+  .simon-card { font-size:clamp(28px, 7vw, 60px); width:1.45em; height:1.45em; display:grid; place-items:center;
+    border-radius:18px; border:4px solid var(--line); background:#fff; opacity:.22; transform:scale(.9);
+    transition:all .15s; }
+  .simon-card.on { opacity:1; transform:scale(1); border-color:#b39ae0; background:#efe8ff; box-shadow:0 0 0 3px #e4d8ff; }
+  .simon-card.done { opacity:1; transform:scale(1); border-color:#9fcb9c; background:#eef9eb; }
+  .simon-card.seen { opacity:1; transform:scale(1); }
+  #simon-pads { display:grid; grid-template-columns:repeat(3, minmax(48px, 4.7em));
+    grid-template-rows:repeat(3, minmax(48px, 4.7em)); gap:.3em; justify-content:center; }
+  .simon-pad { font:inherit; font-size:clamp(22px, 4vw, 34px); border-radius:14px; border:3px solid var(--line);
+    background:#fffaf0; color:var(--ink); cursor:pointer; touch-action:none; }
 </style>
 </head>
 <body>
@@ -117,6 +169,8 @@
   <div class="btns">
     <button class="tb-btn" id="btnLevel">Level: Easy</button>
     <button class="tb-btn" id="btnVoice">🔊 Voice on</button>
+    <button class="tb-btn" id="btnMusic">🎵 Music on</button>
+    <button class="tb-btn" id="btnDance">💃 Dance party</button>
     <button class="tb-btn" id="btnLooks">👕 Family look</button>
     <button class="tb-btn" id="btnNewDay">🌅 New day</button>
   </div>
@@ -143,9 +197,61 @@
       <div id="lk-rows"></div>
     </div>
   </div>
+  <div id="paint" class="hidden">
+    <div class="mini-head"><b>🎨 Paint a picture</b><div><button id="paint-done" class="mini-btn good">Done ✓</button></div></div>
+    <div id="paint-tools"></div>
+    <div id="paint-area"><canvas id="paint-canvas" width="640" height="360"></canvas></div>
+    <div id="paint-msg">Draw with your finger or mouse.</div>
+  </div>
+  <div id="bake" class="hidden">
+    <div class="mini-head"><b>🧁 Bake a cake</b><button id="bake-done" class="mini-btn good">Done ✓</button></div>
+    <div id="bake-steps"></div>
+    <div id="bake-ingredients"></div>
+    <div id="bake-bowl" class="hidden">🥣<span class="spoon">🥄</span></div>
+    <div id="bake-cake" class="hidden" aria-label="A layered cake to decorate">
+      <svg class="cake-art" viewBox="0 0 200 160" aria-hidden="true">
+        <ellipse cx="100" cy="150" rx="90" ry="9" fill="#e9e3f4"/>
+        <ellipse cx="100" cy="148" rx="82" ry="7" fill="#dcd4ec"/>
+        <rect x="18" y="92" width="164" height="52" rx="13" fill="#f6c3d6"/>
+        <rect x="18" y="92" width="164" height="18" rx="9" fill="#fff6fa"/>
+        <g fill="#fff6fa">
+          <circle cx="30" cy="110" r="8"/><circle cx="50" cy="110" r="8"/><circle cx="70" cy="110" r="8"/>
+          <circle cx="90" cy="110" r="8"/><circle cx="110" cy="110" r="8"/><circle cx="130" cy="110" r="8"/>
+          <circle cx="150" cy="110" r="8"/><circle cx="170" cy="110" r="8"/>
+        </g>
+        <rect x="42" y="58" width="116" height="38" rx="11" fill="#fbe1c9"/>
+        <rect x="42" y="58" width="116" height="15" rx="8" fill="#fffaf2"/>
+        <g fill="#fffaf2">
+          <circle cx="54" cy="73" r="7"/><circle cx="72" cy="73" r="7"/><circle cx="90" cy="73" r="7"/>
+          <circle cx="108" cy="73" r="7"/><circle cx="126" cy="73" r="7"/><circle cx="144" cy="73" r="7"/>
+        </g>
+        <rect x="64" y="28" width="72" height="32" rx="9" fill="#f6c3d6"/>
+        <rect x="64" y="28" width="72" height="13" rx="7" fill="#fff6fa"/>
+        <g fill="#fff6fa">
+          <circle cx="76" cy="41" r="6"/><circle cx="92" cy="41" r="6"/>
+          <circle cx="108" cy="41" r="6"/><circle cx="124" cy="41" r="6"/>
+        </g>
+        <path d="M100 20 q5 -9 13 -11" fill="none" stroke="#5f8f54" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="100" cy="25" r="7.5" fill="#e05a67"/>
+        <circle cx="97.5" cy="22.5" r="2.2" fill="#ff9aa5" opacity=".85"/>
+        <ellipse cx="52" cy="104" rx="6" ry="3" fill="#fff" opacity=".25"/>
+      </svg>
+    </div>
+    <div id="bake-msg"></div>
+  </div>
+  <div id="simon" class="hidden">
+    <div class="mini-head"><b>🌈 Copy the moves</b><div><button id="simon-hear" class="mini-btn">🔊 Hear it</button><button id="simon-done" class="mini-btn">Done ✓</button></div></div>
+    <div id="simon-seq"></div>
+    <div id="simon-pads">
+      <span></span><button class="simon-pad" data-dir="up">▲</button><span></span>
+      <button class="simon-pad" data-dir="left">◀</button><span></span><button class="simon-pad" data-dir="right">▶</button>
+      <span></span><button class="simon-pad" data-dir="down">▼</button><span></span>
+    </div>
+    <div id="simon-msg"></div>
+  </div>
   <div id="intro">
     <h1>🌼 Raya's Garden Day 🌼</h1>
-    <p>Help Mama, Baba and Joylina on a sunny day, then visit the little dollhouse.</p>
+    <p>Help Mama, Baba and Joylina on a sunny day, then visit the dollhouse to swim, paint and bake.</p>
     <p id="intro-keys">Arrow keys to walk. Space to talk, read signs, or hop.</p>
     <button id="btnStart">Start ▶</button>
   </div>
@@ -190,14 +296,15 @@ const MAP = [
 const SOLID = new Set(['X', 'H', 'K', 'Z', 'T', 'A', 'W']);
 
 // The dollhouse: x frame, w wall, k kitchen floor, c counter, q table, o wood floor, e easel,
-// y shelf, p play rug, r round rug, s sofa, t bath tiles, W bath pool, m door mat
+// y shelf, p play rug, r round rug, s sofa, t bath tiles, W bath pool, m door mat,
+// g indoor garden grass, j indoor garden flowers
 const HOUSE_MAP = [
   "xxxxxxxxxxxxxxxxxxxx",
   "xwwwwwwwwwwwwwwwwwwx",
   "xcccckkkkwoeoooooyyx",
-  "xkkkkkkkkoooooooooox",
-  "xkkqqkkkkwooooooooox",
-  "xkkkkkkkkwooooooooox",
+  "xkkkkkkkkoooooggjggx",
+  "xkkqqkkkkwooooggjggx",
+  "xkkkkkkkkwooooggjggx",
   "xwwwkwwwwwwwwwowwwwx",
   "xmooooooooooooooooox",
   "xpppppwoooooowtttttx",
@@ -207,7 +314,7 @@ const HOUSE_MAP = [
   "xyypppwossssowtttttx",
   "xxxxxxxxxxxxxxxxxxxx",
 ];
-const HOUSE_SOLID = new Set(['x', 'w', 'c', 'q', 'e', 'y', 's', 'W']);
+const HOUSE_SOLID = new Set(['x', 'w', 'c', 'q', 'e', 'y', 's']); // W is water: Raya can swim there
 let curMap = MAP, curSolid = SOLID;
 const tileAt = (x, y) => (y < 0 || y >= ROWS || x < 0 || x >= COLS) ? 'X' : curMap[y][x];
 
@@ -221,8 +328,12 @@ const el = {
   dialog: $('dialog'), dlgName: $('dlg-name'), dlgText: $('dlg-text'), dlgNext: $('dlg-next'),
   puzzle: $('puzzle'), pzWho: $('pz-who'), pzQ: $('pz-q'), pzPic: $('pz-pic'), pzOpts: $('pz-opts'),
   pzMsg: $('pz-msg'), pzHear: $('pz-hear'), intro: $('intro'), stars: $('stars'),
-  btnLevel: $('btnLevel'), btnVoice: $('btnVoice'), btnNewDay: $('btnNewDay'), btnStart: $('btnStart'),
+  btnLevel: $('btnLevel'), btnVoice: $('btnVoice'), btnMusic: $('btnMusic'), btnDance: $('btnDance'), btnNewDay: $('btnNewDay'), btnStart: $('btnStart'),
   touch: $('touch'), btnA: $('btnA'), help: $('help'), introKeys: $('intro-keys'),
+  paint: $('paint'), paintDone: $('paint-done'), paintTools: $('paint-tools'), paintCanvas: $('paint-canvas'),
+  paintMsg: $('paint-msg'), bake: $('bake'), bakeDone: $('bake-done'), bakeSteps: $('bake-steps'),
+  bakeIngredients: $('bake-ingredients'), bakeBowl: $('bake-bowl'), bakeCake: $('bake-cake'), bakeMsg: $('bake-msg'),
+  simon: $('simon'), simonHear: $('simon-hear'), simonDone: $('simon-done'), simonSeq: $('simon-seq'), simonMsg: $('simon-msg'),
 };
 
 /* ---------- Saved settings ---------- */
@@ -231,12 +342,14 @@ const saved = (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) |
 const state = {
   level: saved.level === 2 ? 2 : 1,
   voice: saved.voice !== false,
+  music: saved.music !== false,
   stars: Number(saved.stars) || 0,
 };
+const dance = { on: false, heartT: 0 };
 function save() {
   const looks = {};
   for (const id in DEFAULT_LOOK) { looks[id] = {}; LOOK_KEYS.forEach(k => looks[id][k] = LOOK[id][k]); }
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, voice: state.voice, stars: state.stars, looks })); } catch (e) {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, voice: state.voice, music: state.music, stars: state.stars, looks })); } catch (e) {}
 }
 
 /* ---------- Helpers ---------- */
@@ -258,8 +371,10 @@ const stripEmoji = s => s.replace(/[\p{Extended_Pictographic}️‍]/gu, '').rep
 /* ---------- Gentle sounds and read-aloud ---------- */
 let actx = null;
 function initAudio() {
-  if (actx) return;
-  try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+  if (!actx) {
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+  }
+  if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
 }
 function tone(freq, start, dur, vol) {
   if (!actx) return;
@@ -278,11 +393,62 @@ const chime = () => { tone(523.25, 0, .6, .07); tone(659.25, .14, .6, .07); tone
 const softNo = () => { tone(392, 0, .4, .04); tone(349.23, .16, .5, .04); };
 const pop = () => tone(660, 0, .15, .03);
 
+/* Soft water, brush and page sounds, plus a light background tune. */
+let noiseBuffer = null;
+function noiseBurst(dur = .3, vol = .04, freq = 900, q = .9, type = 'bandpass') {
+  if (!actx) return;
+  try {
+    if (!noiseBuffer) {
+      const len = Math.floor(actx.sampleRate * 1.2);
+      noiseBuffer = actx.createBuffer(1, len, actx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    const src = actx.createBufferSource(), filter = actx.createBiquadFilter(), gn = actx.createGain();
+    src.buffer = noiseBuffer; src.loop = true;
+    filter.type = type; filter.frequency.value = freq; filter.Q.value = q;
+    const t0 = actx.currentTime;
+    gn.gain.setValueAtTime(0, t0);
+    gn.gain.linearRampToValueAtTime(vol, t0 + .025);
+    gn.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    src.connect(filter); filter.connect(gn); gn.connect(actx.destination);
+    src.start(t0); src.stop(t0 + dur + .05);
+  } catch (e) {}
+}
+function splash(vol = .08) {
+  noiseBurst(.42, vol, 1350, .8);
+  noiseBurst(.22, vol * .55, 520, .7, 'lowpass');
+  tone(180, 0, .18, vol * .7);
+  tone(260, .05, .22, vol * .45);
+}
+const waterSwish = () => noiseBurst(.22, .016, 1700, 1.2);
+const brushStroke = () => noiseBurst(.07, .011, 2600, .8);
+const whoosh = () => noiseBurst(.55, .022, 700, .8);
+
+const MUSIC_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.00, 783.99];
+const MUSIC_CHORDS = [[130.81, 164.81, 196.00], [110.00, 130.81, 164.81], [87.31, 110.00, 130.81], [98.00, 123.47, 146.83]];
+let musicT = 0, musicStep = 0;
+function musicTick(dt) {
+  if (!state.music || !actx || !started) return;
+  musicT -= dt;
+  if (musicT > 0) return;
+  const f = MUSIC_NOTES[musicStep % MUSIC_NOTES.length];
+  tone(f, 0, 1.75, .012);
+  if (musicStep % 2 === 1) tone(f * 2, .2, .95, .0045);
+  if (musicStep % 8 === 0) {
+    const chord = MUSIC_CHORDS[(musicStep / 8) % MUSIC_CHORDS.length];
+    chord.forEach((cf, i) => tone(cf, i * .05, 4.2, .009));
+  }
+  if (musicStep % 16 === 8) tone(1046.50, .4, 1.4, .004);
+  musicStep++;
+  musicT = 1.85 + (musicStep % 3) * .12;
+}
+
 // Recorded voices: clips are keyed "voice|sentence" and bundled into this file, so they play offline.
 const CLIPS = /*VOICE_DATA*/{}/*END_VOICE_DATA*/;
 const CLIP_RATE = /*VOICE_RATE*/{}/*END_VOICE_RATE*/; // playback speed per clip; above 1 also raises the pitch
 const VOICE_OF = { mama: 'mama', baba: 'baba', joylina: 'joylina', raya: 'raya', sign: 'story', story: 'story',
-  lulu: 'lulu', bao: 'bao', pip: 'pip', coral: 'coral', sprinkles: 'sprinkles' };
+  lulu: 'lulu', bao: 'bao', pip: 'pip', coral: 'coral', sprinkles: 'sprinkles', fairy: 'fairy', pillow: 'pillow' };
 const splitSay = s => (stripEmoji(s).match(/[^.!?]+(?:[.!?]+|$)/g) || []).map(x => x.trim()).filter(Boolean);
 const bufCache = new Map();
 let playing = [], speakToken = 0;
@@ -340,12 +506,14 @@ const WHO = {
   baba:    { name: 'Baba',    color: '#5b85b3' },
   joylina: { name: 'Joylina', color: '#d47fb0' },
   raya:    { name: 'Raya',    color: '#8b6cc4' },
-  // Dollhouse friends. To rename one, change the name here.
-  lulu:      { name: 'Lulu',      color: '#d9a23c' },
-  bao:       { name: 'Bao',       color: '#6f7f8f' },  // a white cat who paints
-  pip:       { name: 'Pip',       color: '#4f86c6' },
-  coral:     { name: 'Coral',     color: '#3fa58f' },
-  sprinkles: { name: 'Sprinkles', color: '#c77aa8' },
+  // Dollhouse friends have no names in the game. The icon is their speech-bubble badge.
+  lulu:      { name: 'Lulu',      color: '#d9a23c', anon: true, icon: '🧸' },
+  bao:       { name: 'Bao',       color: '#6f7f8f', anon: true, icon: '🎨' },  // a white cat who paints
+  pip:       { name: 'Pip',       color: '#4f86c6', anon: true, icon: '🐱' },
+  coral:     { name: 'Coral',     color: '#3fa58f', anon: true, icon: '🐠' },
+  sprinkles: { name: 'Sprinkles', color: '#c77aa8', anon: true, icon: '🧁' },
+  fairy:     { name: 'Fairy',     color: '#e88ab8', anon: true, icon: '🧚' },  // pink cat fairy in the garden room
+  pillow:    { name: 'Pillow',    color: '#b39ae0', anon: true, icon: '🌈' },  // long rainbow pillow cat in the bedroom
   sign:    { name: 'Sign',    color: '#a08660' },
   story:   { name: '☀️',      color: '#d0a44a' },
 };
@@ -389,11 +557,13 @@ const gardenNpcs = [
 const LULU_LOOK = { skin: '#e3b48e', hair: '#1c1714', style: 'bun', shirt: '#f6d48b', pants: '#9fd3c7', dress: false,
   glasses: false, beard: false, bow: false, size: .86, phase: 4.2 };
 const houseNpcs = [
-  { id: 'lulu',      kind: 'npc', home: [10, 8], homeDir: 'down', picnic: [10, 11], picnicDir: 'up',    helped: false, met: false },
+  { id: 'lulu',      kind: 'npc', home: [4, 10], homeDir: 'down', picnic: [10, 11], picnicDir: 'up',    helped: false, met: false },
   { id: 'bao',       kind: 'npc', home: [13, 3], homeDir: 'down', picnic: [11, 10], picnicDir: 'left',  helped: false, met: false },
   { id: 'pip',       kind: 'npc', home: [3, 9],  homeDir: 'down', picnic: [9, 9],   picnicDir: 'down',  helped: false, met: false },
   { id: 'coral',     kind: 'npc', home: [15, 9], homeDir: 'up',   picnic: [15, 9],  picnicDir: 'left',  helped: false, met: false },
   { id: 'sprinkles', kind: 'npc', home: [6, 3],  homeDir: 'down', picnic: [8, 10],  picnicDir: 'right', helped: false, met: false },
+  { id: 'fairy',     kind: 'npc', home: [16, 4], homeDir: 'down', picnic: [12, 10], picnicDir: 'left',  helped: false, met: false },
+  { id: 'pillow',    kind: 'npc', home: [9, 9],  homeDir: 'down', picnic: [9, 8],   picnicDir: 'right', helped: false, met: false },
 ];
 gardenNpcs.concat(houseNpcs).forEach(n => { n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; n.look = LOOK[n.id] || (n.id === 'lulu' ? LULU_LOOK : null); });
 
@@ -405,11 +575,14 @@ const gardenSigns = [
   { kind: 'door', x: 17, y: 7, to: 'house' },
 ];
 const houseSigns = [
-  { kind: 'sign', x: 2,  y: 5,  word: 'CAKE',  emoji: '🧁' },
-  { kind: 'sign', x: 17, y: 4,  word: 'PAINT', emoji: '🎨' },
-  { kind: 'sign', x: 5,  y: 11, word: 'TOYS',  emoji: '🧸' },
-  { kind: 'sign', x: 18, y: 8,  word: 'BATH',  emoji: '🛁' },
-  { kind: 'door', x: 1,  y: 7,  to: 'garden' },
+  { kind: 'sign', x: 2,  y: 5,  word: 'CAKE',   emoji: '🧁' },
+  { kind: 'sign', x: 12, y: 3,  word: 'PAINT',  emoji: '🎨' },
+  { kind: 'sign', x: 5,  y: 11, word: 'TOYS',   emoji: '🧸' },
+  { kind: 'sign', x: 18, y: 8,  word: 'POOL',   emoji: '🏊' },
+  { kind: 'sign', x: 17, y: 4,  word: 'GARDEN', emoji: '🌷' },
+  { kind: 'paint', x: 11, y: 2 },  // the easel
+  { kind: 'bake',  x: 2,  y: 2 },  // the kitchen counter
+  { kind: 'door', x: 1,  y: 7, to: 'garden' },
 ];
 const WORLDS = {
   garden: { map: MAP, solid: SOLID, npcs: gardenNpcs, signs: gardenSigns, start: START, title: "🌼 Raya's Garden Day", celebrated: false },
@@ -419,7 +592,48 @@ let worldName = 'garden', npcs = gardenNpcs, signs = gardenSigns;
 const world = () => WORLDS[worldName];
 Object.defineProperty(state, 'celebrated', { get: () => world().celebrated, set: v => { world().celebrated = v; }, enumerable: true });
 
-const player = { x: START[0], y: START[1], dir: 'down', moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, hop: 0, walk: 0 };
+const player = { x: START[0], y: START[1], dir: 'down', moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, hop: 0, walk: 0, swim: false };
+
+/* The family follows Raya into the dollhouse as a little conga line. */
+const FAMILY_IDS = ['mama', 'baba', 'joylina'];
+const FAMILY_SPAWN = { mama: [2, 7], baba: [1, 7], joylina: [2, 8] };
+const followers = FAMILY_IDS.map(id => ({ id, x: 0, y: 0, dir: 'right', moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, swim: false }));
+let followersActive = false;
+const trail = [];
+let paintedToday = false, bakedToday = false, swimHinted = false;
+let swimSoundT = 0;
+
+function resetFollowers() {
+  followersActive = true;
+  trail.length = 0;
+  followers.forEach(f => {
+    const s = FAMILY_SPAWN[f.id];
+    Object.assign(f, { x: s[0], y: s[1], dir: 'right', moving: false, t: 0, fx: s[0], fy: s[1], tx: s[0], ty: s[1], swim: false });
+  });
+}
+const followerBlocked = (x, y) => curSolid.has(tileAt(x, y)); // the family can follow Raya into the pool
+function startStep(e, nx, ny, dir) {
+  Object.assign(e, { fx: e.x, fy: e.y, tx: nx, ty: ny, t: 0, moving: true, dir });
+}
+function settleFollowers() {
+  if (!followersActive || worldName !== 'house' || busy()) return;
+  followers.forEach((f, i) => {
+    if (f.moving) return;
+    const t = trail.length ? trail[Math.max(0, trail.length - 1 - i)] : null;
+    if (!t || (f.x === t.x && f.y === t.y)) return;
+    const dx = t.x - f.x, dy = t.y - f.y;
+    const tryStep = (ax, ay) => {
+      if (!ax && !ay) return false;
+      const nx = f.x + Math.sign(ax), ny = f.y + Math.sign(ay);
+      if (followerBlocked(nx, ny)) return false;
+      startStep(f, nx, ny, Math.abs(ax) >= Math.abs(ay) ? (ax > 0 ? 'right' : 'left') : (ay > 0 ? 'down' : 'up'));
+      return true;
+    };
+    if (!tryStep(Math.abs(dx) >= Math.abs(dy) ? dx : 0, Math.abs(dx) >= Math.abs(dy) ? 0 : dy)) {
+      tryStep(Math.abs(dx) >= Math.abs(dy) ? 0 : dx, Math.abs(dx) >= Math.abs(dy) ? dy : 0);
+    }
+  });
+}
 
 /* ---------- Tile drawing ---------- */
 function drawGrass(px, py, x, y) {
@@ -531,6 +745,26 @@ function drawHouseTile(c, x, y) {
       g.fillStyle = '#cfdcf6';
       for (let i = 0; i < 3; i++) circle(px + 5 + hash(x, y, i) * 22, py + 5 + hash(x, y, i + 7) * 22, 1.6);
       break;
+    case 'g': case 'j': {
+      drawGrass(px, py, x, y);
+      const palette = ['#ff4f9a', '#ff8c2e', '#ffd93d', '#ff5d5d', '#9b5cff', '#3fa9f5', '#20c997', '#ffffff'];
+      const blooms = c === 'j' ? 7 : 4;
+      for (let i = 0; i < blooms; i++) {
+        const fx = px + 4 + hash(x, y, i + 20) * 24;
+        const fy = py + 4 + hash(x, y, i + 30) * 24;
+        const color = palette[Math.floor(hash(x, y, i + 40) * palette.length)];
+        const r = 2.1 + hash(x, y, i + 50) * 1.3;
+        g.fillStyle = 'rgba(255,255,255,.28)'; circle(fx, fy, r + 1.5);
+        g.fillStyle = color;
+        for (let p = 0; p < 5; p++) {
+          const a = p * Math.PI * 2 / 5 + hash(x, y, i + 60) * Math.PI * 2;
+          circle(fx + Math.cos(a) * r * .86, fy + Math.sin(a) * r * .86, r * .64);
+        }
+        g.fillStyle = '#ffd93d'; circle(fx, fy, r * .56);
+        g.fillStyle = 'rgba(255,255,255,.85)'; circle(fx - r * .18, fy - r * .2, r * .2);
+      }
+      break;
+    }
     case 't': case 'W': drawBathTile(px, py); break;
   }
 }
@@ -643,6 +877,18 @@ function drawWater(x, y, t) {
 }
 
 /* ---------- People, signs and little critters ---------- */
+function drawSwimOverlay(cx, fy, t) {
+  g.save();
+  g.fillStyle = 'rgba(159,221,224,.78)';
+  g.beginPath(); g.ellipse(cx, fy - 7, 12.5, 5.6, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.88)'; g.lineWidth = 1.2;
+  g.beginPath(); g.ellipse(cx, fy - 7, 12.5 + Math.sin(t * 3) * 1.5, 5.2, 0, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.75)';
+  for (let i = 0; i < 3; i++) {
+    circle(cx - 7 + i * 7 + Math.sin(t * 2 + i) * 1.5, fy - 12 - (i % 2) * 2, .9);
+  }
+  g.restore();
+}
 function drawPerson(cx, fy, look, dir, t, hop, walk) {
   const s = look.size, st = look.style;
   const bob = walk ? 0 : Math.sin(t * 2.2 + look.phase) * 0.5;
@@ -665,9 +911,12 @@ function drawPerson(cx, fy, look, dir, t, hop, walk) {
     g.fillStyle = look.pants; g.fillRect(cx - 5 * s, y - 8 * s, 10 * s, 3 * s);
     g.fillStyle = look.shirt; rr(cx - 6 * s, y - 16 * s, 12 * s, 9.5 * s, 3.5 * s); g.fill();
   }
-  // arms
-  g.fillStyle = look.shirt; circle(cx - 6.5 * s, y - 13 * s, 2.4 * s); circle(cx + 6.5 * s, y - 13 * s, 2.4 * s);
-  g.fillStyle = look.skin; circle(cx - 7 * s, y - 9.5 * s, 2 * s); circle(cx + 7 * s, y - 9.5 * s, 2 * s);
+  // arms (they swing up and down during a dance party)
+  const danceArm = dance.on ? Math.sin(t * 6 + look.phase) * 2.2 * s : 0;
+  g.fillStyle = look.shirt;
+  circle(cx - 6.5 * s, y - 13 * s + danceArm, 2.4 * s); circle(cx + 6.5 * s, y - 13 * s - danceArm, 2.4 * s);
+  g.fillStyle = look.skin;
+  circle(cx - 7 * s, y - 9.5 * s + danceArm * 1.5, 2 * s); circle(cx + 7 * s, y - 9.5 * s - danceArm * 1.5, 2 * s);
 
   const hy = y - 22 * s, r = 7 * s, hr = r + 0.6 * s;
   const back = dir === 'left' ? 1 : dir === 'right' ? -1 : 0; // side where the back of the head is
@@ -837,7 +1086,95 @@ function drawSprinkles(cx, fy, dir, t) { // a cupcake friend: lavender wrapper, 
   g.fillStyle = '#4d5fa8'; circle(cx + .5, by - 24, 2.8); g.fillStyle = '#7f8fd0'; circle(cx - .3, by - 24.8, .9);
   return by - 27;
 }
-const CREATURES = { bao: drawBao, pip: drawPip, coral: drawCoral, sprinkles: drawSprinkles };
+function starShape(cx, cy, r) {
+  g.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * .45 : r;
+    g.lineTo(cx + Math.cos(a) * rr2, cy + Math.sin(a) * rr2);
+  }
+  g.closePath();
+}
+function drawFairyCat(cx, fy, dir, t) { // a tiny pink cat fairy: wings, green dress and a star wand
+  const float = Math.sin(t * 2.2) * 2;
+  const y = fy - 3 + float;
+  shadow(cx, fy, 7);
+  const flap = Math.sin(t * 6) * .22;
+  g.save(); g.translate(cx, y - 13);
+  [-1, 1].forEach(sd => {
+    g.save(); g.rotate(sd * (0.45 + flap));
+    g.fillStyle = 'rgba(255,255,255,.82)';
+    g.beginPath(); g.ellipse(sd * 7, 0, 7.5, 4.2, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,192,224,.78)';
+    g.beginPath(); g.ellipse(sd * 7, 2.5, 4.6, 2.2, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+  });
+  g.restore();
+  // tail and paws
+  g.strokeStyle = '#f3a8c8'; g.lineWidth = 2.3; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 5, y); g.quadraticCurveTo(cx + 12, y - 1, cx + 11 + Math.sin(t * 3) * 2, y - 7); g.stroke();
+  g.lineCap = 'butt';
+  g.fillStyle = '#f3a8c8'; circle(cx - 7, y - 4, 2.1); circle(cx + 7, y - 4, 2.1);
+  // green dress
+  g.fillStyle = '#7cc47f'; g.beginPath();
+  g.moveTo(cx - 4, y - 8); g.lineTo(cx + 4, y - 8); g.lineTo(cx + 8, y + 2); g.lineTo(cx - 8, y + 2); g.closePath(); g.fill();
+  g.fillStyle = '#a8d5a2'; g.beginPath();
+  g.moveTo(cx - 5, y - 8); g.lineTo(cx + 5, y - 8); g.lineTo(cx + 3, y - 4); g.lineTo(cx - 3, y - 4); g.fill();
+  // star wand
+  g.strokeStyle = '#c9a25a'; g.lineWidth = 1.4;
+  g.beginPath(); g.moveTo(cx + 7, y - 8); g.lineTo(cx + 11, y - 17); g.stroke();
+  g.fillStyle = '#f6d48b'; starShape(cx + 11, y - 20, 3.4); g.fill();
+  g.fillStyle = '#fff6d8'; starShape(cx + 11, y - 20, 1.5); g.fill();
+  // head
+  const hy = y - 16;
+  catEars(cx, hy - 2, 7, '#f3a8c8', '#ffd6e7');
+  g.fillStyle = '#f3a8c8'; g.beginPath(); g.ellipse(cx, hy, 7.5, 6.2, 0, 0, Math.PI * 2); g.fill();
+  eyes(cx, hy, dir, 2.8, 1.5);
+  if (dir !== 'up') {
+    const o = dir === 'left' ? -1.3 : dir === 'right' ? 1.3 : 0;
+    g.fillStyle = '#d94b7c'; circle(cx + o, hy + 2.2, .9);
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9;
+    g.beginPath(); g.arc(cx + o, hy + 2.5, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
+  }
+  // flower crown and sparkles
+  g.fillStyle = '#f6d48b'; circle(cx - 5, hy - 6, 1.5); circle(cx, hy - 7, 1.8); circle(cx + 5, hy - 6, 1.5);
+  g.fillStyle = '#ffffff';
+  circle(cx - 12 + Math.sin(t * 3) * 2, y - 21, 1.1);
+  circle(cx + 15 + Math.cos(t * 2.4) * 2, y - 12, .9);
+  return hy - 8;
+}
+function drawPillowCat(cx, fy, dir, t) { // a long rainbow pillow cat, sleepy and cozy
+  const b = Math.sin(t * 1.8) * 1.2;
+  shadow(cx, fy, 18);
+  const y = fy - 7 + b;
+  g.strokeStyle = '#b39ae0'; g.lineWidth = 4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 15, y); g.quadraticCurveTo(cx + 23, y - 2, cx + 21 + Math.sin(t * 2) * 2, y - 9); g.stroke();
+  g.lineCap = 'butt';
+  const bx = cx - 14, by = y - 8, bw = 30, bh = 13;
+  g.save(); rr(bx, by, bw, bh, 6); g.clip();
+  const cols = ['#f28b82', '#f6b26b', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f5a8c8'];
+  cols.forEach((c, i) => { g.fillStyle = c; g.fillRect(bx + i * (bw / cols.length), by, bw / cols.length + 1, bh); });
+  g.restore();
+  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.2; rr(bx, by, bw, bh, 6); g.stroke();
+  // sleepy pillow-cat head
+  const hy = y - 13;
+  catEars(cx - 14, hy - 2, 7, '#f5a8c8', '#ffd6e7');
+  g.fillStyle = '#f5a8c8'; g.beginPath(); g.ellipse(cx - 14, hy, 7.5, 6, 0, 0, Math.PI * 2); g.fill();
+  if (dir !== 'up') {
+    eyes(cx - 14, hy, dir, 2.8, 1.35);
+    const o = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
+    g.fillStyle = '#e8728f'; circle(cx - 14 + o, hy + 2.2, .9);
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9;
+    g.beginPath(); g.arc(cx - 14 + o, hy + 2.5, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
+  }
+  g.fillStyle = '#e8728f';
+  g.beginPath(); g.moveTo(cx - 19, hy - 6); g.lineTo(cx - 23, hy - 8); g.lineTo(cx - 23, hy - 4); g.fill();
+  g.beginPath(); g.moveTo(cx - 19, hy - 6); g.lineTo(cx - 15, hy - 8); g.lineTo(cx - 15, hy - 4); g.fill();
+  circle(cx - 19, hy - 6, 1.2);
+  g.fillStyle = 'rgba(255,255,255,.9)';
+  circle(cx + 20 + Math.sin(t * 2.5) * 1.5, y - 15, 1.1);
+  return hy - 8;
+}
+const CREATURES = { bao: drawBao, pip: drawPip, coral: drawCoral, sprinkles: drawSprinkles, fairy: drawFairyCat, pillow: drawPillowCat };
 function drawDoor(s) {
   const px = s.x * TILE, py = s.y * TILE;
   if (s.to === 'house') { // a little pink dollhouse in the garden
@@ -875,6 +1212,7 @@ function drawLabel(text, cx, y, color) {
 }
 function drawSign(s) {
   if (s.kind === 'door') { drawDoor(s); return; }
+  if (s.kind === 'paint' || s.kind === 'bake') return; // the tile itself is the activity
   const cx = s.x * TILE + 16, py = s.y * TILE;
   g.fillStyle = 'rgba(70,90,60,.18)'; g.beginPath(); g.ellipse(cx, py + 29, 6, 2, 0, 0, Math.PI * 2); g.fill();
   g.fillStyle = '#a27b56'; g.fillRect(cx - 1.8, py + 14, 3.6, 15);
@@ -940,7 +1278,7 @@ function showDialog(lines, onDone) {
 }
 function renderDialog() {
   const L = dialog.lines[dialog.i], w = WHO[L.who];
-  el.dlgName.textContent = w.name; el.dlgName.style.background = w.color;
+  el.dlgName.textContent = w.anon ? (w.icon || '★') : w.name; el.dlgName.style.background = w.color;
   el.dlgText.textContent = L.text;
   el.dlgNext.textContent = (isTouch ? 'Tap' : 'Space') + (dialog.i < dialog.lines.length - 1 ? ' ▶' : ' ✓');
   speak(L.say || L.text, L.who);
@@ -1036,8 +1374,7 @@ function joylinaPuzzle() {
     success: `<span class="eq">${a} − ${b} = <span class="hl">${ans}</span></span>`, successSay: `${a} minus ${b} equals ${ans}!` };
 }
 
-/* Dollhouse puzzles */
-const N = id => WHO[id].name;
+/* Dollhouse puzzles. The friends have no names, so their questions use "I". */
 function luluPuzzle() { // read the label for a toy box
   const pool = state.level === 1
     ? [['BAG','👜'],['PEN','🖊️'],['MAP','🗺️'],['WEB','🕸️'],['BAT','🦇'],['JAM','🍯'],['TOP','🪀']]
@@ -1053,7 +1390,7 @@ function baoPuzzle() { // first letter of the animal being painted
     ? [['LION','🦁'],['GOAT','🐐'],['PANDA','🐼'],['MOUSE','🐭'],['TIGER','🐯'],['SNAIL','🐌']]
     : [['ZEBRA','🦓'],['WHALE','🐳'],['RAINBOW','🌈'],['YAK','🐃'],['VIOLIN','🎻'],['JELLYFISH','🪼']];
   const [w, e] = freshPick('bao', pool);
-  return { who: 'bao', question: `${N('bao')} is painting this. What letter does it start with?`, say: `What letter does ${w.toLowerCase()} start with?`,
+  return { who: 'bao', question: 'I am painting this. What letter does it start with?', say: `What letter does ${w.toLowerCase()} start with?`,
     pic: `<div class="bigpic">🎨${e}</div>`, options: letterOpts(w[0]), answer: w[0],
     success: `<span class="letters">${spaced(w, 0)}</span>`, successSay: `Yes! ${w.toLowerCase()} starts with ${w[0]}.` };
 }
@@ -1078,7 +1415,7 @@ function pipPuzzle() { // adding toys
     { e: '🧱', one: 'block', many: 'blocks' },
   ]);
   const n = k => k === 1 ? it.one : it.many;
-  const q = `${N('pip')} has ${a} ${n(a)}. ${N('pip')} finds ${b} more! How many ${it.many} now?`;
+  const q = `I have ${a} ${n(a)}. I find ${b} more! How many ${it.many} now?`;
   return { who: 'pip', question: q, say: q,
     pic: `<div class="row"><span>${it.e.repeat(a)}</span><span class="op">+</span><span>${it.e.repeat(b)}</span></div>
           <div class="eq">${a} + ${b} = ?</div>`,
@@ -1089,9 +1426,9 @@ function coralPuzzle() { // taking away
   const max = state.level === 1 ? 5 : 10;
   const a = 2 + rnd(max - 1), b = 1 + rnd(a - 1), ans = a - b;
   const sc = freshPick('coral', [
-    { e: '🐠', t: `${N('coral')} sees ${a} fish. ${b} ${b === 1 ? 'swims' : 'swim'} away.` },
-    { e: '🐚', t: `${N('coral')} has ${a} shells. ${N('coral')} gives ${b} to Raya.` },
-    { e: '🫧', t: `${N('coral')} blows ${a} bubbles. ${b} ${b === 1 ? 'pops' : 'pop'}!` },
+    { e: '🐠', t: `I see ${a} fish. ${b} ${b === 1 ? 'swims' : 'swim'} away.` },
+    { e: '🐚', t: `I have ${a} shells. I give ${b} to Raya.` },
+    { e: '🫧', t: `I blow ${a} bubbles. ${b} ${b === 1 ? 'pops' : 'pop'}!` },
   ]);
   const q = `${sc.t} How many are left?`;
   return { who: 'coral', question: q, say: q,
@@ -1099,6 +1436,50 @@ function coralPuzzle() { // taking away
           <div class="eq">${a} − ${b} = ?</div>`,
     options: numOpts(ans, max), answer: ans,
     success: `<span class="eq">${a} − ${b} = <span class="hl">${ans}</span></span>`, successSay: `${a} minus ${b} equals ${ans}!` };
+}
+
+/* The garden fairy's gentle social questions. Each choice has its own kind feedback. */
+const SOCIAL = [
+  { emoji: '🧸', text: 'Two friends are fighting over one toy. What do you do?', choices: [
+    { t: 'Ask them to take turns.', ok: true, fb: 'Yes! Taking turns is fair and kind.' },
+    { t: 'Take the toy for yourself.', fb: 'That would make both friends sad. Try helping them share.' },
+    { t: 'Shout at them.', fb: 'Shouting makes people feel worse. Try calm, kind words.' },
+  ] },
+  { emoji: '🧸', text: 'Another kid takes your toy without asking. What do you do?', choices: [
+    { t: 'Say, "May I have it back, please?"', ok: true, fb: 'Yes! Use your words and ask politely.' },
+    { t: 'Hit them.', fb: 'Hitting hurts. Use words, or ask a grown-up for help.' },
+    { t: 'Hide their toy.', fb: 'Hiding their toy makes more trouble. Try talking first.' },
+  ] },
+  { emoji: '🫧', text: 'A kid pushes you. What do you do?', choices: [
+    { t: 'Say, "Stop, please," and tell a grown-up.', ok: true, fb: 'Yes! Say stop and get a grown-up to help.' },
+    { t: 'Push them back.', fb: 'Pushing back can hurt someone. Get a grown-up instead.' },
+    { t: 'Call them names.', fb: 'Mean words hurt feelings. Use a calm voice and tell a grown-up.' },
+  ] },
+  { emoji: '💗', text: 'A friend is sitting alone and looks sad. What do you do?', choices: [
+    { t: 'Ask, "Are you okay? Do you want to play?"', ok: true, fb: 'Yes! That is a kind way to include a friend.' },
+    { t: 'Laugh at them.', fb: 'Laughing can make a sad friend feel worse. Try asking if they are okay.' },
+    { t: 'Ignore them.', fb: 'A kind friend notices. Ask if they want to play.' },
+  ] },
+  { emoji: '⚽', text: 'You want to join a game. What do you say?', choices: [
+    { t: '"Can I play too?"', ok: true, fb: 'Yes! Asking is the polite way to join in.' },
+    { t: 'Grab the ball.', fb: 'Grabbing the ball can spoil the game. Ask first.' },
+    { t: 'Cry until they let you play.', fb: 'Try asking with words. Friends like to be asked.' },
+  ] },
+  { emoji: '🧩', text: 'You accidentally break a toy. What do you do?', choices: [
+    { t: 'Say, "I am sorry. Can I help fix it?"', ok: true, fb: 'Yes! Being honest and helping is the kind choice.' },
+    { t: 'Hide it.', fb: 'Hiding it does not fix it. Tell the truth and help.' },
+    { t: 'Blame a friend.', fb: 'Blame is not fair. Say sorry and help fix it.' },
+  ] },
+];
+function fairyPuzzle() {
+  const sc = freshPick('fairy', SOCIAL);
+  const opts = shuffle(sc.choices.map(c => ({ text: c.t, ok: !!c.ok, fb: c.fb })));
+  const right = opts.find(o => o.ok);
+  const wrong = {};
+  opts.forEach(o => { if (!o.ok) wrong[o.text] = o.fb; });
+  return { who: 'fairy', kind: 'social', question: sc.text, say: sc.text,
+    pic: `<div class="bigpic">${sc.emoji}</div>`, options: opts.map(o => o.text), answer: right.text,
+    optClass: 'social', wrong, success: '<span class="hl">Great choice!</span>', successSay: right.fb };
 }
 
 const TRY_AGAIN = ['Hmm, not that one. Try again!', 'Good try! Pick another one.', 'Almost! Try again.'];
@@ -1119,8 +1500,20 @@ const STORY = {
   ],
   voiceOn: { who: 'story', text: 'Voice on!' },
   toHouse: { who: 'story', text: 'A little dollhouse! Raya goes inside. 🏠' },
-  houseHello: { who: 'story', text: 'Raya is in the dollhouse. Five friends live here!' },
+  familyIn: { who: 'story', text: 'Your family comes in too! 👨‍👩‍👧' },
+  houseHello: { who: 'story', text: 'Raya is in the dollhouse. Lots of friends live here!' },
   toGarden: { who: 'story', text: 'Back to the garden! 🌼' },
+  swim: { who: 'story', text: 'Splash! Raya can swim in the pool. 🏊' },
+  paintHello: { who: 'bao', text: 'Welcome to the easel! Draw anything you like.' },
+  paintDone: { who: 'bao', text: 'What a beautiful painting! ⭐' },
+  bakeHello: { who: 'sprinkles', text: 'Let us bake a cake! Tap the flour, then the egg, then the milk.' },
+  bakeStir: { who: 'sprinkles', text: 'Stir, stir, stir!' },
+  bakeDecorate: { who: 'sprinkles', text: 'Now decorate the cake!' },
+  bakeDone: { who: 'sprinkles', text: 'Your cake looks yummy! ⭐' },
+  simonHello: { who: 'pillow', text: 'Let us play Copy the moves! Watch the arrows, then press them.' },
+  simonPraise: { who: 'pillow', text: 'You did it! What a good listener! ⭐' },
+  dance: { who: 'story', text: 'Dance party! Everybody dance! 🎉' },
+  danceStop: { who: 'story', text: 'What a fun dance!' },
   party1: [
     { who: 'story', text: 'Raya helped everyone in the dollhouse!' },
     { who: 'lulu', text: "Let's have a tea party!" },
@@ -1177,7 +1570,7 @@ const TALK = {
     make: pipPuzzle,
   },
   coral: {
-    hello: [{ who: 'coral', text: 'Splash! Hello Raya! I am swimming in my pool.' }, { who: 'coral', text: 'Can you help me count?' }, { who: 'raya', text: 'Okay, Coral!' }],
+    hello: [{ who: 'coral', text: 'Splash! Hello Raya! I am swimming in my pool.' }, { who: 'coral', text: 'Can you help me count?' }, { who: 'raya', text: 'Okay, let us count!' }],
     again: ['Splash! Here is another one!', "Let's count in the water!", 'One more, Raya?'],
     thanks: ['Thank you, Raya! Splash!', 'You are a great counter!', 'Hooray! Bubbles for you!'],
     make: coralPuzzle,
@@ -1188,19 +1581,31 @@ const TALK = {
     thanks: ['Thank you! It smells so yummy!', 'Great spelling, Raya!', 'Hooray! The treats are ready!'],
     make: sprinklesPuzzle,
   },
+  fairy: {
+    hello: [{ who: 'fairy', text: 'Hello! I am the little garden fairy.' }, { who: 'fairy', text: 'Shall we practice being kind together?' }, { who: 'raya', text: 'Yes, let us play!' }],
+    again: ['Here is another kindness story!', 'Let us practice being kind again!', 'One more kind choice?'],
+    thanks: ['You are so kind!', 'What a good friend you are!', 'That was a kind choice!'],
+    make: fairyPuzzle,
+  },
+  pillow: {
+    hello: [{ who: 'pillow', text: 'Yawn... hello! I am the rainbow pillow cat.' }, { who: 'pillow', text: 'Let us play Copy the moves with the arrow keys.' }, { who: 'raya', text: 'I am ready!' }],
+    again: ['Let us play again!', 'Watch my arrows!', 'One more game?'],
+    thanks: ['You did it!', 'What a good listener!', 'Hooray! You remembered!'],
+    open: openSimon,
+  },
 };
 
 let puzzle = null;
 function showPuzzle(p, npc) {
   puzzle = p; p.npc = npc; p.sel = 0; p.tried = new Set(); p.locked = false;
   const w = WHO[p.who];
-  el.pzWho.textContent = w.name; el.pzWho.style.background = w.color;
+  el.pzWho.textContent = w.anon ? (w.icon || '★') : w.name; el.pzWho.style.background = w.color;
   el.pzQ.textContent = p.question;
   el.pzPic.innerHTML = p.pic;
   el.pzOpts.innerHTML = '';
   p.options.forEach((o, i) => {
     const b = document.createElement('button');
-    b.className = 'opt' + (p.wordOpts ? ' word' : '');
+    b.className = 'opt' + (p.wordOpts ? ' word' : '') + (p.optClass ? ' ' + p.optClass : '');
     b.textContent = String(o);
     b.addEventListener('mousedown', e => e.preventDefault());
     b.addEventListener('click', ev => { ev.stopPropagation(); if (!p.locked) { p.sel = i; choose(i); } });
@@ -1240,7 +1645,7 @@ function choose(i) {
     p.tried.add(i);
     btns[i].classList.add('tried');
     softNo();
-    const m = pick(TRY_AGAIN);
+    const m = (p.wrong && p.wrong[p.options[i]]) || pick(TRY_AGAIN);
     el.pzMsg.textContent = m; speak(m, p.who);
     moveSel(1);
   }
@@ -1253,12 +1658,279 @@ function finishPuzzle() {
     if (!state.celebrated && npcs.every(n => n.helped)) celebrate();
   });
 }
+/* ---------- Painting mini-game ---------- */
+const PAINT_COLORS = ['#e05d5d', '#f4a98a', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f5a8c8', '#6b5446', '#2d2420'];
+const paint = { open: false, color: '#e05d5d', size: 6, drawing: false, last: null, rainbow: false, eraser: false, hue: 0, dirty: false };
+let lastBrush = 0;
+const paintCanvas = el.paintCanvas, paintCtx = paintCanvas.getContext('2d');
+function paintFillPaper() {
+  paintCtx.setTransform(1, 0, 0, 1, 0, 0);
+  paintCtx.fillStyle = '#fffdf7'; paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+  paint.dirty = false;
+}
+function renderPaintTools() {
+  el.paintTools.innerHTML = '';
+  PAINT_COLORS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'sw2' + (paint.color === c && !paint.rainbow && !paint.eraser ? ' on' : '');
+    b.style.background = c; b.title = 'Color';
+    b.addEventListener('click', () => { paint.color = c; paint.rainbow = false; paint.eraser = false; renderPaintTools(); });
+    el.paintTools.appendChild(b);
+  });
+  const mk = (label, on, fn) => {
+    const b = document.createElement('button'); b.className = 'mini-btn' + (on ? ' on' : ''); b.textContent = label;
+    b.addEventListener('click', fn); el.paintTools.appendChild(b);
+  };
+  mk('🌈', paint.rainbow, () => { paint.rainbow = true; paint.eraser = false; renderPaintTools(); });
+  mk('Small', paint.size === 3, () => { paint.size = 3; renderPaintTools(); });
+  mk('Medium', paint.size === 6, () => { paint.size = 6; renderPaintTools(); });
+  mk('Big', paint.size === 11, () => { paint.size = 11; renderPaintTools(); });
+  mk('Eraser', paint.eraser, () => { paint.eraser = true; paint.rainbow = false; renderPaintTools(); });
+  mk('Clear', false, () => { paintFillPaper(); el.paintMsg.textContent = 'A fresh piece of paper!'; });
+}
+function paintPoint(ev) {
+  const r = paintCanvas.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) * paintCanvas.width / r.width, y: (ev.clientY - r.top) * paintCanvas.height / r.height };
+}
+function paintColor() {
+  if (paint.eraser) return '#fffdf7';
+  if (paint.rainbow) { paint.hue = (paint.hue + 14) % 360; return `hsl(${paint.hue} 72% 62%)`; }
+  return paint.color;
+}
+function paintDot(p) {
+  paintCtx.fillStyle = paintColor();
+  paintCtx.beginPath(); paintCtx.arc(p.x, p.y, paint.size / 2, 0, Math.PI * 2); paintCtx.fill();
+  paint.dirty = true;
+}
+function paintLine(a, b) {
+  paintCtx.strokeStyle = paintColor(); paintCtx.lineWidth = paint.size; paintCtx.lineCap = 'round';
+  paintCtx.beginPath(); paintCtx.moveTo(a.x, a.y); paintCtx.lineTo(b.x, b.y); paintCtx.stroke();
+  paint.dirty = true;
+}
+function openPaint() {
+  paint.open = true; el.paint.classList.remove('hidden'); dirStack.length = 0;
+  paintFillPaper(); renderPaintTools();
+  el.paintMsg.textContent = 'Draw with your finger or mouse.';
+  speak(STORY.paintHello.text, STORY.paintHello.who);
+}
+function closePaint() { paint.open = false; paint.drawing = false; el.paint.classList.add('hidden'); }
+function finishPaint() {
+  const made = paint.dirty;
+  closePaint();
+  if (!made) return;
+  if (!paintedToday) { paintedToday = true; state.stars++; save(); updateHud(); chime(); }
+  showDialog([STORY.paintDone], () => { if (!state.celebrated && npcs.every(n => n.helped)) celebrate(); });
+}
+paintCanvas.addEventListener('pointerdown', ev => {
+  ev.preventDefault();
+  try { paintCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+  paint.drawing = true; paint.last = paintPoint(ev); paintDot(paint.last);
+  lastBrush = performance.now(); brushStroke();
+});
+paintCanvas.addEventListener('pointermove', ev => {
+  if (!paint.drawing) return;
+  ev.preventDefault();
+  const now = performance.now();
+  if (now - lastBrush > 90) { lastBrush = now; brushStroke(); }
+  const p = paintPoint(ev); paintLine(paint.last, p); paint.last = p;
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => paintCanvas.addEventListener(t, () => { paint.drawing = false; }));
+
+/* ---------- Baking mini-game: follow the recipe, stir, decorate ---------- */
+const BAKE_INGREDIENTS = [
+  { id: 'flour', label: 'Flour', emoji: '🌾' },
+  { id: 'egg', label: 'Egg', emoji: '🥚' },
+  { id: 'milk', label: 'Milk', emoji: '🥛' },
+];
+const bake = { open: false, step: 0, next: 0, order: ['flour', 'egg', 'milk'], stir: 0, deco: 0 };
+const bakeIngredient = id => BAKE_INGREDIENTS.find(x => x.id === id);
+function openBake() {
+  bake.open = true; bake.step = 0; bake.next = 0; bake.stir = 0; bake.deco = 0;
+  bake.order = ['flour', 'egg', 'milk'];
+  el.bake.classList.remove('hidden');
+  el.bakeCake.querySelectorAll('.deco').forEach(d => d.remove());
+  dirStack.length = 0;
+  renderBake();
+  speak(STORY.bakeHello.text, STORY.bakeHello.who);
+}
+function closeBake() { bake.open = false; el.bake.classList.add('hidden'); }
+function renderBake() {
+  el.bakeSteps.innerHTML = '';
+  if (bake.step === 0) {
+    bake.order.forEach((id, i) => {
+      const ing = bakeIngredient(id), s = document.createElement('span');
+      s.className = 'bake-chip' + (i === bake.next ? ' on' : ''); s.textContent = ing.emoji; s.title = ing.label;
+      el.bakeSteps.appendChild(s);
+    });
+    el.bakeIngredients.classList.remove('hidden');
+    el.bakeIngredients.innerHTML = '';
+    shuffle(BAKE_INGREDIENTS.slice()).forEach(ing => {
+      const b = document.createElement('button');
+      b.className = 'bake-ing'; b.textContent = ing.emoji; b.title = ing.label;
+      b.addEventListener('click', () => {
+        if (!bake.open || bake.step !== 0) return;
+        if (ing.id === bake.order[bake.next]) {
+          bake.next++; pop();
+          if (bake.next >= bake.order.length) {
+            bake.step = 1; chime();
+            speak(STORY.bakeStir.text, STORY.bakeStir.who);
+          }
+          renderBake();
+        } else {
+          b.classList.add('bad'); softNo();
+          el.bakeMsg.textContent = 'Oops! Tap the next ingredient in the recipe.';
+          setTimeout(() => b.classList.remove('bad'), 320);
+        }
+      });
+      el.bakeIngredients.appendChild(b);
+    });
+    el.bakeBowl.classList.add('hidden'); el.bakeCake.classList.add('hidden');
+    el.bakeMsg.textContent = 'Tap the ingredients in order.';
+  } else if (bake.step === 1) {
+    el.bakeSteps.textContent = 'Stir, stir, stir!';
+    el.bakeIngredients.classList.add('hidden');
+    el.bakeBowl.classList.remove('hidden');
+    el.bakeCake.classList.add('hidden');
+    el.bakeBowl.innerHTML = '🥣<span class="spoon">🥄</span> ' + '·'.repeat(Math.max(0, 8 - bake.stir));
+    el.bakeMsg.textContent = `Tap the bowl to stir (${bake.stir}/8).`;
+  } else {
+    el.bakeSteps.textContent = 'Decorate, decorate!';
+    el.bakeIngredients.classList.add('hidden');
+    el.bakeBowl.classList.add('hidden');
+    el.bakeCake.classList.remove('hidden');
+    el.bakeMsg.textContent = bake.deco ? 'Tap the cake to add more sprinkles, then tap Done.' : 'Tap the cake to add sprinkles.';
+  }
+}
+function finishBake() {
+  const complete = bake.step === 2 && bake.deco > 0;
+  closeBake();
+  if (!complete) return;
+  if (!bakedToday) { bakedToday = true; state.stars++; save(); updateHud(); chime(); }
+  showDialog([STORY.bakeDone], () => { if (!state.celebrated && npcs.every(n => n.helped)) celebrate(); });
+}
+el.bakeBowl.addEventListener('click', () => {
+  if (!bake.open || bake.step !== 1) return;
+  bake.stir++; tone(330 + bake.stir * 42, 0, .13, .04);
+  if (bake.stir >= 8) { bake.step = 2; chime(); speak(STORY.bakeDecorate.text, STORY.bakeDecorate.who); }
+  renderBake();
+});
+el.bakeCake.addEventListener('pointerdown', ev => {
+  if (!bake.open || bake.step !== 2) return;
+  ev.preventDefault();
+  const r = el.bakeCake.getBoundingClientRect();
+  const x = Math.max(9, Math.min(91, ((ev.clientX - r.left) / r.width) * 100));
+  const y = Math.max(9, Math.min(86, ((ev.clientY - r.top) / r.height) * 100));
+  const d = document.createElement('span');
+  d.className = 'deco'; d.textContent = pick(['🌈', '⭐', '🍓', '🫐', '✨', '💗']);
+  d.style.left = x + '%'; d.style.top = y + '%';
+  el.bakeCake.appendChild(d); bake.deco++; pop();
+  if (bake.deco >= 6) el.bakeMsg.textContent = 'Your cake is ready! Tap Done.';
+});
+
+/* ---------- Rainbow pillow cat's copy-the-moves game ---------- */
+const SIMON_ARROW = { up: '▲', down: '▼', left: '◀', right: '▶' };
+const SIMON_WORD = { up: 'Up', down: 'Down', left: 'Left', right: 'Right' };
+const simon = { open: false, seq: [], i: 0, phase: 'idle', timer: 0, shown: -1, npc: null, done: false };
+function openSimon(npc) {
+  simon.open = true; simon.npc = npc; simon.done = false;
+  el.simon.classList.remove('hidden'); dirStack.length = 0;
+  speak(STORY.simonHello.text, STORY.simonHello.who);
+  startSimonRound(2);
+  simon.timer = -1.6;
+}
+function startSimonRound(len) {
+  simon.seq = Array.from({ length: len }, () => pick(['up', 'down', 'left', 'right']));
+  simon.i = 0; simon.phase = 'show'; simon.timer = 0; simon.shown = -1;
+  el.simonMsg.textContent = 'Watch the arrows...';
+  renderSimon();
+}
+function renderSimon() {
+  el.simonSeq.innerHTML = '';
+  simon.seq.forEach((d, i) => {
+    const c = document.createElement('div'); c.className = 'simon-card';
+    const visible = simon.phase === 'show' ? i <= simon.shown
+      : simon.phase === 'done' || simon.phase === 'retry' || simon.phase === 'input';
+    c.textContent = visible ? SIMON_ARROW[d] : '·';
+    if (visible) {
+      if (simon.phase === 'input') c.classList.add(i < simon.i ? 'done' : i === simon.i ? 'on' : 'seen');
+      else c.classList.add('on');
+    }
+    el.simonSeq.appendChild(c);
+  });
+  if (simon.phase === 'input') el.simonMsg.textContent = `Your turn! Press ${simon.i + 1} of ${simon.seq.length}.`;
+  else if (simon.phase === 'retry') el.simonMsg.textContent = 'Oops! Watch again.';
+  else if (simon.phase === 'done') el.simonMsg.textContent = 'You did it! ⭐ Tap Hear it to play again.';
+}
+function updateSimon(dt) {
+  if (!simon.open) return;
+  if (simon.phase === 'show') {
+    simon.timer += dt;
+    const step = 0.72;
+    const want = Math.min(simon.seq.length - 1, Math.floor((simon.timer - 0.25) / step));
+    if (simon.timer >= 0.25 && want > simon.shown) {
+      simon.shown = want;
+      const d = simon.seq[simon.shown];
+      tone(520 + simon.shown * 55, 0, .18, .05);
+      speak(SIMON_WORD[d], 'pillow');
+      renderSimon();
+    }
+    // Start accepting keys soon after the last arrow appears. Waiting a whole
+    // extra beat made fast players' second press fall into the gap and count
+    // as a wrong answer.
+    if (simon.timer > 0.25 + (simon.seq.length - 1) * step + 0.45) {
+      simon.phase = 'input'; simon.i = 0; simon.timer = 0; renderSimon();
+    }
+  } else if (simon.phase === 'retry') {
+    simon.timer += dt;
+    if (simon.timer > 1.3) startSimonRound(simon.seq.length);
+  }
+}
+function simonInput(dir) {
+  if (!simon.open) return;
+  if (simon.phase === 'show') {
+    // Be forgiving: if the arrows have all been shown, a press counts right
+    // away instead of being dropped during the hand-over to the input phase.
+    const step = 0.72, lastShownAt = 0.25 + (simon.seq.length - 1) * step;
+    if (simon.shown < simon.seq.length - 1 || simon.timer < lastShownAt + 0.18) return;
+    simon.phase = 'input'; simon.i = 0; simon.timer = 0; renderSimon();
+  }
+  if (simon.phase !== 'input') return;
+  if (dir === simon.seq[simon.i]) {
+    simon.i++; pop();
+    if (simon.i >= simon.seq.length) simonSuccess(); else renderSimon();
+  } else {
+    softNo(); simon.phase = 'retry'; simon.timer = 0; simon.shown = simon.seq.length - 1; renderSimon();
+  }
+}
+function simonSuccess() {
+  simon.phase = 'done'; simon.done = true; renderSimon();
+  speak(STORY.simonPraise.text, STORY.simonPraise.who);
+  if (simon.npc && !simon.npc.helped) {
+    simon.npc.helped = true; state.stars++; save(); updateHud(); chime();
+  }
+}
+function closeSimon() { simon.open = false; simon.phase = 'idle'; el.simon.classList.add('hidden'); }
+document.querySelectorAll('.simon-pad').forEach(b => b.addEventListener('click', () => { simonInput(b.dataset.dir); b.blur(); }));
+el.simonHear.addEventListener('click', () => {
+  if (!simon.open) return;
+  if (simon.phase === 'done') startSimonRound(Math.min(6, simon.seq.length + 1));
+  else startSimonRound(Math.max(2, simon.seq.length));
+});
+el.simonDone.addEventListener('click', () => {
+  const won = simon.done; closeSimon();
+  if (won) showDialog([{ who: 'pillow', text: pick(TALK.pillow.thanks) }], () => {
+    if (!state.celebrated && npcs.every(n => n.helped)) celebrate();
+  });
+});
+el.paintDone.addEventListener('click', finishPaint);
+el.bakeDone.addEventListener('click', finishBake);
+
 function talkTo(npc) {
   faceEachOther(npc);
   const T = TALK[npc.id];
   const lines = npc.met ? [{ who: npc.id, text: pick(T.again) }] : T.hello;
   npc.met = true;
-  showDialog(lines, () => showPuzzle(T.make(), npc));
+  showDialog(lines, () => { if (T.open) T.open(npc); else showPuzzle(T.make(), npc); });
 }
 function readSign(s) {
   faceEachOther(s);
@@ -1269,15 +1941,19 @@ function setWorld(name) {
   const w = world();
   curMap = w.map; curSolid = w.solid; npcs = w.npcs; signs = w.signs;
   buildBackground();
-  Object.assign(player, { x: w.start[0], y: w.start[1], dir: name === 'house' ? 'right' : 'down', moving: false, hop: 0 });
+  Object.assign(player, { x: w.start[0], y: w.start[1], dir: name === 'house' ? 'right' : 'down', moving: false, hop: 0, swim: false });
+  followersActive = name === 'house';
+  swimHinted = false;
+  if (followersActive) resetFollowers(); else trail.length = 0;
   const t = $('title'); if (t) t.textContent = w.title;
   updateHud();
 }
 function useDoor(d) {
   faceEachOther(d);
+  whoosh();
   const line = d.to === 'house' ? STORY.toHouse : STORY.toGarden;
   showDialog([line], () => startFade(() => setWorld(d.to), () => {
-    if (d.to === 'house' && !houseNpcs.some(n => n.met)) showDialog([STORY.houseHello]);
+    if (d.to === 'house' && !houseNpcs.some(n => n.met)) showDialog([STORY.familyIn, STORY.houseHello]);
   }));
 }
 
@@ -1309,12 +1985,17 @@ function updateHud() {
     }
     npcs.forEach(n => {
       const c = $('chip-' + n.id); if (!c) return;
+      const w = WHO[n.id];
       c.classList.toggle('done', n.helped);
-      c.textContent = (n.helped ? '✓ ' : '') + WHO[n.id].name;
+      c.textContent = (n.helped ? '✓ ' : '') + (w.anon ? w.icon : w.name);
+      c.title = w.anon ? '' : w.name;
     });
   }
   el.btnLevel.textContent = state.level === 1 ? 'Level: Easy' : 'Level: Harder';
   el.btnVoice.textContent = state.voice ? '🔊 Voice on' : '🔈 Voice off';
+  el.btnMusic.textContent = state.music ? '🎵 Music on' : '🔇 Music off';
+  el.btnDance.textContent = dance.on ? '🛑 Stop dancing' : '💃 Dance party';
+  el.btnDance.classList.toggle('on', dance.on);
 }
 function noFocus(b, fn) {
   b.addEventListener('mousedown', e => e.preventDefault());
@@ -1326,6 +2007,22 @@ noFocus(el.btnVoice, () => {
   if (!state.voice) stopSpeech();
   else { initAudio(); speak(STORY.voiceOn.text, 'story'); }
 });
+noFocus(el.btnMusic, () => {
+  state.music = !state.music; save(); updateHud();
+  if (state.music) { initAudio(); musicT = 0; }
+});
+noFocus(el.btnDance, toggleDance);
+function toggleDance() {
+  dance.on = !dance.on; dance.heartT = 0;
+  updateHud();
+  if (dance.on) {
+    initAudio(); chime();
+    if (state.music) musicT = 0;
+    speak(STORY.dance.text, STORY.dance.who);
+  } else {
+    speak(STORY.danceStop.text, STORY.danceStop.who);
+  }
+}
 noFocus(el.btnNewDay, newDay);
 noFocus(el.pzHear, () => { if (puzzle) speak(puzzle.say, puzzle.who); });
 el.dialog.addEventListener('click', () => advanceDialog());
@@ -1334,6 +2031,8 @@ noFocus(el.btnStart, startGame);
 
 function newDay() {
   hearts = []; fade = null;
+  paintedToday = false; bakedToday = false; swimHinted = false;
+  closePaint(); closeBake(); closeSimon();
   Object.values(WORLDS).forEach(w => { w.celebrated = false; });
   gardenNpcs.concat(houseNpcs).forEach(n => { n.helped = false; n.met = false; n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; });
   setWorld('garden');
@@ -1346,14 +2045,15 @@ function newDay() {
 let started = false;
 function startGame() {
   if (started) return;
-  started = true; initAudio();
+  started = true; initAudio(); musicT = 0;
   el.intro.classList.add('hidden');
   showDialog([STORY.welcome, isTouch ? STORY.howTouch : STORY.howKeys]);
 }
 
 /* ---------- Family look screen ---------- */
 const SKINS = ['#fbe3cf', '#f1cfb0', '#e3b48e', '#c98e63', '#9a6440', '#6b4128'];
-const HAIRS = ['#1c1714', '#3a2a22', '#5a3d2b', '#8a5f3c', '#c99a5b', '#e6c77e', '#b5523b', '#a8a29b'];
+const HAIRS = ['#1c1714', '#3a2a22', '#5a3d2b', '#8a5f3c', '#c99a5b', '#e6c77e', '#b5523b', '#a8a29b',
+  '#ff4fa3', '#ff7a45', '#ffd93d', '#4fc3f7', '#4caf50', '#9c6bff', '#ff3b3b', '#00c9a7', '#ff6bd6', '#7c4dff'];
 const CLOTHES = ['#e8a3b4', '#f5c2d7', '#b39ae0', '#8fb4dc', '#9fd3c7', '#a8d5a2', '#f6d48b', '#f4a98a', '#e05d5d', '#5d6b85', '#4a4a52', '#ffffff'];
 const BOWS = ['#e8728f', '#f6d48b', '#8fb4dc', '#b39ae0', '#ffffff'];
 const LOOK_ROWS = [
@@ -1426,10 +2126,11 @@ function keyDir(e) {
   return null;
 }
 const isAction = e => e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad0' || e.code === 'Numpad5' || e.code === 'NumpadEnter';
-const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open;
+const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open || simon.open;
 
 function pressAction() {
   if (lk.open) { closeLooks(); return; }
+  if (paint.open || bake.open || simon.open) return;
   if (!started) { startGame(); return; }
   if (puzzle) { if (puzzle.locked) finishPuzzle(); else choose(puzzle.sel); return; }
   if (dialog) { advanceDialog(); return; }
@@ -1439,11 +2140,29 @@ function pressAction() {
 function interact() {
   const e = getTarget();
   if (!e) { if (!player.moving && player.hop === 0) player.hop = 0.0001; return; }
-  if (e.kind === 'npc') talkTo(e); else if (e.kind === 'door') useDoor(e); else readSign(e);
+  if (e.kind === 'npc') talkTo(e);
+  else if (e.kind === 'door') useDoor(e);
+  else if (e.kind === 'paint') openPaint();
+  else if (e.kind === 'bake') openBake();
+  else readSign(e);
 }
 window.addEventListener('keydown', e => {
   const d = keyDir(e);
   if (lk.open) { if (e.key === 'Escape' || (isAction(e) && !e.repeat)) { e.preventDefault(); closeLooks(); } return; }
+  if (paint.open) { if (e.key === 'Escape') { e.preventDefault(); closePaint(); } return; }
+  if (bake.open) { if (e.key === 'Escape') { e.preventDefault(); closeBake(); } return; }
+  if (simon.open) {
+    if (e.key === 'Escape') { e.preventDefault(); closeSimon(); return; }
+    if (d) { e.preventDefault(); if (!e.repeat) simonInput(d); return; }
+    // Space/Enter only replays after a finished round. During play they must
+    // not wipe out the player's progress.
+    if (isAction(e) && !e.repeat) {
+      e.preventDefault();
+      if (simon.phase === 'done') el.simonHear.click();
+      return;
+    }
+    return;
+  }
   if (d || isAction(e)) e.preventDefault();
   if (puzzle && !puzzle.locked) {
     if (d === 'left' || d === 'up') { moveSel(-1); return; }
@@ -1471,6 +2190,8 @@ if (isTouch) {
     const release = () => { const i = dirStack.indexOf(d); if (i >= 0) dirStack.splice(i, 1); };
     b.addEventListener('pointerdown', ev => {
       ev.preventDefault();
+      if (simon.open) { simonInput(d); return; }
+      if (paint.open || bake.open) return;
       if (puzzle && !puzzle.locked) { moveSel(d === 'left' || d === 'up' ? -1 : 1); return; }
       if (!dirStack.includes(d)) dirStack.push(d);
     });
@@ -1486,13 +2207,50 @@ function update(dt) {
     if (!fade.midDone && fade.t >= fade.dur / 2) { fade.midDone = true; fade.mid && fade.mid(); }
     if (fade.t >= fade.dur) { const end = fade.end; fade = null; end && end(); }
   }
+  updateSimon(dt);
+  musicTick(dt);
+  if (dance.on) {
+    dance.heartT -= dt;
+    if (dance.heartT <= 0) {
+      dance.heartT = 0.5;
+      const cast = [player].concat(followersActive ? followers : [], npcs);
+      const who = pick(cast);
+      hearts.push({ x: who.x * TILE + 16 + (Math.random() * 24 - 12), y: who.y * TILE - 26, life: 0, max: 1.8 + Math.random() });
+      tone(760 + Math.random() * 320, 0, .12, .012);
+    }
+  }
   hearts.forEach(h => { h.life += dt; h.y -= 9 * dt; });
   hearts = hearts.filter(h => h.life < h.max);
   if (player.hop > 0) { player.hop += dt; if (player.hop > 0.45) player.hop = 0; }
   if (player.moving) {
-    player.t += dt * SPEED; player.walk += dt;
-    if (player.t >= 1) { player.x = player.tx; player.y = player.ty; player.moving = false; }
+    player.t += dt * SPEED * (player.swim ? .8 : 1); player.walk += dt;
+    if (player.t >= 1) {
+      const ox = player.x, oy = player.y;
+      player.x = player.tx; player.y = player.ty; player.moving = false;
+      const wasSwim = player.swim;
+      player.swim = worldName === 'house' && tileAt(player.x, player.y) === 'W';
+      if (player.swim && !wasSwim) {
+        splash(.075);
+        if (!swimHinted) { swimHinted = true; speak(STORY.swim.text, STORY.swim.who); }
+      }
+      if (followersActive) { trail.push({ x: ox, y: oy }); if (trail.length > 80) trail.shift(); }
+    }
   }
+  if (player.swim && player.moving) {
+    swimSoundT -= dt;
+    if (swimSoundT <= 0) { waterSwish(); swimSoundT = .55; }
+  } else swimSoundT = 0;
+  followers.forEach(f => {
+    if (!f.moving) return;
+    f.t += dt * SPEED;
+    if (f.t >= 1) {
+      f.x = f.tx; f.y = f.ty; f.moving = false;
+      const wasSwim = f.swim;
+      f.swim = tileAt(f.x, f.y) === 'W';
+      if (f.swim && !wasSwim) splash(.035);
+    }
+  });
+  settleFollowers();
   if (!player.moving && !busy()) {
     const d = dirStack[dirStack.length - 1];
     if (d) {
@@ -1525,17 +2283,39 @@ function draw() {
     ppx = player.fx + (player.tx - player.fx) * k; ppy = player.fy + (player.ty - player.fy) * k;
   }
   const hop = player.hop > 0 ? Math.sin(Math.PI * Math.min(1, player.hop / 0.45)) * 7 : 0;
+  // During a dance party every visible character bobs, sways and steps.
+  const danceBounce = ph => dance.on ? Math.abs(Math.sin(T * 6 + ph)) * 6 : 0;
+  const danceSway = ph => dance.on ? Math.sin(T * 3 + ph) * 3.5 : 0;
+  const danceStep = ph => dance.on ? T + ph : 0;
 
   const items = [];
   signs.forEach(s => items.push({ y: s.y * TILE, draw: () => drawSign(s) }));
   npcs.forEach(n => items.push({ y: n.y * TILE, draw: () => {
-    const top = CREATURES[n.id] ? CREATURES[n.id](n.x * TILE + 16, n.y * TILE + 29, n.dir, T + (n.home[0] * 0.7))
-      : drawPerson(n.x * TILE + 16, n.y * TILE + 29, n.look, n.dir, T, 0, 0);
-    labels.push([WHO[n.id].name, n.x * TILE + 16, top - 2, WHO[n.id].color, n]);
+    const ph = n.home[0] * 0.9 + n.y * 0.4 + n.home[1] * 0.2;
+    const cx = n.x * TILE + 16 + danceSway(ph);
+    const top = CREATURES[n.id] ? CREATURES[n.id](cx, n.y * TILE + 29 - danceBounce(ph), n.dir, T + (n.home[0] * 0.7))
+      : drawPerson(cx, n.y * TILE + 29, n.look, n.dir, T, danceBounce(ph), danceStep(ph));
+    if (!WHO[n.id].anon) labels.push([WHO[n.id].name, cx, top - 2, WHO[n.id].color, n]);
   } }));
+  if (followersActive && inHouse) followers.forEach(f => {
+    let fx = f.x, fy = f.y;
+    if (f.moving) {
+      const k = f.t < 0 ? 0 : f.t > 1 ? 1 : f.t;
+      fx = f.fx + (f.tx - f.fx) * k; fy = f.fy + (f.ty - f.fy) * k;
+    }
+    items.push({ y: fy * TILE, draw: () => {
+      const ph = f.id.length + fx * 0.6;
+      const cx = fx * TILE + 16 + danceSway(ph);
+      const top = drawPerson(cx, fy * TILE + 29, LOOK[f.id], f.dir, T, danceBounce(ph), f.moving ? T : danceStep(ph));
+      if (f.swim) drawSwimOverlay(cx, fy * TILE + 29, T);
+      labels.push([WHO[f.id].name, cx, top - 2, WHO[f.id].color, null]);
+    } });
+  });
   items.push({ y: ppy * TILE + 0.5, draw: () => {
-    const top = drawPerson(ppx * TILE + 16, ppy * TILE + 29, LOOK.raya, player.dir, T, hop, player.moving ? player.walk : 0);
-    labels.push(['Raya', ppx * TILE + 16, top - 2, WHO.raya.color, null]);
+    const cx = ppx * TILE + 16 + danceSway(2.4);
+    const top = drawPerson(cx, ppy * TILE + 29, LOOK.raya, player.dir, T, hop + danceBounce(2.4), player.moving ? player.walk : danceStep(2.4));
+    if (player.swim) drawSwimOverlay(cx, ppy * TILE + 29, T);
+    labels.push(['Raya', cx, top - 2, WHO.raya.color, null]);
   } });
   const labels = [];
   items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
@@ -1593,12 +2373,21 @@ function fixedLines() {
     TALK[id].hello.forEach(add);
     TALK[id].again.concat(TALK[id].thanks, TRY_AGAIN).forEach(t => out.push([id, t]));
   }
+  SOCIAL.forEach(sc => {
+    out.push(['fairy', sc.text]);
+    sc.choices.forEach(c => { out.push(['fairy', c.t]); out.push(['fairy', c.fb]); });
+  });
+  Object.values(SIMON_WORD).forEach(w => out.push(['pillow', w]));
   return out;
 }
 window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitSay, CLIPS, lk, WORLDS, setWorld,
   get npcs() { return npcs; }, get signs() { return signs; }, get curMap() { return curMap; }, get curSolid() { return curSolid; },
   get worldName() { return worldName; }, get dialog() { return dialog; }, get puzzle() { return puzzle; }, get fade() { return fade; }, pressAction,
-  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, luluPuzzle, baoPuzzle, pipPuzzle, coralPuzzle, sprinklesPuzzle } };
+  get followers() { return followers; }, get simon() { return simon; }, get paint() { return paint; }, get bake() { return bake; },
+  get dance() { return dance; }, toggleDance,
+  get audio() { return { ctx: !!actx, state: actx && actx.state, step: musicStep, t: musicT }; },
+  openPaint, closePaint, openBake, closeBake, openSimon, closeSimon, fairyPuzzle,
+  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, luluPuzzle, baoPuzzle, pipPuzzle, coralPuzzle, sprinklesPuzzle, fairyPuzzle } };
 })();
 </script>
 </body>

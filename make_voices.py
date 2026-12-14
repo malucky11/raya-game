@@ -34,6 +34,8 @@ VOICES = {
     'pip':       'bIHbv24MWmeRgasZH58o',  # Will: young, American (played higher, below)
     'coral':     'Xb7hH8MSUJpSbSDYk0k2',  # Alice: clear, British
     'sprinkles': 'TX3LPaxmHKxFdv7VOQHJ',  # Liam: young, American (played higher, below)
+    'fairy':     'MF3mGyEYCl7XYWbV9V6O',  # Elli: young, gentle (played higher, below)
+    'pillow':    'ThT5KcBeYPX3keUQqHPh',  # Dorothy: soft, young (played higher, below)
 }
 # Other default voices: Charlie (Australian) IKne3meq5aSn9XLyUdCD, George (British) JBFqnCBsd6RMkjVDRZzb.
 # Run "python3 make_voices.py voices" to see every voice your account can use.
@@ -41,21 +43,23 @@ VOICES = {
 # Speaking speed for each character: 1.0 is normal, lower is slower.
 # A character who is played higher (PITCH_UP) also plays faster, so they get a lower speed here to even it out.
 SPEED = {'story': 0.9, 'mama': 1.0, 'baba': 1.0, 'raya': 1.0, 'joylina': 0.85,
-         'lulu': 0.89, 'bao': 0.95, 'pip': 0.79, 'coral': 0.89, 'sprinkles': 0.84}
+         'lulu': 0.89, 'bao': 0.95, 'pip': 0.79, 'coral': 0.89, 'sprinkles': 0.84,
+         'fairy': 0.95, 'pillow': 0.9}
 
 # ElevenLabs has no pitch setting, so the game plays these characters' clips a
 # little faster, which also makes them higher. 3 semitones = about 19% faster.
 # Change it and run "python3 make_voices.py game" again; no credits needed.
-PITCH_UP = {'joylina': 3, 'lulu': 2, 'pip': 4, 'coral': 2, 'sprinkles': 3}
+PITCH_UP = {'joylina': 3, 'lulu': 2, 'pip': 4, 'coral': 2, 'sprinkles': 3, 'fairy': 3, 'pillow': 2}
 
 # eleven_multilingual_v2 is ElevenLabs' default and steadiest model.
 # eleven_v4 is its newest and most expressive, at the same price per character.
 # eleven_flash_v2_5 costs half as much per character, with plainer voices.
 MODEL = 'eleven_multilingual_v2'
 
-# How "Raya" is spelled for the voice, so it comes out "Rai-a" (rhymes with eye).
-# If a sample still says "Ray-a", try 'Rye-ya' or 'Rai-a', then: redo raya-name
-RAYA_SAY = 'Rye-uh'
+# How "Raya" is spelled for the voice. "Raiya" keeps the two sounds joined, so
+# the voice does not put a pause between "Rai" and "ah".
+# If it still sounds wrong, try 'Ryeuh' or 'Rai-a', then: redo raya-name
+RAYA_SAY = 'Raiya'
 
 OUTPUT_FORMAT = 'mp3_44100_128'   # standard MP3, allowed on the free plan
 # ------------------------------------------------------------------------
@@ -64,7 +68,9 @@ API = os.environ.get('ELEVENLABS_BASE_URL', 'https://api.elevenlabs.io')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLE_IDS = ['story-005', 'mama-048', 'baba-085', 'raya-007', 'joylina-131']  # each says Raya or is a full sentence
 SAMPLE_TEXT = {'lulu': 'Welcome to the dollhouse!', 'bao': 'I love to paint.', 'pip': 'I have lots of toys.',
-               'coral': 'I am swimming in my pool.', 'sprinkles': 'I am baking yummy treats.'}
+               'coral': 'I am swimming in my pool.', 'sprinkles': 'I am baking yummy treats.',
+               'fairy': 'Hello! I am the little garden fairy.',
+               'pillow': 'Yawn... hello! I am the rainbow pillow cat.'}
 
 
 class OutOfCredits(Exception):
@@ -152,6 +158,29 @@ def credits_left():
         return None  # some keys can't read usage; carry on without the check
 
 
+MANIFEST = os.path.join(HERE, 'audio_texts.json')
+
+
+def load_manifest():
+    if not os.path.exists(MANIFEST):
+        return {}
+    with open(MANIFEST, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def remember(line):
+    """Record which words an audio file says, so the game never plays a stale clip."""
+    data = load_manifest()
+    data[line['id']] = {'voice': line['voice'], 'text': line['text']}
+    with open(MANIFEST, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+def is_stale(line, manifest):
+    old = manifest.get(line['id'])
+    return old is not None and (old.get('voice') != line['voice'] or old.get('text') != line['text'])
+
+
 def make(line, voice_id, model, folder):
     path = os.path.join(folder, line['id'] + '.mp3')
     audio = call('POST', '/v1/text-to-speech/' + voice_id,
@@ -163,6 +192,8 @@ def make(line, voice_id, model, folder):
     with open(tmp, 'wb') as f:
         f.write(audio)
     os.replace(tmp, path)  # a file only counts as made once it's complete
+    if os.path.abspath(folder) == os.path.join(HERE, 'audio'):
+        remember(line)
 
 
 def run(lines, folder, model, ask=True, redo=False):
@@ -206,10 +237,17 @@ def build_game(lines):
     i, j = html.index(a) + len(a), html.index(b)
     clips = json.loads(html[i:j])
     rates, made, missing = {}, 0, []
+    manifest = load_manifest()
+    stale = []
     for ln in lines:
         p = os.path.join(HERE, 'audio', ln['id'] + '.mp3')
         if not (os.path.exists(p) and os.path.getsize(p) > 1000):
             missing.append(ln['id'])  # keeps the game's earlier voice for this line
+            continue
+        if manifest and (is_stale(ln, manifest) or ln['id'] not in manifest):
+            # The audio file says different words (for example an old friend's
+            # name). Skip it so the game uses the browser voice instead.
+            stale.append(ln['id'])
             continue
         key = ln['voice'] + '|' + ln['text']
         with open(p, 'rb') as f:
@@ -225,8 +263,11 @@ def build_game(lines):
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
     print(f'Put {made} ElevenLabs lines into the game ({len(html) / 1e6:.1f} MB).')
+    if stale:
+        print(f'{len(stale)} lines have old audio with different words (names were removed) and use the computer voice.')
+        print('  Make them again with: python3 make_voices.py redo stale')
     if missing:
-        print(f'{len(missing)} lines have no new audio yet and keep their old voice.')
+        print(f'{len(missing)} lines have no audio yet and use the computer voice.')
     print('Open Rayas-Garden-Day.html in your browser. It works with no internet.')
 
 
@@ -273,11 +314,18 @@ def main():
         # each word can be a line id (raya-007), a character (story), raya-name
         # (every line that says Raya) or letter-a (spelled words with the letter A)
         known = {ln['id'] for ln in lines}
-        bad = [w for w in wanted if w not in known and w not in VOICES and w not in ('raya-name', 'letter-a')]
+        bad = [w for w in wanted if w not in known and w not in VOICES and w not in ('raya-name', 'letter-a', 'stale')]
         if bad:
             sys.exit('Unknown line id: ' + ', '.join(bad) + ' (ids are in lines.json)')
+        manifest = load_manifest()
+        def has_audio(ln):
+            p = os.path.join(HERE, 'audio', ln['id'] + '.mp3')
+            return os.path.exists(p) and os.path.getsize(p) > 1000
+        def stale(ln):
+            return has_audio(ln) and (ln['id'] not in manifest or is_stale(ln, manifest))
         pick = [ln for ln in lines if ln['id'] in wanted or ln['voice'] in wanted
                 or ('raya-name' in wanted and 'Raya' in ln['text'])
+                or ('stale' in wanted and stale(ln))
                 or (ln.get('fix') in wanted)]
         run(pick, os.path.join(HERE, 'audio'), model, ask, redo=True)  # old file is replaced only once the new one arrives
     else:

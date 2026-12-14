@@ -98,8 +98,8 @@
  {
   "id": "story-017",
   "voice": "story",
-  "text": "Five friends live here!",
-  "say": "Five friends live here!"
+  "text": "Raya is in the dollhouse. Lots of friends live here!",
+  "say": "Raya is in the dollhouse. Lots of friends live here!"
  },
  {
   "id": "story-018",
@@ -128,8 +128,8 @@
  {
   "id": "story-022",
   "voice": "story",
-  "text": "The sign says bath.",
-  "say": "The sign says bath."
+  "text": "The sign says pool.",
+  "say": "The sign says pool."
  },
  {
   "id": "story-023",
@@ -2396,8 +2396,8 @@
  {
   "id": "raya-017",
   "voice": "raya",
-  "text": "Okay, Coral!",
-  "say": "Okay, Coral!"
+  "text": "Okay, let us count!",
+  "say": "Okay, let us count!"
  },
  {
   "id": "raya-018",
@@ -4112,272 +4112,272 @@
  {
   "id": "pip-064",
   "voice": "pip",
-  "text": "Pip finds 1 more!",
-  "say": "Pip finds 1 more!"
+  "text": "I find 1 more!",
+  "say": "I find 1 more!"
  },
  {
   "id": "pip-065",
   "voice": "pip",
-  "text": "Pip finds 2 more!",
-  "say": "Pip finds 2 more!"
+  "text": "I find 2 more!",
+  "say": "I find 2 more!"
  },
  {
   "id": "pip-066",
   "voice": "pip",
-  "text": "Pip finds 3 more!",
-  "say": "Pip finds 3 more!"
+  "text": "I find 3 more!",
+  "say": "I find 3 more!"
  },
  {
   "id": "pip-067",
   "voice": "pip",
-  "text": "Pip finds 4 more!",
-  "say": "Pip finds 4 more!"
+  "text": "I find 4 more!",
+  "say": "I find 4 more!"
  },
  {
   "id": "pip-068",
   "voice": "pip",
-  "text": "Pip finds 5 more!",
-  "say": "Pip finds 5 more!"
+  "text": "I find 5 more!",
+  "say": "I find 5 more!"
  },
  {
   "id": "pip-069",
   "voice": "pip",
-  "text": "Pip finds 6 more!",
-  "say": "Pip finds 6 more!"
+  "text": "I find 6 more!",
+  "say": "I find 6 more!"
  },
  {
   "id": "pip-070",
   "voice": "pip",
-  "text": "Pip finds 7 more!",
-  "say": "Pip finds 7 more!"
+  "text": "I find 7 more!",
+  "say": "I find 7 more!"
  },
  {
   "id": "pip-071",
   "voice": "pip",
-  "text": "Pip finds 8 more!",
-  "say": "Pip finds 8 more!"
+  "text": "I find 8 more!",
+  "say": "I find 8 more!"
  },
  {
   "id": "pip-072",
   "voice": "pip",
-  "text": "Pip finds 9 more!",
-  "say": "Pip finds 9 more!"
+  "text": "I find 9 more!",
+  "say": "I find 9 more!"
  },
  {
   "id": "pip-073",
   "voice": "pip",
-  "text": "Pip has 1 ball.",
-  "say": "Pip has 1 ball."
+  "text": "I have 1 ball.",
+  "say": "I have 1 ball."
  },
  {
   "id": "pip-074",
   "voice": "pip",
-  "text": "Pip has 1 block.",
-  "say": "Pip has 1 block."
+  "text": "I have 1 block.",
+  "say": "I have 1 block."
  },
  {
   "id": "pip-075",
   "voice": "pip",
-  "text": "Pip has 1 car.",
-  "say": "Pip has 1 car."
+  "text": "I have 1 car.",
+  "say": "I have 1 car."
  },
  {
   "id": "pip-076",
   "voice": "pip",
-  "text": "Pip has 1 teddy.",
-  "say": "Pip has 1 teddy."
+  "text": "I have 1 teddy.",
+  "say": "I have 1 teddy."
  },
  {
   "id": "pip-077",
   "voice": "pip",
-  "text": "Pip has 2 balls.",
-  "say": "Pip has 2 balls."
+  "text": "I have 2 balls.",
+  "say": "I have 2 balls."
  },
  {
   "id": "pip-078",
   "voice": "pip",
-  "text": "Pip has 2 blocks.",
-  "say": "Pip has 2 blocks."
+  "text": "I have 2 blocks.",
+  "say": "I have 2 blocks."
  },
  {
   "id": "pip-079",
   "voice": "pip",
-  "text": "Pip has 2 cars.",
-  "say": "Pip has 2 cars."
+  "text": "I have 2 cars.",
+  "say": "I have 2 cars."
  },
  {
   "id": "pip-080",
   "voice": "pip",
-  "text": "Pip has 2 teddies.",
-  "say": "Pip has 2 teddies."
+  "text": "I have 2 teddies.",
+  "say": "I have 2 teddies."
  },
  {
   "id": "pip-081",
   "voice": "pip",
-  "text": "Pip has 3 balls.",
-  "say": "Pip has 3 balls."
+  "text": "I have 3 balls.",
+  "say": "I have 3 balls."
  },
  {
   "id": "pip-082",
   "voice": "pip",
-  "text": "Pip has 3 blocks.",
-  "say": "Pip has 3 blocks."
+  "text": "I have 3 blocks.",
+  "say": "I have 3 blocks."
  },
  {
   "id": "pip-083",
   "voice": "pip",
-  "text": "Pip has 3 cars.",
-  "say": "Pip has 3 cars."
+  "text": "I have 3 cars.",
+  "say": "I have 3 cars."
  },
  {
   "id": "pip-084",
   "voice": "pip",
-  "text": "Pip has 3 teddies.",
-  "say": "Pip has 3 teddies."
+  "text": "I have 3 teddies.",
+  "say": "I have 3 teddies."
  },
  {
   "id": "pip-085",
   "voice": "pip",
-  "text": "Pip has 4 balls.",
-  "say": "Pip has 4 balls."
+  "text": "I have 4 balls.",
+  "say": "I have 4 balls."
  },
  {
   "id": "pip-086",
   "voice": "pip",
-  "text": "Pip has 4 blocks.",
-  "say": "Pip has 4 blocks."
+  "text": "I have 4 blocks.",
+  "say": "I have 4 blocks."
  },
  {
   "id": "pip-087",
   "voice": "pip",
-  "text": "Pip has 4 cars.",
-  "say": "Pip has 4 cars."
+  "text": "I have 4 cars.",
+  "say": "I have 4 cars."
  },
  {
   "id": "pip-088",
   "voice": "pip",
-  "text": "Pip has 4 teddies.",
-  "say": "Pip has 4 teddies."
+  "text": "I have 4 teddies.",
+  "say": "I have 4 teddies."
  },
  {
   "id": "pip-089",
   "voice": "pip",
-  "text": "Pip has 5 balls.",
-  "say": "Pip has 5 balls."
+  "text": "I have 5 balls.",
+  "say": "I have 5 balls."
  },
  {
   "id": "pip-090",
   "voice": "pip",
-  "text": "Pip has 5 blocks.",
-  "say": "Pip has 5 blocks."
+  "text": "I have 5 blocks.",
+  "say": "I have 5 blocks."
  },
  {
   "id": "pip-091",
   "voice": "pip",
-  "text": "Pip has 5 cars.",
-  "say": "Pip has 5 cars."
+  "text": "I have 5 cars.",
+  "say": "I have 5 cars."
  },
  {
   "id": "pip-092",
   "voice": "pip",
-  "text": "Pip has 5 teddies.",
-  "say": "Pip has 5 teddies."
+  "text": "I have 5 teddies.",
+  "say": "I have 5 teddies."
  },
  {
   "id": "pip-093",
   "voice": "pip",
-  "text": "Pip has 6 balls.",
-  "say": "Pip has 6 balls."
+  "text": "I have 6 balls.",
+  "say": "I have 6 balls."
  },
  {
   "id": "pip-094",
   "voice": "pip",
-  "text": "Pip has 6 blocks.",
-  "say": "Pip has 6 blocks."
+  "text": "I have 6 blocks.",
+  "say": "I have 6 blocks."
  },
  {
   "id": "pip-095",
   "voice": "pip",
-  "text": "Pip has 6 cars.",
-  "say": "Pip has 6 cars."
+  "text": "I have 6 cars.",
+  "say": "I have 6 cars."
  },
  {
   "id": "pip-096",
   "voice": "pip",
-  "text": "Pip has 6 teddies.",
-  "say": "Pip has 6 teddies."
+  "text": "I have 6 teddies.",
+  "say": "I have 6 teddies."
  },
  {
   "id": "pip-097",
   "voice": "pip",
-  "text": "Pip has 7 balls.",
-  "say": "Pip has 7 balls."
+  "text": "I have 7 balls.",
+  "say": "I have 7 balls."
  },
  {
   "id": "pip-098",
   "voice": "pip",
-  "text": "Pip has 7 blocks.",
-  "say": "Pip has 7 blocks."
+  "text": "I have 7 blocks.",
+  "say": "I have 7 blocks."
  },
  {
   "id": "pip-099",
   "voice": "pip",
-  "text": "Pip has 7 cars.",
-  "say": "Pip has 7 cars."
+  "text": "I have 7 cars.",
+  "say": "I have 7 cars."
  },
  {
   "id": "pip-100",
   "voice": "pip",
-  "text": "Pip has 7 teddies.",
-  "say": "Pip has 7 teddies."
+  "text": "I have 7 teddies.",
+  "say": "I have 7 teddies."
  },
  {
   "id": "pip-101",
   "voice": "pip",
-  "text": "Pip has 8 balls.",
-  "say": "Pip has 8 balls."
+  "text": "I have 8 balls.",
+  "say": "I have 8 balls."
  },
  {
   "id": "pip-102",
   "voice": "pip",
-  "text": "Pip has 8 blocks.",
-  "say": "Pip has 8 blocks."
+  "text": "I have 8 blocks.",
+  "say": "I have 8 blocks."
  },
  {
   "id": "pip-103",
   "voice": "pip",
-  "text": "Pip has 8 cars.",
-  "say": "Pip has 8 cars."
+  "text": "I have 8 cars.",
+  "say": "I have 8 cars."
  },
  {
   "id": "pip-104",
   "voice": "pip",
-  "text": "Pip has 8 teddies.",
-  "say": "Pip has 8 teddies."
+  "text": "I have 8 teddies.",
+  "say": "I have 8 teddies."
  },
  {
   "id": "pip-105",
   "voice": "pip",
-  "text": "Pip has 9 balls.",
-  "say": "Pip has 9 balls."
+  "text": "I have 9 balls.",
+  "say": "I have 9 balls."
  },
  {
   "id": "pip-106",
   "voice": "pip",
-  "text": "Pip has 9 blocks.",
-  "say": "Pip has 9 blocks."
+  "text": "I have 9 blocks.",
+  "say": "I have 9 blocks."
  },
  {
   "id": "pip-107",
   "voice": "pip",
-  "text": "Pip has 9 cars.",
-  "say": "Pip has 9 cars."
+  "text": "I have 9 cars.",
+  "say": "I have 9 cars."
  },
  {
   "id": "pip-108",
   "voice": "pip",
-  "text": "Pip has 9 teddies.",
-  "say": "Pip has 9 teddies."
+  "text": "I have 9 teddies.",
+  "say": "I have 9 teddies."
  },
  {
   "id": "pip-109",
@@ -4802,218 +4802,218 @@
  {
   "id": "coral-067",
   "voice": "coral",
-  "text": "Coral blows 10 bubbles.",
-  "say": "Coral blows 10 bubbles."
+  "text": "I blow 10 bubbles.",
+  "say": "I blow 10 bubbles."
  },
  {
   "id": "coral-068",
   "voice": "coral",
-  "text": "Coral blows 2 bubbles.",
-  "say": "Coral blows 2 bubbles."
+  "text": "I blow 2 bubbles.",
+  "say": "I blow 2 bubbles."
  },
  {
   "id": "coral-069",
   "voice": "coral",
-  "text": "Coral blows 3 bubbles.",
-  "say": "Coral blows 3 bubbles."
+  "text": "I blow 3 bubbles.",
+  "say": "I blow 3 bubbles."
  },
  {
   "id": "coral-070",
   "voice": "coral",
-  "text": "Coral blows 4 bubbles.",
-  "say": "Coral blows 4 bubbles."
+  "text": "I blow 4 bubbles.",
+  "say": "I blow 4 bubbles."
  },
  {
   "id": "coral-071",
   "voice": "coral",
-  "text": "Coral blows 5 bubbles.",
-  "say": "Coral blows 5 bubbles."
+  "text": "I blow 5 bubbles.",
+  "say": "I blow 5 bubbles."
  },
  {
   "id": "coral-072",
   "voice": "coral",
-  "text": "Coral blows 6 bubbles.",
-  "say": "Coral blows 6 bubbles."
+  "text": "I blow 6 bubbles.",
+  "say": "I blow 6 bubbles."
  },
  {
   "id": "coral-073",
   "voice": "coral",
-  "text": "Coral blows 7 bubbles.",
-  "say": "Coral blows 7 bubbles."
+  "text": "I blow 7 bubbles.",
+  "say": "I blow 7 bubbles."
  },
  {
   "id": "coral-074",
   "voice": "coral",
-  "text": "Coral blows 8 bubbles.",
-  "say": "Coral blows 8 bubbles."
+  "text": "I blow 8 bubbles.",
+  "say": "I blow 8 bubbles."
  },
  {
   "id": "coral-075",
   "voice": "coral",
-  "text": "Coral blows 9 bubbles.",
-  "say": "Coral blows 9 bubbles."
+  "text": "I blow 9 bubbles.",
+  "say": "I blow 9 bubbles."
  },
  {
   "id": "coral-076",
   "voice": "coral",
-  "text": "Coral gives 1 to Raya.",
-  "say": "Coral gives 1 to Raya."
+  "text": "I give 1 to Raya.",
+  "say": "I give 1 to Raya."
  },
  {
   "id": "coral-077",
   "voice": "coral",
-  "text": "Coral gives 2 to Raya.",
-  "say": "Coral gives 2 to Raya."
+  "text": "I give 2 to Raya.",
+  "say": "I give 2 to Raya."
  },
  {
   "id": "coral-078",
   "voice": "coral",
-  "text": "Coral gives 3 to Raya.",
-  "say": "Coral gives 3 to Raya."
+  "text": "I give 3 to Raya.",
+  "say": "I give 3 to Raya."
  },
  {
   "id": "coral-079",
   "voice": "coral",
-  "text": "Coral gives 4 to Raya.",
-  "say": "Coral gives 4 to Raya."
+  "text": "I give 4 to Raya.",
+  "say": "I give 4 to Raya."
  },
  {
   "id": "coral-080",
   "voice": "coral",
-  "text": "Coral gives 5 to Raya.",
-  "say": "Coral gives 5 to Raya."
+  "text": "I give 5 to Raya.",
+  "say": "I give 5 to Raya."
  },
  {
   "id": "coral-081",
   "voice": "coral",
-  "text": "Coral gives 6 to Raya.",
-  "say": "Coral gives 6 to Raya."
+  "text": "I give 6 to Raya.",
+  "say": "I give 6 to Raya."
  },
  {
   "id": "coral-082",
   "voice": "coral",
-  "text": "Coral gives 7 to Raya.",
-  "say": "Coral gives 7 to Raya."
+  "text": "I give 7 to Raya.",
+  "say": "I give 7 to Raya."
  },
  {
   "id": "coral-083",
   "voice": "coral",
-  "text": "Coral gives 8 to Raya.",
-  "say": "Coral gives 8 to Raya."
+  "text": "I give 8 to Raya.",
+  "say": "I give 8 to Raya."
  },
  {
   "id": "coral-084",
   "voice": "coral",
-  "text": "Coral gives 9 to Raya.",
-  "say": "Coral gives 9 to Raya."
+  "text": "I give 9 to Raya.",
+  "say": "I give 9 to Raya."
  },
  {
   "id": "coral-085",
   "voice": "coral",
-  "text": "Coral has 10 shells.",
-  "say": "Coral has 10 shells."
+  "text": "I have 10 shells.",
+  "say": "I have 10 shells."
  },
  {
   "id": "coral-086",
   "voice": "coral",
-  "text": "Coral has 2 shells.",
-  "say": "Coral has 2 shells."
+  "text": "I have 2 shells.",
+  "say": "I have 2 shells."
  },
  {
   "id": "coral-087",
   "voice": "coral",
-  "text": "Coral has 3 shells.",
-  "say": "Coral has 3 shells."
+  "text": "I have 3 shells.",
+  "say": "I have 3 shells."
  },
  {
   "id": "coral-088",
   "voice": "coral",
-  "text": "Coral has 4 shells.",
-  "say": "Coral has 4 shells."
+  "text": "I have 4 shells.",
+  "say": "I have 4 shells."
  },
  {
   "id": "coral-089",
   "voice": "coral",
-  "text": "Coral has 5 shells.",
-  "say": "Coral has 5 shells."
+  "text": "I have 5 shells.",
+  "say": "I have 5 shells."
  },
  {
   "id": "coral-090",
   "voice": "coral",
-  "text": "Coral has 6 shells.",
-  "say": "Coral has 6 shells."
+  "text": "I have 6 shells.",
+  "say": "I have 6 shells."
  },
  {
   "id": "coral-091",
   "voice": "coral",
-  "text": "Coral has 7 shells.",
-  "say": "Coral has 7 shells."
+  "text": "I have 7 shells.",
+  "say": "I have 7 shells."
  },
  {
   "id": "coral-092",
   "voice": "coral",
-  "text": "Coral has 8 shells.",
-  "say": "Coral has 8 shells."
+  "text": "I have 8 shells.",
+  "say": "I have 8 shells."
  },
  {
   "id": "coral-093",
   "voice": "coral",
-  "text": "Coral has 9 shells.",
-  "say": "Coral has 9 shells."
+  "text": "I have 9 shells.",
+  "say": "I have 9 shells."
  },
  {
   "id": "coral-094",
   "voice": "coral",
-  "text": "Coral sees 10 fish.",
-  "say": "Coral sees 10 fish."
+  "text": "I see 10 fish.",
+  "say": "I see 10 fish."
  },
  {
   "id": "coral-095",
   "voice": "coral",
-  "text": "Coral sees 2 fish.",
-  "say": "Coral sees 2 fish."
+  "text": "I see 2 fish.",
+  "say": "I see 2 fish."
  },
  {
   "id": "coral-096",
   "voice": "coral",
-  "text": "Coral sees 3 fish.",
-  "say": "Coral sees 3 fish."
+  "text": "I see 3 fish.",
+  "say": "I see 3 fish."
  },
  {
   "id": "coral-097",
   "voice": "coral",
-  "text": "Coral sees 4 fish.",
-  "say": "Coral sees 4 fish."
+  "text": "I see 4 fish.",
+  "say": "I see 4 fish."
  },
  {
   "id": "coral-098",
   "voice": "coral",
-  "text": "Coral sees 5 fish.",
-  "say": "Coral sees 5 fish."
+  "text": "I see 5 fish.",
+  "say": "I see 5 fish."
  },
  {
   "id": "coral-099",
   "voice": "coral",
-  "text": "Coral sees 6 fish.",
-  "say": "Coral sees 6 fish."
+  "text": "I see 6 fish.",
+  "say": "I see 6 fish."
  },
  {
   "id": "coral-100",
   "voice": "coral",
-  "text": "Coral sees 7 fish.",
-  "say": "Coral sees 7 fish."
+  "text": "I see 7 fish.",
+  "say": "I see 7 fish."
  },
  {
   "id": "coral-101",
   "voice": "coral",
-  "text": "Coral sees 8 fish.",
-  "say": "Coral sees 8 fish."
+  "text": "I see 8 fish.",
+  "say": "I see 8 fish."
  },
  {
   "id": "coral-102",
   "voice": "coral",
-  "text": "Coral sees 9 fish.",
-  "say": "Coral sees 9 fish."
+  "text": "I see 9 fish.",
+  "say": "I see 9 fish."
  },
  {
   "id": "coral-103",
@@ -5434,5 +5434,491 @@
   "voice": "sprinkles",
   "text": "tea.",
   "say": "tea."
+ },
+ {
+  "id": "story-026",
+  "voice": "story",
+  "text": "Your family comes in too! 👨‍👩‍👧",
+  "say": "Your family comes in too! 👨‍👩‍👧"
+ },
+ {
+  "id": "story-027",
+  "voice": "story",
+  "text": "Splash! Raya can swim in the pool. 🏊",
+  "say": "Splash! Raya can swim in the pool. 🏊"
+ },
+ {
+  "id": "story-028",
+  "voice": "story",
+  "text": "The sign says garden.",
+  "say": "The sign says garden."
+ },
+ {
+  "id": "story-029",
+  "voice": "story",
+  "text": "Dance party! Everybody dance! 🎉",
+  "say": "Dance party! Everybody dance! 🎉"
+ },
+ {
+  "id": "story-030",
+  "voice": "story",
+  "text": "What a fun dance!",
+  "say": "What a fun dance!"
+ },
+ {
+  "id": "bao-042",
+  "voice": "bao",
+  "text": "Welcome to the easel! Draw anything you like.",
+  "say": "Welcome to the easel! Draw anything you like."
+ },
+ {
+  "id": "bao-043",
+  "voice": "bao",
+  "text": "What a beautiful painting! ⭐",
+  "say": "What a beautiful painting! ⭐"
+ },
+ {
+  "id": "sprinkles-056",
+  "voice": "sprinkles",
+  "text": "Let us bake a cake! Tap the flour, then the egg, then the milk.",
+  "say": "Let us bake a cake! Tap the flour, then the egg, then the milk."
+ },
+ {
+  "id": "sprinkles-057",
+  "voice": "sprinkles",
+  "text": "Stir, stir, stir!",
+  "say": "Stir, stir, stir!"
+ },
+ {
+  "id": "sprinkles-058",
+  "voice": "sprinkles",
+  "text": "Now decorate the cake!",
+  "say": "Now decorate the cake!"
+ },
+ {
+  "id": "sprinkles-059",
+  "voice": "sprinkles",
+  "text": "Your cake looks yummy! ⭐",
+  "say": "Your cake looks yummy! ⭐"
+ },
+ {
+  "id": "pillow-001",
+  "voice": "pillow",
+  "text": "Let us play Copy the moves! Watch the arrows, then press them.",
+  "say": "Let us play Copy the moves! Watch the arrows, then press them."
+ },
+ {
+  "id": "pillow-002",
+  "voice": "pillow",
+  "text": "You did it! What a good listener! ⭐",
+  "say": "You did it! What a good listener! ⭐"
+ },
+ {
+  "id": "pillow-003",
+  "voice": "pillow",
+  "text": "Up",
+  "say": "Up"
+ },
+ {
+  "id": "pillow-004",
+  "voice": "pillow",
+  "text": "Down",
+  "say": "Down"
+ },
+ {
+  "id": "pillow-005",
+  "voice": "pillow",
+  "text": "Left",
+  "say": "Left"
+ },
+ {
+  "id": "pillow-006",
+  "voice": "pillow",
+  "text": "Right",
+  "say": "Right"
+ },
+ {
+  "id": "pillow-007",
+  "voice": "pillow",
+  "text": "Yawn... hello! I am the rainbow pillow cat.",
+  "say": "Yawn... hello! I am the rainbow pillow cat."
+ },
+ {
+  "id": "pillow-008",
+  "voice": "pillow",
+  "text": "Let us play Copy the moves with the arrow keys.",
+  "say": "Let us play Copy the moves with the arrow keys."
+ },
+ {
+  "id": "pillow-009",
+  "voice": "pillow",
+  "text": "Let us play again!",
+  "say": "Let us play again!"
+ },
+ {
+  "id": "pillow-010",
+  "voice": "pillow",
+  "text": "Watch my arrows!",
+  "say": "Watch my arrows!"
+ },
+ {
+  "id": "pillow-011",
+  "voice": "pillow",
+  "text": "One more game?",
+  "say": "One more game?"
+ },
+ {
+  "id": "pillow-012",
+  "voice": "pillow",
+  "text": "You did it!",
+  "say": "You did it!"
+ },
+ {
+  "id": "pillow-013",
+  "voice": "pillow",
+  "text": "What a good listener!",
+  "say": "What a good listener!"
+ },
+ {
+  "id": "pillow-014",
+  "voice": "pillow",
+  "text": "Hooray! You remembered!",
+  "say": "Hooray! You remembered!"
+ },
+ {
+  "id": "fairy-001",
+  "voice": "fairy",
+  "text": "Hello! I am the little garden fairy.",
+  "say": "Hello! I am the little garden fairy."
+ },
+ {
+  "id": "fairy-002",
+  "voice": "fairy",
+  "text": "Shall we practice being kind together?",
+  "say": "Shall we practice being kind together?"
+ },
+ {
+  "id": "fairy-003",
+  "voice": "fairy",
+  "text": "Here is another kindness story!",
+  "say": "Here is another kindness story!"
+ },
+ {
+  "id": "fairy-004",
+  "voice": "fairy",
+  "text": "Let us practice being kind again!",
+  "say": "Let us practice being kind again!"
+ },
+ {
+  "id": "fairy-005",
+  "voice": "fairy",
+  "text": "One more kind choice?",
+  "say": "One more kind choice?"
+ },
+ {
+  "id": "fairy-006",
+  "voice": "fairy",
+  "text": "You are so kind!",
+  "say": "You are so kind!"
+ },
+ {
+  "id": "fairy-007",
+  "voice": "fairy",
+  "text": "What a good friend you are!",
+  "say": "What a good friend you are!"
+ },
+ {
+  "id": "fairy-008",
+  "voice": "fairy",
+  "text": "That was a kind choice!",
+  "say": "That was a kind choice!"
+ },
+ {
+  "id": "fairy-009",
+  "voice": "fairy",
+  "text": "Two friends are fighting over one toy. What do you do?",
+  "say": "Two friends are fighting over one toy. What do you do?"
+ },
+ {
+  "id": "fairy-010",
+  "voice": "fairy",
+  "text": "Ask them to take turns.",
+  "say": "Ask them to take turns."
+ },
+ {
+  "id": "fairy-011",
+  "voice": "fairy",
+  "text": "Yes! Taking turns is fair and kind.",
+  "say": "Yes! Taking turns is fair and kind."
+ },
+ {
+  "id": "fairy-012",
+  "voice": "fairy",
+  "text": "Take the toy for yourself.",
+  "say": "Take the toy for yourself."
+ },
+ {
+  "id": "fairy-013",
+  "voice": "fairy",
+  "text": "That would make both friends sad. Try helping them share.",
+  "say": "That would make both friends sad. Try helping them share."
+ },
+ {
+  "id": "fairy-014",
+  "voice": "fairy",
+  "text": "Shout at them.",
+  "say": "Shout at them."
+ },
+ {
+  "id": "fairy-015",
+  "voice": "fairy",
+  "text": "Shouting makes people feel worse. Try calm, kind words.",
+  "say": "Shouting makes people feel worse. Try calm, kind words."
+ },
+ {
+  "id": "fairy-016",
+  "voice": "fairy",
+  "text": "Another kid takes your toy without asking. What do you do?",
+  "say": "Another kid takes your toy without asking. What do you do?"
+ },
+ {
+  "id": "fairy-017",
+  "voice": "fairy",
+  "text": "Say, \"May I have it back, please?\"",
+  "say": "Say, \"May I have it back, please?\""
+ },
+ {
+  "id": "fairy-018",
+  "voice": "fairy",
+  "text": "Yes! Use your words and ask politely.",
+  "say": "Yes! Use your words and ask politely."
+ },
+ {
+  "id": "fairy-019",
+  "voice": "fairy",
+  "text": "Hit them.",
+  "say": "Hit them."
+ },
+ {
+  "id": "fairy-020",
+  "voice": "fairy",
+  "text": "Hitting hurts. Use words, or ask a grown-up for help.",
+  "say": "Hitting hurts. Use words, or ask a grown-up for help."
+ },
+ {
+  "id": "fairy-021",
+  "voice": "fairy",
+  "text": "Hide their toy.",
+  "say": "Hide their toy."
+ },
+ {
+  "id": "fairy-022",
+  "voice": "fairy",
+  "text": "Hiding their toy makes more trouble. Try talking first.",
+  "say": "Hiding their toy makes more trouble. Try talking first."
+ },
+ {
+  "id": "fairy-023",
+  "voice": "fairy",
+  "text": "A kid pushes you. What do you do?",
+  "say": "A kid pushes you. What do you do?"
+ },
+ {
+  "id": "fairy-024",
+  "voice": "fairy",
+  "text": "Say, \"Stop, please,\" and tell a grown-up.",
+  "say": "Say, \"Stop, please,\" and tell a grown-up."
+ },
+ {
+  "id": "fairy-025",
+  "voice": "fairy",
+  "text": "Yes! Say stop and get a grown-up to help.",
+  "say": "Yes! Say stop and get a grown-up to help."
+ },
+ {
+  "id": "fairy-026",
+  "voice": "fairy",
+  "text": "Push them back.",
+  "say": "Push them back."
+ },
+ {
+  "id": "fairy-027",
+  "voice": "fairy",
+  "text": "Pushing back can hurt someone. Get a grown-up instead.",
+  "say": "Pushing back can hurt someone. Get a grown-up instead."
+ },
+ {
+  "id": "fairy-028",
+  "voice": "fairy",
+  "text": "Call them names.",
+  "say": "Call them names."
+ },
+ {
+  "id": "fairy-029",
+  "voice": "fairy",
+  "text": "Mean words hurt feelings. Use a calm voice and tell a grown-up.",
+  "say": "Mean words hurt feelings. Use a calm voice and tell a grown-up."
+ },
+ {
+  "id": "fairy-030",
+  "voice": "fairy",
+  "text": "A friend is sitting alone and looks sad. What do you do?",
+  "say": "A friend is sitting alone and looks sad. What do you do?"
+ },
+ {
+  "id": "fairy-031",
+  "voice": "fairy",
+  "text": "Ask, \"Are you okay? Do you want to play?\"",
+  "say": "Ask, \"Are you okay? Do you want to play?\""
+ },
+ {
+  "id": "fairy-032",
+  "voice": "fairy",
+  "text": "Yes! That is a kind way to include a friend.",
+  "say": "Yes! That is a kind way to include a friend."
+ },
+ {
+  "id": "fairy-033",
+  "voice": "fairy",
+  "text": "Laugh at them.",
+  "say": "Laugh at them."
+ },
+ {
+  "id": "fairy-034",
+  "voice": "fairy",
+  "text": "Laughing can make a sad friend feel worse. Try asking if they are okay.",
+  "say": "Laughing can make a sad friend feel worse. Try asking if they are okay."
+ },
+ {
+  "id": "fairy-035",
+  "voice": "fairy",
+  "text": "Ignore them.",
+  "say": "Ignore them."
+ },
+ {
+  "id": "fairy-036",
+  "voice": "fairy",
+  "text": "A kind friend notices. Ask if they want to play.",
+  "say": "A kind friend notices. Ask if they want to play."
+ },
+ {
+  "id": "fairy-037",
+  "voice": "fairy",
+  "text": "You want to join a game. What do you say?",
+  "say": "You want to join a game. What do you say?"
+ },
+ {
+  "id": "fairy-038",
+  "voice": "fairy",
+  "text": "\"Can I play too?\"",
+  "say": "\"Can I play too?\""
+ },
+ {
+  "id": "fairy-039",
+  "voice": "fairy",
+  "text": "Yes! Asking is the polite way to join in.",
+  "say": "Yes! Asking is the polite way to join in."
+ },
+ {
+  "id": "fairy-040",
+  "voice": "fairy",
+  "text": "Grab the ball.",
+  "say": "Grab the ball."
+ },
+ {
+  "id": "fairy-041",
+  "voice": "fairy",
+  "text": "Grabbing the ball can spoil the game. Ask first.",
+  "say": "Grabbing the ball can spoil the game. Ask first."
+ },
+ {
+  "id": "fairy-042",
+  "voice": "fairy",
+  "text": "Cry until they let you play.",
+  "say": "Cry until they let you play."
+ },
+ {
+  "id": "fairy-043",
+  "voice": "fairy",
+  "text": "Try asking with words. Friends like to be asked.",
+  "say": "Try asking with words. Friends like to be asked."
+ },
+ {
+  "id": "fairy-044",
+  "voice": "fairy",
+  "text": "You accidentally break a toy. What do you do?",
+  "say": "You accidentally break a toy. What do you do?"
+ },
+ {
+  "id": "fairy-045",
+  "voice": "fairy",
+  "text": "Say, \"I am sorry. Can I help fix it?\"",
+  "say": "Say, \"I am sorry. Can I help fix it?\""
+ },
+ {
+  "id": "fairy-046",
+  "voice": "fairy",
+  "text": "Yes! Being honest and helping is the kind choice.",
+  "say": "Yes! Being honest and helping is the kind choice."
+ },
+ {
+  "id": "fairy-047",
+  "voice": "fairy",
+  "text": "Hide it.",
+  "say": "Hide it."
+ },
+ {
+  "id": "fairy-048",
+  "voice": "fairy",
+  "text": "Hiding it does not fix it. Tell the truth and help.",
+  "say": "Hiding it does not fix it. Tell the truth and help."
+ },
+ {
+  "id": "fairy-049",
+  "voice": "fairy",
+  "text": "Blame a friend.",
+  "say": "Blame a friend."
+ },
+ {
+  "id": "fairy-050",
+  "voice": "fairy",
+  "text": "Blame is not fair. Say sorry and help fix it.",
+  "say": "Blame is not fair. Say sorry and help fix it."
+ },
+ {
+  "id": "raya-027",
+  "voice": "raya",
+  "text": "Yes, let us play!",
+  "say": "Yes, let us play!"
+ },
+ {
+  "id": "raya-028",
+  "voice": "raya",
+  "text": "I am ready!",
+  "say": "I am ready!"
+ },
+ {
+  "id": "raya-029",
+  "voice": "raya",
+  "text": "P, O, O, L.",
+  "say": "pee, oh, oh, el."
+ },
+ {
+  "id": "raya-030",
+  "voice": "raya",
+  "text": "pool!",
+  "say": "pool!"
+ },
+ {
+  "id": "raya-031",
+  "voice": "raya",
+  "text": "G, A, R, D, E, N.",
+  "say": "gee, A, ar, dee, ee, en."
+ },
+ {
+  "id": "raya-032",
+  "voice": "raya",
+  "text": "garden!",
+  "say": "garden!"
  }
 ]
