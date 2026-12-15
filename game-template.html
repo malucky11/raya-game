@@ -129,26 +129,26 @@
 
   /* Tablet / touch layout */
   #btnMenu { display:none; }
-  body.touch #topbar { width:100%; max-width:1100px; display:flex; flex-wrap:nowrap; align-items:center; gap:6px;
+  body.compact #topbar { width:100%; max-width:1100px; display:flex; flex-wrap:nowrap; align-items:center; gap:6px;
     padding:0 2px 5px; position:relative; z-index:30; }
-  body.touch #title { flex:1 1 auto; min-width:0; }
-  body.touch #family { flex:0 0 auto; }
-  body.touch #chips { display:flex; gap:4px; }
-  body.touch #btnMenu { display:flex; align-items:center; gap:.35em; flex:0 0 auto; min-height:42px; min-width:44px;
+  body.compact #title { flex:1 1 auto; min-width:0; }
+  body.compact #family { flex:0 0 auto; }
+  body.compact #chips { display:flex; gap:4px; }
+  body.compact #btnMenu { display:flex; align-items:center; gap:.35em; flex:0 0 auto; min-height:42px; min-width:44px;
     padding:4px 12px; font-size:16px; font-weight:bold; }
-  body.touch.menu-open #btnMenu { background:#ffe6a8; border-color:#e0b45c; }
-  body.touch #title { font-size:clamp(16px, 2.5vmin, 21px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  body.touch #family { flex-wrap:nowrap; gap:4px; }
-  body.touch .chip { font-size:clamp(12px, 2vmin, 15px); padding:2px 8px; }
-  body.touch #stars { font-size:clamp(16px, 2.7vmin, 20px); margin-left:2px; white-space:nowrap; }
-  body.touch .btns { display:none; position:absolute; top:100%; right:2px; z-index:40; flex-direction:column;
+  body.compact.menu-open #btnMenu { background:#ffe6a8; border-color:#e0b45c; }
+  body.compact #title { font-size:clamp(16px, 2.5vmin, 21px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  body.compact #family { flex-wrap:nowrap; gap:4px; }
+  body.compact .chip { font-size:clamp(12px, 2vmin, 15px); padding:2px 8px; }
+  body.compact #stars { font-size:clamp(16px, 2.7vmin, 20px); margin-left:2px; white-space:nowrap; }
+  body.compact .btns { display:none; position:absolute; top:100%; right:2px; z-index:40; flex-direction:column;
     gap:6px; width:max-content; min-width:210px; padding:8px; background:#fffaf0; border:2px solid var(--line);
     border-radius:16px; box-shadow:0 8px 24px rgba(90,70,40,.22); }
-  body.touch.menu-open .btns { display:flex; }
-  body.touch .btns .tb-btn { min-height:46px; padding:6px 14px; font-size:17px; text-align:left; white-space:nowrap; }
+  body.compact.menu-open .btns { display:flex; }
+  body.compact .btns .tb-btn { min-height:46px; padding:6px 14px; font-size:17px; text-align:left; white-space:nowrap; }
   #menu-shade { display:none; }
-  body.touch.menu-open #menu-shade { display:block; position:fixed; inset:0; z-index:25; }
-  body.touch #help { display:none; }
+  body.compact.menu-open #menu-shade { display:block; position:fixed; inset:0; z-index:25; }
+  body.compact #help { display:none; }
   body.touch .mini-btn, body.touch #pz-hear, body.touch .lk-small, body.touch .ch, body.touch .lk-tab {
     min-height:44px; padding:6px 12px; font-size:15px; touch-action:manipulation; }
   body.touch .sw2 { width:42px; height:42px; }
@@ -156,7 +156,7 @@
   body.touch .opt { min-height:48px; }
   body.touch .opt.social { min-height:44px; padding:.45em .7em; font-size:clamp(13px, calc(var(--u) * 2.4), 24px); }
   body.touch #puzzle, body.touch #paint, body.touch #bake { gap:.35em; padding:.45em .65em; }
-  body.touch #paint-canvas { max-width:540px; }
+  body.touch #paint-canvas { max-width:min(100%, 540px); }
   body.touch .opt:active, body.touch .tb-btn:active,
   body.touch .mini-btn:active, body.touch .bake-ing:active, body.touch .ch:active,
   body.touch .lk-tab:active, body.touch .sw:active, body.touch .sw2:active, body.touch .lk-small:active,
@@ -172,37 +172,37 @@
   }
   /* Phone held sideways: the top bar becomes a thin strip on the left so the game can be taller */
   @media (orientation: landscape) and (max-height: 540px) {
-    body.touch { flex-direction:row; align-items:stretch; }
-    body.touch #topbar { flex-direction:column; justify-content:flex-start; width:auto; max-width:none;
+    body.compact { flex-direction:row; align-items:stretch; }
+    body.compact #topbar { flex-direction:column; justify-content:flex-start; width:auto; max-width:none;
       padding:2px 6px 2px 0; gap:6px; }
-    body.touch #title { display:none; }
-    body.touch #btnMenu { order:-1; padding:4px 10px; }
-    body.touch #btnMenu .menu-word { display:none; }
-    body.touch #family { display:flex; flex-direction:column; align-items:center; gap:5px; }
-    body.touch #chips { flex-direction:column; align-items:stretch; }
-    body.touch .chip { text-align:center; font-size:12px; }
-    body.touch #stars { margin:0; font-size:16px; }
-    body.touch .btns { top:0; left:calc(100% + 4px); right:auto; max-height:calc(100vh - 12px); overflow-y:auto; }
+    body.compact #title { display:none; }
+    body.compact #btnMenu { order:-1; padding:4px 10px; }
+    body.compact #btnMenu .menu-word { display:none; }
+    body.compact #family { display:flex; flex-direction:column; align-items:center; gap:5px; }
+    body.compact #chips { flex-direction:column; align-items:stretch; }
+    body.compact .chip { text-align:center; font-size:12px; }
+    body.compact #stars { margin:0; font-size:16px; }
+    body.compact .btns { top:0; left:calc(100% + 4px); right:auto; max-height:calc(100vh - 12px); overflow-y:auto; }
     body.touch .sw { width:34px; height:34px; }
     body.touch .ch, body.touch .lk-small, body.touch .lk-tab { min-height:36px; padding:4px 10px; }
     body.touch #lk-left { position:sticky; top:0; }
   }
   /* Phone held upright: the game is small, so puzzles and activities use the whole screen below the top bar */
   @media (orientation: portrait) and (max-width: 600px) {
-    body.touch #puzzle, body.touch #looks, body.touch #paint, body.touch #bake {
+    body.compact #puzzle, body.compact #looks, body.compact #paint, body.compact #bake {
       position:fixed; left:max(8px, env(safe-area-inset-left)); right:max(8px, env(safe-area-inset-right));
       top:calc(max(4px, env(safe-area-inset-top)) + 58px); bottom:max(10px, env(safe-area-inset-bottom));
       z-index:20; --u: 7px; }
   }
   @media (max-width: 600px) {
-    body.touch #topbar { gap:4px; }
-    body.touch #chips { gap:3px; }
-    body.touch .chip { padding:1px 6px; font-size:13px; }
-    body.touch #stars { font-size:15px; }
+    body.compact #topbar { gap:4px; }
+    body.compact #chips { gap:3px; }
+    body.compact .chip { padding:1px 6px; font-size:13px; }
+    body.compact #stars { font-size:15px; }
   }
   @media (max-width: 420px) {
-    body.touch #btnMenu .menu-word { display:none; }
-    body.touch #title { font-size:15px; }
+    body.compact #btnMenu .menu-word { display:none; }
+    body.compact #title { font-size:15px; }
   }
 
   /* Painting, baking and copy-the-moves mini-games */
@@ -219,8 +219,8 @@
   .sw2 { width:2.1em; height:2.1em; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 2px var(--line);
     cursor:pointer; padding:0; }
   .sw2.on { box-shadow:0 0 0 3px #6a9a6a; }
-  #paint-area { flex:1; min-height:170px; display:flex; justify-content:center; align-items:center; }
-  #paint-canvas { width:100%; max-width:660px; height:auto; max-height:52vh; aspect-ratio:16/9; background:#fffdf7;
+  #paint-area { flex:1 1 0; min-height:0; display:flex; justify-content:center; align-items:center; }
+  #paint-canvas { width:auto; max-width:min(100%, 660px); height:auto; max-height:100%; aspect-ratio:16/9; background:#fffdf7;
     border:3px solid #e4d3b8; border-radius:14px; touch-action:none; cursor:crosshair; }
   #paint-msg, #bake-msg { min-height:1.4em; }
   #bake-steps { display:flex; gap:.5em; align-items:center; justify-content:center; flex-wrap:wrap;
@@ -2376,7 +2376,16 @@ let isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ||
   (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
 let touchReady = false;
 
+// The slim top bar with a menu is used on touch screens and in any small window.
+function updateCompact() {
+  const compact = isTouch || innerWidth < 980 || innerHeight < 640;
+  if (document.body.classList.contains('compact') !== compact) {
+    document.body.classList.toggle('compact', compact);
+    if (!compact) document.body.classList.remove('menu-open');
+  }
+}
 function fitGame() {
+  updateCompact();
   const stage = $('stage'), wrap = $('wrap');
   if (!stage || !wrap) return;
   const sr = stage.getBoundingClientRect();
