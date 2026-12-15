@@ -262,6 +262,18 @@ def build_game(lines):
     out = os.path.join(HERE, 'Rayas-Garden-Day.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
+    # Give the offline service worker a fresh cache name so installed tablets
+    # pick up this new build the next time they open the game online.
+    sw_path = os.path.join(HERE, 'sw.js')
+    if os.path.exists(sw_path):
+        import hashlib, re
+        digest = hashlib.sha256(html.encode('utf-8')).hexdigest()[:12]
+        with open(sw_path, encoding='utf-8') as f:
+            sw = f.read()
+        sw_new = re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'raya-garden-{digest}';", sw, count=1)
+        if sw_new != sw:
+            with open(sw_path, 'w', encoding='utf-8') as f:
+                f.write(sw_new)
     print(f'Put {made} ElevenLabs lines into the game ({len(html) / 1e6:.1f} MB).')
     if stale:
         print(f'{len(stale)} lines have old audio with different words (names were removed) and use the computer voice.')

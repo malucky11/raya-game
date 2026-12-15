@@ -2,16 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Raya's Garden">
 <title>Raya's Garden Day</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <meta name="claude:search" content="A calm top-down 2D garden game for young children. The player walks around a cozy house, garden and pond, talks to family characters and solves gentle early reading, adding and taking-away puzzles to earn stars. Soft pastel colors, read-aloud voice, no timers. A small learning RPG.">
 <style>
   :root { --bg:#f6efe3; --ink:#4a3f35; --panel:#fffaf0; --line:#e4d3b8; --green:#8fb996; }
   * { box-sizing: border-box; }
-  html, body { margin:0; min-height:100%; background:var(--bg); color:var(--ink);
-    font-family: "Trebuchet MS", Verdana, system-ui, sans-serif; }
-  body { display:flex; flex-direction:column; align-items:center; padding:6px 8px 12px; }
-  #topbar { width:min(960px, 100%); display:flex; align-items:center; justify-content:space-between;
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font-family: "Trebuchet MS", Verdana, system-ui, sans-serif; overscroll-behavior:none; }
+  html { overflow:hidden; }
+  body { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; overflow:hidden;
+    padding:max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    touch-action:manipulation; -webkit-text-size-adjust:100%; -webkit-user-select:none; user-select:none;
+    -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  #topbar { width:min(1100px, 100%); flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
     gap:8px; flex-wrap:wrap; padding:4px 2px 8px; }
   #title { font-size:22px; font-weight:bold; }
   #family { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
@@ -20,14 +32,14 @@
   #stars { font-size:20px; font-weight:bold; margin-left:6px; }
   .btns { display:flex; gap:6px; flex-wrap:wrap; }
   .tb-btn { font:inherit; font-size:15px; padding:5px 11px; border-radius:12px; border:2px solid var(--line);
-    background:#fffaf0; color:var(--ink); cursor:pointer; }
+    background:#fffaf0; color:var(--ink); cursor:pointer; touch-action:manipulation; }
   .tb-btn:hover { background:#fff; }
   .tb-btn.on { background:#ffe6a8; border-color:#e0b45c; box-shadow:0 0 0 3px rgba(255,214,120,.4); }
-  #wrap { position:relative; width:min(960px, calc(100vw - 16px), calc((100vh - 110px) * 1.4286));
+  #stage { flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; gap:10px; }
+  #wrap { position:relative; flex:0 0 auto; width:min(960px, calc(100vw - 16px), calc((100vh - 110px) * 1.4286));
     aspect-ratio: 640 / 448; }
-  body.touch #wrap { width:min(960px, calc(100vw - 16px), calc((100vh - 250px) * 1.4286)); }
   canvas { width:100%; height:100%; display:block; border-radius:16px;
-    box-shadow: 0 4px 0 rgba(120,100,70,.15); }
+    box-shadow: 0 4px 0 rgba(120,100,70,.15); touch-action:none; }
   .hidden { display:none !important; }
 
   #dialog { position:absolute; left:3%; right:3%; bottom:3%; background:rgba(255,250,240,.97);
@@ -73,8 +85,13 @@
     font-size:clamp(15px, 2.4vw, 24px); padding:1em; }
   #intro h1 { margin:0; font-size:2em; }
   #intro p { margin:.2em 0; }
+  #intro-rotate { display:none; font-weight:bold; color:#6a8f66; }
+  @media (orientation: portrait) { body.touch #intro-rotate { display:block; } }
   #btnStart { font:inherit; font-size:1.3em; font-weight:bold; padding:.3em 1.2em; border-radius:18px;
-    border:4px solid #9fcb9c; background:#d9f0d6; color:var(--ink); cursor:pointer; margin-top:.4em; }
+    border:4px solid #9fcb9c; background:#d9f0d6; color:var(--ink); cursor:pointer; margin-top:.4em;
+    touch-action:manipulation; }
+  body.touch #btnStart { min-height:56px; min-width:190px; font-size:1.35em; }
+  #dlg-next { font-weight:bold; opacity:.75; }
 
   #looks { position:absolute; inset:2.5%; z-index:5; background:rgba(255,250,240,.98); border:3px solid var(--line);
     border-radius:20px; padding:.5em .8em; display:flex; flex-direction:column; gap:.4em; overflow:auto;
@@ -98,14 +115,69 @@
   .lk-small, .ch { font:inherit; padding:.2em .7em; border-radius:12px; border:2px solid var(--line); background:#fff;
     color:var(--ink); cursor:pointer; }
   .ch.on { background:#d9f0d6; border-color:#7cb67c; font-weight:bold; }
-  #touch { width:min(560px, 100%); display:flex; justify-content:space-between; align-items:center;
-    margin-top:12px; user-select:none; -webkit-user-select:none; touch-action:none; }
+  #touch { display:flex; justify-content:space-between; align-items:center; width:min(620px, 100%);
+    padding:0 4px; user-select:none; -webkit-user-select:none; touch-action:none; }
   #dpad { display:grid; grid-template-columns:repeat(3, 58px); grid-template-rows:repeat(3, 58px); gap:4px; }
   .pad { font-size:26px; border-radius:14px; border:3px solid var(--line); background:#fffaf0; color:var(--ink);
-    touch-action:none; }
+    touch-action:none; box-shadow:0 3px 0 rgba(120,100,70,.12); }
   #btnA { width:120px; height:120px; border-radius:50%; font-size:24px; font-weight:bold; border:4px solid #9fcb9c;
-    background:#d9f0d6; color:var(--ink); touch-action:none; }
-  #help { margin-top:8px; font-size:15px; opacity:.75; text-align:center; }
+    background:#d9f0d6; color:var(--ink); touch-action:none; box-shadow:0 4px 0 rgba(120,100,70,.14);
+    padding:4px; line-height:1.1; }
+  #rotate-tip { display:none; font-size:12px; opacity:.68; text-align:center; }
+  #help { flex:0 0 auto; margin-top:6px; font-size:15px; opacity:.75; text-align:center; }
+
+  /* Tablet / touch layout */
+  body.touch { --pad: clamp(54px, 8.8vmin, 72px); --talk: clamp(102px, 16vmin, 132px); }
+  body.touch #topbar { width:100%; max-width:1100px; display:grid; grid-template-columns:minmax(0,1fr) auto;
+    align-items:center; gap:4px 8px; padding:0 2px 6px; }
+  body.touch #title { font-size:clamp(16px, 2.5vmin, 21px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  body.touch #family { flex-wrap:nowrap; gap:4px; }
+  body.touch .chip { font-size:clamp(12px, 2vmin, 15px); padding:2px 8px; }
+  body.touch #stars { font-size:clamp(16px, 2.7vmin, 20px); margin-left:2px; white-space:nowrap; }
+  body.touch .btns { grid-column:1 / -1; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr));
+    gap:5px; width:100%; }
+  body.touch .tb-btn { min-height:44px; padding:4px 5px; font-size:clamp(11px, 1.75vmin, 15px); line-height:1.1;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  body.touch #help { display:none; }
+  body.touch #dpad { grid-template-columns:repeat(3, var(--pad)); grid-template-rows:repeat(3, var(--pad)); gap:6px; }
+  body.touch .pad { font-size:calc(var(--pad) * .4); border-radius:18px; }
+  body.touch #btnA { width:var(--talk); height:var(--talk); font-size:clamp(18px, 3.2vmin, 25px); border-radius:50%; }
+  body.touch .mini-btn, body.touch #pz-hear, body.touch .lk-small, body.touch .ch, body.touch .lk-tab {
+    min-height:44px; padding:6px 12px; font-size:15px; touch-action:manipulation; }
+  body.touch .sw2 { width:42px; height:42px; }
+  body.touch .sw { width:40px; height:40px; }
+  body.touch .opt { min-height:48px; }
+  body.touch .opt.social { padding:.45em .8em; }
+  body.touch #puzzle, body.touch #paint, body.touch #bake, body.touch #simon { gap:.35em; padding:.45em .65em; }
+  body.touch #paint-canvas { max-width:540px; }
+  body.touch .simon-card { font-size:clamp(30px, 7.5vmin, 54px); }
+  body.touch #simon-pads { grid-template-columns:repeat(3, clamp(52px, 8.2vmin, 72px));
+    grid-template-rows:repeat(3, clamp(52px, 8.2vmin, 72px)); gap:.3em; }
+  body.touch .simon-pad { font-size:clamp(24px, 4.5vmin, 34px); }
+  body.touch .opt:active, body.touch .pad:active, body.touch #btnA:active, body.touch .tb-btn:active,
+  body.touch .mini-btn:active, body.touch .simon-pad:active, body.touch .bake-ing:active, body.touch .ch:active,
+  body.touch .lk-tab:active, body.touch .sw:active, body.touch .sw2:active, body.touch .lk-small:active,
+  body.touch #pz-hear:active, body.touch #btnStart:active { filter:brightness(.93); }
+  @media (orientation: portrait) {
+    body.touch #stage { flex-direction:column; gap:8px; }
+    body.touch #wrap { order:1; }
+    body.touch #touch { order:2; width:100%; max-width:720px; }
+    body.touch #rotate-tip { order:3; display:block; }
+  }
+  body.touch.hide-pad #dpad { display:none; }
+  @media (orientation: landscape) {
+    body.touch { --pad: clamp(50px, 7.4vmin, 62px); --talk: clamp(88px, 12.8vmin, 108px); }
+    body.touch #stage { position:relative; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+    body.touch #touch { display:block; position:absolute; inset:0; width:auto; padding:0; pointer-events:none; z-index:20; }
+    body.touch #dpad { position:absolute; left:max(10px, env(safe-area-inset-left));
+      bottom:max(10px, env(safe-area-inset-bottom)); pointer-events:auto; }
+    body.touch #btnA { position:absolute; right:max(14px, env(safe-area-inset-right));
+      bottom:max(14px, env(safe-area-inset-bottom)); pointer-events:auto; }
+    body.touch #rotate-tip { display:none; }
+  }
+  @media (max-width: 620px) {
+    body.touch .btns { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  }
 
   /* Painting, baking and copy-the-moves mini-games */
   #paint, #bake, #simon { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
@@ -176,6 +248,7 @@
   </div>
 </div>
 
+<div id="stage">
 <div id="wrap">
   <canvas id="game"></canvas>
   <div id="dialog" class="hidden">
@@ -253,17 +326,20 @@
     <h1>🌼 Raya's Garden Day 🌼</h1>
     <p>Help Mama, Baba and Joylina on a sunny day, then visit the dollhouse to swim, paint and bake.</p>
     <p id="intro-keys">Arrow keys to walk. Space to talk, read signs, or hop.</p>
+    <p id="intro-rotate">↻ Turn your tablet sideways for a bigger view.</p>
     <button id="btnStart">Start ▶</button>
   </div>
 </div>
 
 <div id="touch" class="hidden">
   <div id="dpad">
-    <span></span><button class="pad" data-dir="up">▲</button><span></span>
-    <button class="pad" data-dir="left">◀</button><span></span><button class="pad" data-dir="right">▶</button>
-    <span></span><button class="pad" data-dir="down">▼</button><span></span>
+    <span></span><button class="pad" data-dir="up" aria-label="Walk up">▲</button><span></span>
+    <button class="pad" data-dir="left" aria-label="Walk left">◀</button><span></span><button class="pad" data-dir="right" aria-label="Walk right">▶</button>
+    <span></span><button class="pad" data-dir="down" aria-label="Walk down">▼</button><span></span>
   </div>
-  <button id="btnA">Talk</button>
+  <button id="btnA" aria-label="Talk">Talk</button>
+</div>
+<div id="rotate-tip" class="hidden">↻ Turn your tablet sideways for a bigger game</div>
 </div>
 <div id="help">Arrow keys or WASD to walk · Space to talk, read signs, or hop · Works offline</div>
 
@@ -329,7 +405,7 @@ const el = {
   puzzle: $('puzzle'), pzWho: $('pz-who'), pzQ: $('pz-q'), pzPic: $('pz-pic'), pzOpts: $('pz-opts'),
   pzMsg: $('pz-msg'), pzHear: $('pz-hear'), intro: $('intro'), stars: $('stars'),
   btnLevel: $('btnLevel'), btnVoice: $('btnVoice'), btnMusic: $('btnMusic'), btnDance: $('btnDance'), btnNewDay: $('btnNewDay'), btnStart: $('btnStart'),
-  touch: $('touch'), btnA: $('btnA'), help: $('help'), introKeys: $('intro-keys'),
+  touch: $('touch'), btnA: $('btnA'), help: $('help'), introKeys: $('intro-keys'), rotateTip: $('rotate-tip'),
   paint: $('paint'), paintDone: $('paint-done'), paintTools: $('paint-tools'), paintCanvas: $('paint-canvas'),
   paintMsg: $('paint-msg'), bake: $('bake'), bakeDone: $('bake-done'), bakeSteps: $('bake-steps'),
   bakeIngredients: $('bake-ingredients'), bakeBowl: $('bake-bowl'), bakeCake: $('bake-cake'), bakeMsg: $('bake-msg'),
@@ -481,7 +557,14 @@ function speak(text, who) {
   if (!state.voice || !text) return;
   stopSpeech();
   const v = VOICE_OF[who] || 'story';
-  const keys = splitSay(text).map(p => v + '|' + p);
+  // Recordings are saved per line, so look for the whole line first. This
+  // keeps multi-sentence lines (and lines with emoji) in one clip. If there
+  // is no whole-line clip, fall back to sentence-by-sentence clips.
+  const whole = v + '|' + text, wholeClean = v + '|' + stripEmoji(text);
+  let keys;
+  if (CLIPS[whole]) keys = [whole];
+  else if (CLIPS[wholeClean]) keys = [wholeClean];
+  else keys = splitSay(text).map(p => v + '|' + p);
   if (actx && keys.length && keys.every(k => CLIPS[k])) {
     const token = speakToken;
     if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
@@ -1639,7 +1722,7 @@ function choose(i) {
     chime();
     state.stars++; save();
     p.npc.helped = true; updateHud();
-    el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap Talk' : 'Press Space'} to go on</div>`;
+    el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap the green button' : 'Press Space'} to go on</div>`;
     speak(p.successSay, p.who);
   } else {
     p.tried.add(i);
@@ -1713,7 +1796,7 @@ function openPaint() {
   el.paintMsg.textContent = 'Draw with your finger or mouse.';
   speak(STORY.paintHello.text, STORY.paintHello.who);
 }
-function closePaint() { paint.open = false; paint.drawing = false; el.paint.classList.add('hidden'); }
+function closePaint() { paint.open = false; paint.drawing = false; paintPointer = null; el.paint.classList.add('hidden'); }
 function finishPaint() {
   const made = paint.dirty;
   closePaint();
@@ -1721,20 +1804,25 @@ function finishPaint() {
   if (!paintedToday) { paintedToday = true; state.stars++; save(); updateHud(); chime(); }
   showDialog([STORY.paintDone], () => { if (!state.celebrated && npcs.every(n => n.helped)) celebrate(); });
 }
+let paintPointer = null; // only the first finger draws; a resting palm is ignored
 paintCanvas.addEventListener('pointerdown', ev => {
+  if (paintPointer !== null) return;
   ev.preventDefault();
+  paintPointer = ev.pointerId;
   try { paintCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
   paint.drawing = true; paint.last = paintPoint(ev); paintDot(paint.last);
   lastBrush = performance.now(); brushStroke();
 });
 paintCanvas.addEventListener('pointermove', ev => {
-  if (!paint.drawing) return;
+  if (!paint.drawing || ev.pointerId !== paintPointer) return;
   ev.preventDefault();
   const now = performance.now();
   if (now - lastBrush > 90) { lastBrush = now; brushStroke(); }
   const p = paintPoint(ev); paintLine(paint.last, p); paint.last = p;
 });
-['pointerup', 'pointercancel', 'pointerleave'].forEach(t => paintCanvas.addEventListener(t, () => { paint.drawing = false; }));
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => paintCanvas.addEventListener(t, ev => {
+  if (ev.pointerId === paintPointer) { paintPointer = null; paint.drawing = false; }
+}));
 
 /* ---------- Baking mini-game: follow the recipe, stir, decorate ---------- */
 const BAKE_INGREDIENTS = [
@@ -1937,6 +2025,7 @@ function readSign(s) {
   showDialog(signLines(s));
 }
 function setWorld(name) {
+  stopTapWalk();
   worldName = name;
   const w = world();
   curMap = w.map; curSolid = w.solid; npcs = w.npcs; signs = w.signs;
@@ -2023,16 +2112,30 @@ function toggleDance() {
     speak(STORY.danceStop.text, STORY.danceStop.who);
   }
 }
-noFocus(el.btnNewDay, newDay);
+let newDayTimer = null;
+function confirmNewDay() {
+  if (newDayTimer) {
+    clearTimeout(newDayTimer); newDayTimer = null;
+    el.btnNewDay.textContent = '🌅 New day'; el.btnNewDay.classList.remove('on');
+    newDay();
+    return;
+  }
+  el.btnNewDay.textContent = '✓ Tap again for new day'; el.btnNewDay.classList.add('on');
+  newDayTimer = setTimeout(() => {
+    newDayTimer = null;
+    el.btnNewDay.textContent = '🌅 New day'; el.btnNewDay.classList.remove('on');
+  }, 3500);
+}
+noFocus(el.btnNewDay, confirmNewDay);
 noFocus(el.pzHear, () => { if (puzzle) speak(puzzle.say, puzzle.who); });
 el.dialog.addEventListener('click', () => advanceDialog());
 el.puzzle.addEventListener('click', () => { if (puzzle && puzzle.locked) finishPuzzle(); });
 noFocus(el.btnStart, startGame);
 
 function newDay() {
-  hearts = []; fade = null;
+  hearts = []; fade = null; tapMarker = null;
   paintedToday = false; bakedToday = false; swimHinted = false;
-  closePaint(); closeBake(); closeSimon();
+  closePaint(); closeBake(); closeSimon(); closeLooks();
   Object.values(WORLDS).forEach(w => { w.celebrated = false; });
   gardenNpcs.concat(houseNpcs).forEach(n => { n.helped = false; n.met = false; n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; });
   setWorld('garden');
@@ -2130,21 +2233,26 @@ const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || pain
 
 function pressAction() {
   if (lk.open) { closeLooks(); return; }
-  if (paint.open || bake.open || simon.open) return;
+  if (paint.open) { finishPaint(); return; }
+  if (bake.open) { finishBake(); return; }
+  if (simon.open) { if (simon.done) el.simonDone.click(); else closeSimon(); return; }
   if (!started) { startGame(); return; }
   if (puzzle) { if (puzzle.locked) finishPuzzle(); else choose(puzzle.sel); return; }
   if (dialog) { advanceDialog(); return; }
   if (fade) return;
   interact();
 }
-function interact() {
-  const e = getTarget();
-  if (!e) { if (!player.moving && player.hop === 0) player.hop = 0.0001; return; }
+function useEntity(e) {
   if (e.kind === 'npc') talkTo(e);
   else if (e.kind === 'door') useDoor(e);
   else if (e.kind === 'paint') openPaint();
   else if (e.kind === 'bake') openBake();
   else readSign(e);
+}
+function interact() {
+  const e = getTarget();
+  if (!e) { if (!player.moving && player.hop === 0) player.hop = 0.0001; return; }
+  useEntity(e);
 }
 window.addEventListener('keydown', e => {
   const d = keyDir(e);
@@ -2170,35 +2278,161 @@ window.addEventListener('keydown', e => {
     const m = /^Digit([1-4])$/.exec(e.code);
     if (m && !e.repeat) { const i = Number(m[1]) - 1; if (i < puzzle.options.length) { puzzle.sel = i; updateSel(); choose(i); } return; }
   }
-  if (d) { if (!dirStack.includes(d)) dirStack.push(d); return; }
+  if (d) { stopTapWalk(); if (!dirStack.includes(d)) dirStack.push(d); return; }
   if (isAction(e) && !e.repeat) pressAction();
 });
 window.addEventListener('keyup', e => {
   const d = keyDir(e);
   if (d) { const i = dirStack.indexOf(d); if (i >= 0) dirStack.splice(i, 1); }
 });
-window.addEventListener('blur', () => { dirStack.length = 0; });
+window.addEventListener('blur', () => { dirStack.length = 0; stopTapWalk(); });
 
-const isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
-if (isTouch) {
+/* ---------- Tap-to-walk on the game canvas ---------- */
+let tapPath = [], tapPending = null, tapMarker = null, canvasTap = null;
+function stopTapWalk() { tapPath.length = 0; tapPending = null; tapMarker = null; }
+function tapBfs(sx, sy, isGoal) {
+  const key = (x, y) => y * COLS + x;
+  const prev = new Map(); prev.set(key(sx, sy), null);
+  const q = [[sx, sy]]; let head = 0, goal = null;
+  while (head < q.length) {
+    const [x, y] = q[head++];
+    if (isGoal(x, y)) { goal = [x, y]; break; }
+    for (const d of Object.values(DIRS)) {
+      const nx = x + d[0], ny = y + d[1];
+      if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
+      const k = key(nx, ny); if (prev.has(k)) continue;
+      if (curSolid.has(tileAt(nx, ny)) || entityAt(nx, ny)) continue;
+      prev.set(k, [x, y]); q.push([nx, ny]);
+    }
+  }
+  if (!goal) return null;
+  const path = []; let cur = goal;
+  while (key(cur[0], cur[1]) !== key(sx, sy)) {
+    path.push({ x: cur[0], y: cur[1] });
+    cur = prev.get(key(cur[0], cur[1]));
+  }
+  path.reverse(); return path;
+}
+function tapWalkTo(tx, ty) {
+  if (busy()) return;
+  const startX = player.moving ? player.tx : player.x, startY = player.moving ? player.ty : player.y;
+  const e = entityAt(tx, ty);
+  if (e) {
+    const path = tapBfs(startX, startY, (x, y) => Math.abs(x - e.x) + Math.abs(y - e.y) === 1);
+    if (!path) return;
+    if (!path.length) {
+      if (player.moving) {
+        tapPath = []; tapPending = e; tapMarker = { x: tx, y: ty, life: 0 }; dirStack.length = 0; return;
+      }
+      if (Math.abs(e.x - player.x) + Math.abs(e.y - player.y) === 1) {
+        faceEachOther(e); useEntity(e);
+      }
+      return;
+    }
+    tapPath = path; tapPending = e; tapMarker = { x: tx, y: ty, life: 0 };
+  } else {
+    if (curSolid.has(tileAt(tx, ty))) return;
+    if (!player.moving && tx === player.x && ty === player.y) return;
+    const path = tapBfs(startX, startY, (x, y) => x === tx && y === ty);
+    if (!path || !path.length) return;
+    tapPath = path; tapPending = null; tapMarker = { x: tx, y: ty, life: 0 };
+  }
+  dirStack.length = 0;
+}
+canvas.addEventListener('pointerdown', ev => {
+  if (busy()) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  canvasTap = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: performance.now() };
+});
+canvas.addEventListener('pointerup', ev => {
+  if (!canvasTap || canvasTap.id !== ev.pointerId) return;
+  const dx = ev.clientX - canvasTap.x, dy = ev.clientY - canvasTap.y, age = performance.now() - canvasTap.t;
+  canvasTap = null;
+  if (busy() || age > 700 || Math.hypot(dx, dy) > 18) return;
+  const r = canvas.getBoundingClientRect();
+  const tx = Math.floor((ev.clientX - r.left) / r.width * COLS);
+  const ty = Math.floor((ev.clientY - r.top) / r.height * ROWS);
+  if (tx < 0 || tx >= COLS || ty < 0 || ty >= ROWS) return;
+  tapWalkTo(tx, ty);
+});
+canvas.addEventListener('pointercancel', () => { canvasTap = null; });
+
+let isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ||
+  (navigator.maxTouchPoints || 0) > 0 || ('ontouchstart' in window);
+let touchReady = false;
+
+function fitGame() {
+  const stage = $('stage'), wrap = $('wrap');
+  if (!stage || !wrap) return;
+  const sr = stage.getBoundingClientRect();
+  if (!sr.width || !sr.height) return;
+  let availW = sr.width - 12, availH = sr.height - 8;
+  if (isTouch && el.touch && !el.touch.classList.contains('hidden') &&
+      !window.matchMedia('(orientation: landscape)').matches) {
+    // Portrait: controls sit below the game, so save room for them.
+    const tr = el.touch.getBoundingClientRect();
+    const tipR = el.rotateTip && !el.rotateTip.classList.contains('hidden') ? el.rotateTip.getBoundingClientRect() : null;
+    const tipH = tipR ? tipR.height : 0;
+    availH = sr.height - tr.height - tipH - 16;
+  }
+  const ratio = 640 / 448;
+  const maxW = isTouch ? 1200 : 960;
+  const w = Math.min(maxW, availW, availH * ratio);
+  if (!(w > 120)) return;
+  wrap.style.width = Math.round(w) + 'px';
+  wrap.style.height = Math.round(w / ratio) + 'px';
+}
+function scheduleFit() { requestAnimationFrame(fitGame); }
+
+function enableTouch() {
+  isTouch = true;
+  if (touchReady) return;
+  touchReady = true;
   document.body.classList.add('touch');
   el.touch.classList.remove('hidden');
-  el.help.textContent = 'Use the arrows to walk · Tap Talk to talk, read signs, or hop · Works offline';
-  el.introKeys.textContent = 'Use the arrows to walk. Tap Talk to talk, read signs, or hop.';
+  if (el.rotateTip) el.rotateTip.classList.remove('hidden');
+  el.help.textContent = 'Use the arrows or tap the garden to walk · Tap the green button for Talk, Read, Enter or Hop · Works offline';
+  el.introKeys.textContent = 'Hold the arrows or tap the garden to walk. Tap the big green button to talk, read, or open.';
   document.querySelectorAll('.pad').forEach(b => {
     const d = b.dataset.dir;
     const release = () => { const i = dirStack.indexOf(d); if (i >= 0) dirStack.splice(i, 1); };
     b.addEventListener('pointerdown', ev => {
       ev.preventDefault();
+      stopTapWalk();
       if (simon.open) { simonInput(d); return; }
       if (paint.open || bake.open) return;
       if (puzzle && !puzzle.locked) { moveSel(d === 'left' || d === 'up' ? -1 : 1); return; }
+      if (busy()) return;
       if (!dirStack.includes(d)) dirStack.push(d);
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => b.addEventListener(t, release));
   });
   el.btnA.addEventListener('pointerdown', ev => { ev.preventDefault(); pressAction(); });
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dblclick', e => e.preventDefault());
+  scheduleFit();
 }
+if (isTouch) enableTouch();
+document.addEventListener('pointerdown', ev => {
+  if (!touchReady && (ev.pointerType === 'touch' || isTouch)) enableTouch();
+  if (actx && actx.state === 'suspended' && started) { try { actx.resume(); } catch (e) {} }
+}, { passive: true });
+window.addEventListener('resize', scheduleFit);
+window.addEventListener('orientationchange', () => { scheduleFit(); setTimeout(fitGame, 120); setTimeout(fitGame, 350); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleFit);
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(scheduleFit);
+  ro.observe($('stage')); ro.observe($('topbar'));
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { dirStack.length = 0; stopTapWalk(); canvasTap = null; }
+  else {
+    if (actx && actx.state === 'suspended' && started) { try { actx.resume(); } catch (e) {} }
+    scheduleFit();
+  }
+});
+scheduleFit();
 
 /* ---------- Main loop ---------- */
 function update(dt) {
@@ -2221,6 +2455,7 @@ function update(dt) {
   }
   hearts.forEach(h => { h.life += dt; h.y -= 9 * dt; });
   hearts = hearts.filter(h => h.life < h.max);
+  if (tapMarker) { tapMarker.life += dt; if (tapMarker.life > 1.1) tapMarker = null; }
   if (player.hop > 0) { player.hop += dt; if (player.hop > 0.45) player.hop = 0; }
   if (player.moving) {
     player.t += dt * SPEED * (player.swim ? .8 : 1); player.walk += dt;
@@ -2252,15 +2487,31 @@ function update(dt) {
   });
   settleFollowers();
   if (!player.moving && !busy()) {
-    const d = dirStack[dirStack.length - 1];
-    if (d) {
-      player.dir = d;
-      const nx = player.x + DIRS[d][0], ny = player.y + DIRS[d][1];
-      if (!blocked(nx, ny)) {
-        Object.assign(player, { fx: player.x, fy: player.y, tx: nx, ty: ny, t: 0, moving: true });
-      }
-    } else player.walk = 0;
-  }
+    if (tapPath.length) {
+      const next = tapPath[0];
+      const dx = next.x - player.x, dy = next.y - player.y;
+      if (Math.abs(dx) + Math.abs(dy) !== 1) stopTapWalk();
+      else if (!blocked(next.x, next.y)) {
+        tapPath.shift();
+        player.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+        Object.assign(player, { fx: player.x, fy: player.y, tx: next.x, ty: next.y, t: 0, moving: true });
+      } else stopTapWalk();
+    } else if (tapPending) {
+      const e = tapPending; tapPending = null;
+      if (entityAt(e.x, e.y) === e && Math.abs(e.x - player.x) + Math.abs(e.y - player.y) === 1) {
+        faceEachOther(e); useEntity(e);
+      } else player.walk = 0;
+    } else {
+      const d = dirStack[dirStack.length - 1];
+      if (d) {
+        player.dir = d;
+        const nx = player.x + DIRS[d][0], ny = player.y + DIRS[d][1];
+        if (!blocked(nx, ny)) {
+          Object.assign(player, { fx: player.x, fy: player.y, tx: nx, ty: ny, t: 0, moving: true });
+        }
+      } else player.walk = 0;
+    }
+  } else if (busy()) stopTapWalk();
 }
 
 let T = 0;
@@ -2347,9 +2598,41 @@ function draw() {
   });
   g.globalAlpha = 1;
 
+  if (tapMarker) {
+    const mx = tapMarker.x * TILE + 16, my = tapMarker.y * TILE + 16;
+    const k = 1 - Math.min(1, tapMarker.life / 1.1);
+    g.globalAlpha = Math.max(0, k * .85);
+    g.strokeStyle = '#fff8e8'; g.lineWidth = 3;
+    g.beginPath(); g.arc(mx, my, 7 + (1 - k) * 10, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#f6c56b'; g.beginPath(); g.arc(mx, my, 3.2, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1;
+  }
+
   if (fade) {
     g.fillStyle = `rgba(246,239,227,${0.95 * (1 - Math.abs(2 * fade.t / fade.dur - 1))})`;
     g.fillRect(0, 0, W, H);
+  }
+}
+
+let actionLabelCache = '';
+function updateActionLabel() {
+  const hidePad = paint.open || bake.open || lk.open;
+  if (document.body.classList.contains('hide-pad') !== hidePad) document.body.classList.toggle('hide-pad', hidePad);
+  if (!isTouch) return;
+  let label = 'Talk';
+  if (!started) label = 'Start ▶';
+  else if (lk.open || paint.open || bake.open) label = 'Done ✓';
+  else if (simon.open) label = simon.done ? 'Next ▶' : 'Done ✓';
+  else if (puzzle) label = puzzle.locked ? 'Next ▶' : 'Choose';
+  else if (dialog) label = 'Next ▶';
+  else if (fade || player.moving) label = '…';
+  else {
+    const e = getTarget();
+    label = !e ? 'Hop' : e.kind === 'npc' ? 'Talk' : e.kind === 'door' ? 'Enter' : e.kind === 'sign' ? 'Read'
+      : e.kind === 'paint' ? 'Paint' : e.kind === 'bake' ? 'Bake' : 'Talk';
+  }
+  if (label !== actionLabelCache) {
+    actionLabelCache = label; el.btnA.textContent = label; el.btnA.setAttribute('aria-label', label);
   }
 }
 
@@ -2357,10 +2640,23 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
   update(dt); draw(); if (lk.open) drawLookPreview();
+  updateActionLabel();
   requestAnimationFrame(frame);
 }
 updateHud();
 requestAnimationFrame(frame);
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController) location.reload(); // pick up a rebuilt game after the offline cache updates
+    });
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => { reg.update().catch(() => {}); })
+      .catch(() => {});
+  });
+}
 
 // Small hook for automated checks; harmless during play.
 // Every fixed spoken line, used when the voices are recorded.
@@ -2384,7 +2680,8 @@ window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitS
   get npcs() { return npcs; }, get signs() { return signs; }, get curMap() { return curMap; }, get curSolid() { return curSolid; },
   get worldName() { return worldName; }, get dialog() { return dialog; }, get puzzle() { return puzzle; }, get fade() { return fade; }, pressAction,
   get followers() { return followers; }, get simon() { return simon; }, get paint() { return paint; }, get bake() { return bake; },
-  get dance() { return dance; }, toggleDance,
+  get dance() { return dance; }, toggleDance, tapWalkTo, get tapPath() { return tapPath; }, get tapPending() { return tapPending; }, fitGame, enableTouch,
+  get isTouch() { return isTouch; }, get tapMarker() { return tapMarker; },
   get audio() { return { ctx: !!actx, state: actx && actx.state, step: musicStep, t: musicT }; },
   openPaint, closePaint, openBake, closeBake, openSimon, closeSimon, fairyPuzzle,
   makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, luluPuzzle, baoPuzzle, pipPuzzle, coralPuzzle, sprinklesPuzzle, fairyPuzzle } };

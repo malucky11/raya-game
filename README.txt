@@ -63,6 +63,31 @@ Putting the voices into the game
 8. If you'd like Claude to publish it or keep improving it, attach
    Rayas-Garden-Day.html in the chat. Nothing needs to be sent back otherwise.
 
+Playing on an iPad (PWA)
+------------------------
+The game can be installed on the iPad Home Screen like an app. Installing
+needs the game hosted on an HTTPS website (for example GitHub Pages,
+Cloudflare Pages or Netlify); opening Rayas-Garden-Day.html straight from
+Files still works, but the Home Screen install and offline cache need a web
+address.
+
+Upload these items together, keeping the folders as they are:
+  index.html
+  Rayas-Garden-Day.html
+  manifest.webmanifest
+  sw.js
+  icons/  (the four PNG files inside)
+
+Then, on the iPad:
+1. Open the web address in Safari.
+2. Tap Share > Add to Home Screen.
+3. Open the new "Raya's Garden" icon. It starts full screen in landscape and
+   works offline after the first load.
+
+Whenever you rebuild with "python3 make_voices.py game", upload the new
+Rayas-Garden-Day.html and sw.js together. The script puts a new version in
+sw.js so the installed app refreshes its offline copy.
+
 Dollhouse friends' names
 ------------------------
 The dollhouse friends no longer show or say their names. Their speech bubbles
