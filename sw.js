@@ -1,5 +1,5 @@
 /* Offline cache for Raya's Garden Day. make_voices.py updates CACHE when the game is rebuilt. */
-const CACHE = 'raya-garden-e5c02b6b5c5d';
+const CACHE = 'raya-garden-e808acc1f0b1';
 const CORE = [
   './',
   './index.html',

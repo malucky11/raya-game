@@ -122,19 +122,10 @@
   .lk-small, .ch { font:inherit; padding:.2em .7em; border-radius:12px; border:2px solid var(--line); background:#fff;
     color:var(--ink); cursor:pointer; }
   .ch.on { background:#d9f0d6; border-color:#7cb67c; font-weight:bold; }
-  #touch { display:flex; justify-content:space-between; align-items:center; width:min(620px, 100%);
-    padding:0 4px; user-select:none; -webkit-user-select:none; touch-action:none; }
-  #dpad { display:grid; grid-template-columns:repeat(3, 58px); grid-template-rows:repeat(3, 58px); gap:4px; }
-  .pad { font-size:26px; border-radius:14px; border:3px solid var(--line); background:#fffaf0; color:var(--ink);
-    touch-action:none; box-shadow:0 3px 0 rgba(120,100,70,.12); }
-  #btnA { width:120px; height:120px; border-radius:50%; font-size:24px; font-weight:bold; border:4px solid #9fcb9c;
-    background:#d9f0d6; color:var(--ink); touch-action:none; box-shadow:0 4px 0 rgba(120,100,70,.14);
-    padding:4px; line-height:1.1; }
   #rotate-tip { display:none; font-size:12px; opacity:.68; text-align:center; }
   #help { flex:0 0 auto; margin-top:6px; font-size:15px; opacity:.75; text-align:center; }
 
   /* Tablet / touch layout */
-  body.touch { --pad: clamp(54px, 8.8vmin, 72px); --talk: clamp(102px, 16vmin, 132px); }
   body.touch #topbar { width:100%; max-width:1100px; display:grid; grid-template-columns:minmax(0,1fr) auto;
     align-items:center; gap:4px 8px; padding:0 2px 6px; }
   body.touch #title { font-size:clamp(16px, 2.5vmin, 21px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -146,40 +137,25 @@
   body.touch .tb-btn { min-height:44px; padding:4px 5px; font-size:clamp(11px, 1.75vmin, 15px); line-height:1.1;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   body.touch #help { display:none; }
-  body.touch #dpad { grid-template-columns:repeat(3, var(--pad)); grid-template-rows:repeat(3, var(--pad)); gap:6px; }
-  body.touch .pad { font-size:calc(var(--pad) * .4); border-radius:18px; }
-  body.touch #btnA { width:var(--talk); height:var(--talk); font-size:clamp(18px, 3.2vmin, 25px); border-radius:50%; }
   body.touch .mini-btn, body.touch #pz-hear, body.touch .lk-small, body.touch .ch, body.touch .lk-tab {
     min-height:44px; padding:6px 12px; font-size:15px; touch-action:manipulation; }
   body.touch .sw2 { width:42px; height:42px; }
   body.touch .sw { width:40px; height:40px; }
   body.touch .opt { min-height:48px; }
   body.touch .opt.social { min-height:56px; padding:.5em .7em; font-size:clamp(15px, 2.2vw, 24px); }
-  body.touch #puzzle, body.touch #paint, body.touch #bake, body.touch #simon { gap:.35em; padding:.45em .65em; }
+  body.touch #puzzle, body.touch #paint, body.touch #bake { gap:.35em; padding:.45em .65em; }
   body.touch #paint-canvas { max-width:540px; }
-  body.touch .simon-card { font-size:clamp(30px, 7.5vmin, 54px); }
-  body.touch #simon-pads { grid-template-columns:repeat(3, clamp(52px, 8.2vmin, 72px));
-    grid-template-rows:repeat(3, clamp(52px, 8.2vmin, 72px)); gap:.3em; }
-  body.touch .simon-pad { font-size:clamp(24px, 4.5vmin, 34px); }
-  body.touch .opt:active, body.touch .pad:active, body.touch #btnA:active, body.touch .tb-btn:active,
-  body.touch .mini-btn:active, body.touch .simon-pad:active, body.touch .bake-ing:active, body.touch .ch:active,
+  body.touch .opt:active, body.touch .tb-btn:active,
+  body.touch .mini-btn:active, body.touch .bake-ing:active, body.touch .ch:active,
   body.touch .lk-tab:active, body.touch .sw:active, body.touch .sw2:active, body.touch .lk-small:active,
   body.touch #pz-hear:active, body.touch #btnStart:active { filter:brightness(.93); }
   @media (orientation: portrait) {
     body.touch #stage { flex-direction:column; gap:8px; }
     body.touch #wrap { order:1; }
-    body.touch #touch { order:2; width:100%; max-width:720px; }
-    body.touch #rotate-tip { order:3; display:block; }
+    body.touch #rotate-tip { order:2; display:block; }
   }
-  body.touch.hide-pad #dpad { display:none; }
   @media (orientation: landscape) {
-    body.touch { --pad: clamp(50px, 7.4vmin, 62px); --talk: clamp(88px, 12.8vmin, 108px); }
     body.touch #stage { position:relative; display:flex; align-items:center; justify-content:center; padding:0 4px; }
-    body.touch #touch { display:block; position:absolute; inset:0; width:auto; padding:0; pointer-events:none; z-index:20; }
-    body.touch #dpad { position:absolute; left:max(10px, env(safe-area-inset-left));
-      bottom:max(10px, env(safe-area-inset-bottom)); pointer-events:auto; }
-    body.touch #btnA { position:absolute; right:max(14px, env(safe-area-inset-right));
-      bottom:max(14px, env(safe-area-inset-bottom)); pointer-events:auto; }
     body.touch #rotate-tip { display:none; }
   }
   @media (max-width: 620px) {
@@ -187,7 +163,7 @@
   }
 
   /* Painting, baking and copy-the-moves mini-games */
-  #paint, #bake, #simon { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
+  #paint, #bake { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
     border:3px solid var(--line); border-radius:20px; padding:.6em .8em; display:flex; flex-direction:column;
     gap:.45em; overflow:auto; font-size:clamp(13px, 1.8vw, 17px); }
   .mini-head { display:flex; align-items:center; justify-content:space-between; gap:.5em; flex-wrap:wrap; }
@@ -203,7 +179,7 @@
   #paint-area { flex:1; min-height:170px; display:flex; justify-content:center; align-items:center; }
   #paint-canvas { width:100%; max-width:660px; height:auto; max-height:52vh; aspect-ratio:16/9; background:#fffdf7;
     border:3px solid #e4d3b8; border-radius:14px; touch-action:none; cursor:crosshair; }
-  #paint-msg, #bake-msg, #simon-msg { min-height:1.4em; }
+  #paint-msg, #bake-msg { min-height:1.4em; }
   #bake-steps { display:flex; gap:.5em; align-items:center; justify-content:center; flex-wrap:wrap;
     font-size:clamp(24px, 4.5vw, 44px); min-height:1.6em; }
   .bake-chip { padding:.1em .35em; border-radius:14px; border:3px solid transparent; opacity:.35; }
@@ -223,17 +199,6 @@
   .cake-art { width:100%; height:100%; display:block; pointer-events:none; }
   .deco { position:absolute; z-index:2; font-size:20px; transform:translate(-50%,-50%); pointer-events:none;
     filter:drop-shadow(0 1px 1px rgba(90,60,60,.25)); }
-  #simon-seq { display:flex; gap:.5em; justify-content:center; align-items:center; flex-wrap:wrap; min-height:4.2em; }
-  .simon-card { font-size:clamp(28px, 7vw, 60px); width:1.45em; height:1.45em; display:grid; place-items:center;
-    border-radius:18px; border:4px solid var(--line); background:#fff; opacity:.22; transform:scale(.9);
-    transition:all .15s; }
-  .simon-card.on { opacity:1; transform:scale(1); border-color:#b39ae0; background:#efe8ff; box-shadow:0 0 0 3px #e4d8ff; }
-  .simon-card.done { opacity:1; transform:scale(1); border-color:#9fcb9c; background:#eef9eb; }
-  .simon-card.seen { opacity:1; transform:scale(1); }
-  #simon-pads { display:grid; grid-template-columns:repeat(3, minmax(48px, 4.7em));
-    grid-template-rows:repeat(3, minmax(48px, 4.7em)); gap:.3em; justify-content:center; }
-  .simon-pad { font:inherit; font-size:clamp(22px, 4vw, 34px); border-radius:14px; border:3px solid var(--line);
-    background:#fffaf0; color:var(--ink); cursor:pointer; touch-action:none; }
 </style>
 </head>
 <body>
@@ -317,16 +282,6 @@
     </div>
     <div id="bake-msg"></div>
   </div>
-  <div id="simon" class="hidden">
-    <div class="mini-head"><b>🌈 Copy the moves</b><div><button id="simon-hear" class="mini-btn">🔊 Hear it</button><button id="simon-done" class="mini-btn">Done ✓</button></div></div>
-    <div id="simon-seq"></div>
-    <div id="simon-pads">
-      <span></span><button class="simon-pad" data-dir="up">▲</button><span></span>
-      <button class="simon-pad" data-dir="left">◀</button><span></span><button class="simon-pad" data-dir="right">▶</button>
-      <span></span><button class="simon-pad" data-dir="down">▼</button><span></span>
-    </div>
-    <div id="simon-msg"></div>
-  </div>
   <div id="intro">
     <h1>🌼 Raya's Garden Day 🌼</h1>
     <p>Help Mama, Baba and Joylina on a sunny day, then visit the dollhouse to swim, paint and bake.</p>
@@ -336,14 +291,6 @@
   </div>
 </div>
 
-<div id="touch" class="hidden">
-  <div id="dpad">
-    <span></span><button class="pad" data-dir="up" aria-label="Walk up">▲</button><span></span>
-    <button class="pad" data-dir="left" aria-label="Walk left">◀</button><span></span><button class="pad" data-dir="right" aria-label="Walk right">▶</button>
-    <span></span><button class="pad" data-dir="down" aria-label="Walk down">▼</button><span></span>
-  </div>
-  <button id="btnA" aria-label="Talk">Talk</button>
-</div>
 <div id="rotate-tip" class="hidden">↻ Turn your tablet sideways for a bigger game</div>
 </div>
 <div id="help">Arrow keys or WASD to walk · Space to talk, read signs, or hop · Works offline</div>
@@ -410,11 +357,10 @@ const el = {
   puzzle: $('puzzle'), pzWho: $('pz-who'), pzQ: $('pz-q'), pzPic: $('pz-pic'), pzOpts: $('pz-opts'),
   pzMsg: $('pz-msg'), pzHear: $('pz-hear'), intro: $('intro'), stars: $('stars'),
   btnLevel: $('btnLevel'), btnVoice: $('btnVoice'), btnMusic: $('btnMusic'), btnDance: $('btnDance'), btnNewDay: $('btnNewDay'), btnStart: $('btnStart'),
-  touch: $('touch'), btnA: $('btnA'), help: $('help'), introKeys: $('intro-keys'), rotateTip: $('rotate-tip'),
+  help: $('help'), introKeys: $('intro-keys'), rotateTip: $('rotate-tip'),
   paint: $('paint'), paintDone: $('paint-done'), paintTools: $('paint-tools'), paintCanvas: $('paint-canvas'),
   paintMsg: $('paint-msg'), bake: $('bake'), bakeDone: $('bake-done'), bakeSteps: $('bake-steps'),
   bakeIngredients: $('bake-ingredients'), bakeBowl: $('bake-bowl'), bakeCake: $('bake-cake'), bakeMsg: $('bake-msg'),
-  simon: $('simon'), simonHear: $('simon-hear'), simonDone: $('simon-done'), simonSeq: $('simon-seq'), simonMsg: $('simon-msg'),
 };
 
 /* ---------- Saved settings ---------- */
@@ -1620,11 +1566,48 @@ function fairyPuzzle() {
     optClass: 'social', wrong, success: '<span class="hl">Great choice!</span>', successSay: right.fb };
 }
 
+/* Rainbow pillow cat: hear a number, then find it. Easy is 11 to 20, harder is 21 to 50. */
+const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
+function numberWord(n) {
+  if (n < 10) return ONES[n];
+  if (n < 20) return TEENS[n - 10];
+  return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+}
+const capWord = n => { const w = numberWord(n); return w[0].toUpperCase() + w.slice(1) + '.'; };
+const NUM_ASK = 'Which number do I say?';
+function numberOpts(n, lo, hi) {
+  const ok = v => v >= lo && v <= hi && v !== n;
+  const tricky = [];
+  if (n >= 21) {
+    const swap = (n % 10) * 10 + Math.floor(n / 10);  // 23 and 32 look alike
+    if (n % 10 && ok(swap)) tricky.push(swap);
+    if (n % 10 === 0 && ok(n / 10 + 10)) tricky.push(n / 10 + 10);  // thirty and thirteen sound alike
+  }
+  const near = shuffle([n - 2, n - 1, n + 1, n + 2].filter(ok));
+  const set = new Set([n]);
+  if (tricky.length && Math.random() < 0.5) set.add(tricky[0]);
+  for (const v of near) { if (set.size >= 3) break; set.add(v); }
+  return [...set].sort((a, b) => a - b);
+}
+function pillowPuzzle() {
+  const [lo, hi] = state.level === 1 ? [11, 20] : [21, 50];
+  const all = []; for (let v = lo; v <= hi; v++) all.push(v);
+  const n = freshPick('pillow', all);
+  const word = capWord(n);
+  return { who: 'pillow', question: 'Listen! Which number do I say?', say: `${NUM_ASK} ${word}`,
+    sayParts: [{ text: NUM_ASK, gapAfter: .25 }, { text: word }],
+    pic: `<div class="bigpic listen" onclick="document.getElementById('pz-hear').click()">🐱👂</div>${state.voice ? '' : `<div class="eq">${numberWord(n)}</div>`}`,
+    options: numberOpts(n, lo, hi), answer: n,
+    success: `<span class="eq"><span class="hl">${n}</span> ${numberWord(n)}</span>`, successSay: `Yes! ${word}` };
+}
+
 const TRY_AGAIN = ['Hmm, not that one. Try again!', 'Good try! Pick another one.', 'Almost! Try again.'];
 const STORY = {
   welcome: { who: 'story', text: 'Good morning, Raya! It is a sunny day. ☀️' },
   howKeys: { who: 'story', text: 'Use the arrow keys to walk. Press Space to talk to your family.' },
-  howTouch: { who: 'story', text: 'Use the arrows to walk. Tap Talk to talk to your family.' },
+  howTouch: { who: 'story', text: 'Tap the ground to walk. Tap your family to talk to them.' },
   newDay: { who: 'story', text: 'Good morning, Raya! A new sunny day. ☀️' },
   picnic1: [
     { who: 'story', text: 'Raya helped Mama, Baba and Joylina today!' },
@@ -1648,8 +1631,6 @@ const STORY = {
   bakeStir: { who: 'sprinkles', text: 'Stir, stir, stir!' },
   bakeDecorate: { who: 'sprinkles', text: 'Now decorate the cake!' },
   bakeDone: { who: 'sprinkles', text: 'Your cake looks yummy! ⭐' },
-  simonHello: { who: 'pillow', text: 'Let us play Copy the moves! Watch the arrows, then press them.' },
-  simonPraise: { who: 'pillow', text: 'You did it! What a good listener! ⭐' },
   dance: { who: 'story', text: 'Dance party! Everybody dance! 🎉' },
   danceStop: { who: 'story', text: 'What a fun dance!' },
   party1: [
@@ -1726,10 +1707,10 @@ const TALK = {
     make: fairyPuzzle,
   },
   pillow: {
-    hello: [{ who: 'pillow', text: 'Yawn... hello! I am the rainbow pillow cat.' }, { who: 'pillow', text: 'Let us play Copy the moves with the arrow keys.' }, { who: 'raya', text: 'I am ready!' }],
-    again: ['Let us play again!', 'Watch my arrows!', 'One more game?'],
-    thanks: ['You did it!', 'What a good listener!', 'Hooray! You remembered!'],
-    open: openSimon,
+    hello: [{ who: 'pillow', text: 'Yawn... hello! I am the rainbow pillow cat.' }, { who: 'pillow', text: 'Let us play a number game. Listen to my number, then find it!' }, { who: 'raya', text: 'I am ready!' }],
+    again: ['Let us play again!', 'Listen to my number!', 'One more game?'],
+    thanks: ['You did it!', 'What a good listener!', 'Hooray! You know your numbers!'],
+    make: pillowPuzzle,
   },
 };
 
@@ -1784,7 +1765,7 @@ function choose(i) {
     chime();
     state.stars++; save();
     p.npc.helped = true; updateHud();
-    el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap the green button' : 'Press Space'} to go on</div>`;
+    el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap anywhere' : 'Press Space'} to go on</div>`;
     speak(p.successSay, p.who);
   } else {
     p.tried.add(i);
@@ -1982,101 +1963,6 @@ el.bakeCake.addEventListener('pointerdown', ev => {
   if (bake.deco >= 6) el.bakeMsg.textContent = 'Your cake is ready! Tap Done.';
 });
 
-/* ---------- Rainbow pillow cat's copy-the-moves game ---------- */
-const SIMON_ARROW = { up: '▲', down: '▼', left: '◀', right: '▶' };
-const SIMON_WORD = { up: 'Up', down: 'Down', left: 'Left', right: 'Right' };
-const simon = { open: false, seq: [], i: 0, phase: 'idle', timer: 0, shown: -1, npc: null, done: false };
-function openSimon(npc) {
-  simon.open = true; simon.npc = npc; simon.done = false;
-  el.simon.classList.remove('hidden'); dirStack.length = 0;
-  speak(STORY.simonHello.text, STORY.simonHello.who);
-  startSimonRound(2);
-  simon.timer = -1.6;
-}
-function startSimonRound(len) {
-  simon.seq = Array.from({ length: len }, () => pick(['up', 'down', 'left', 'right']));
-  simon.i = 0; simon.phase = 'show'; simon.timer = 0; simon.shown = -1;
-  el.simonMsg.textContent = 'Watch the arrows...';
-  renderSimon();
-}
-function renderSimon() {
-  el.simonSeq.innerHTML = '';
-  simon.seq.forEach((d, i) => {
-    const c = document.createElement('div'); c.className = 'simon-card';
-    const visible = simon.phase === 'show' ? i <= simon.shown
-      : simon.phase === 'done' || simon.phase === 'retry' || simon.phase === 'input';
-    c.textContent = visible ? SIMON_ARROW[d] : '·';
-    if (visible) {
-      if (simon.phase === 'input') c.classList.add(i < simon.i ? 'done' : i === simon.i ? 'on' : 'seen');
-      else c.classList.add('on');
-    }
-    el.simonSeq.appendChild(c);
-  });
-  if (simon.phase === 'input') el.simonMsg.textContent = `Your turn! Press ${simon.i + 1} of ${simon.seq.length}.`;
-  else if (simon.phase === 'retry') el.simonMsg.textContent = 'Oops! Watch again.';
-  else if (simon.phase === 'done') el.simonMsg.textContent = 'You did it! ⭐ Tap Hear it to play again.';
-}
-function updateSimon(dt) {
-  if (!simon.open) return;
-  if (simon.phase === 'show') {
-    simon.timer += dt;
-    const step = 0.72;
-    const want = Math.min(simon.seq.length - 1, Math.floor((simon.timer - 0.25) / step));
-    if (simon.timer >= 0.25 && want > simon.shown) {
-      simon.shown = want;
-      const d = simon.seq[simon.shown];
-      tone(520 + simon.shown * 55, 0, .18, .05);
-      speak(SIMON_WORD[d], 'pillow');
-      renderSimon();
-    }
-    // Start accepting keys soon after the last arrow appears. Waiting a whole
-    // extra beat made fast players' second press fall into the gap and count
-    // as a wrong answer.
-    if (simon.timer > 0.25 + (simon.seq.length - 1) * step + 0.45) {
-      simon.phase = 'input'; simon.i = 0; simon.timer = 0; renderSimon();
-    }
-  } else if (simon.phase === 'retry') {
-    simon.timer += dt;
-    if (simon.timer > 1.3) startSimonRound(simon.seq.length);
-  }
-}
-function simonInput(dir) {
-  if (!simon.open) return;
-  if (simon.phase === 'show') {
-    // Be forgiving: if the arrows have all been shown, a press counts right
-    // away instead of being dropped during the hand-over to the input phase.
-    const step = 0.72, lastShownAt = 0.25 + (simon.seq.length - 1) * step;
-    if (simon.shown < simon.seq.length - 1 || simon.timer < lastShownAt + 0.18) return;
-    simon.phase = 'input'; simon.i = 0; simon.timer = 0; renderSimon();
-  }
-  if (simon.phase !== 'input') return;
-  if (dir === simon.seq[simon.i]) {
-    simon.i++; pop();
-    if (simon.i >= simon.seq.length) simonSuccess(); else renderSimon();
-  } else {
-    softNo(); simon.phase = 'retry'; simon.timer = 0; simon.shown = simon.seq.length - 1; renderSimon();
-  }
-}
-function simonSuccess() {
-  simon.phase = 'done'; simon.done = true; renderSimon();
-  speak(STORY.simonPraise.text, STORY.simonPraise.who);
-  if (simon.npc && !simon.npc.helped) {
-    simon.npc.helped = true; state.stars++; save(); updateHud(); chime();
-  }
-}
-function closeSimon() { simon.open = false; simon.phase = 'idle'; el.simon.classList.add('hidden'); }
-document.querySelectorAll('.simon-pad').forEach(b => b.addEventListener('click', () => { simonInput(b.dataset.dir); b.blur(); }));
-el.simonHear.addEventListener('click', () => {
-  if (!simon.open) return;
-  if (simon.phase === 'done') startSimonRound(Math.min(6, simon.seq.length + 1));
-  else startSimonRound(Math.max(2, simon.seq.length));
-});
-el.simonDone.addEventListener('click', () => {
-  const won = simon.done; closeSimon();
-  if (won) showDialog([{ who: 'pillow', text: pick(TALK.pillow.thanks) }], () => {
-    if (!state.celebrated && npcs.every(n => n.helped)) celebrate();
-  });
-});
 el.paintDone.addEventListener('click', finishPaint);
 el.bakeDone.addEventListener('click', finishBake);
 
@@ -2195,14 +2081,27 @@ function confirmNewDay() {
 }
 noFocus(el.btnNewDay, confirmNewDay);
 noFocus(el.pzHear, () => { if (puzzle) speakPuzzle(puzzle); });
-el.dialog.addEventListener('click', () => advanceDialog());
+// While someone is talking, a tap or click anywhere moves the talk on. The tap
+// is used up here so it does not also walk, press a button or open something.
+let swallowClickUntil = 0;
+document.addEventListener('pointerdown', ev => {
+  if (!dialog || puzzle || fade) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  ev.preventDefault(); ev.stopPropagation();
+  swallowClickUntil = performance.now() + 700;
+  if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+  advanceDialog();
+}, true);
+document.addEventListener('click', ev => {
+  if (performance.now() < swallowClickUntil) { swallowClickUntil = 0; ev.preventDefault(); ev.stopPropagation(); }
+}, true);
 el.puzzle.addEventListener('click', () => { if (puzzle && puzzle.locked) finishPuzzle(); });
 noFocus(el.btnStart, startGame);
 
 function newDay() {
   hearts = []; fade = null; tapMarker = null;
   paintedToday = false; bakedToday = false; swimHinted = false;
-  closePaint(); closeBake(); closeSimon(); closeLooks();
+  closePaint(); closeBake(); closeLooks();
   Object.values(WORLDS).forEach(w => { w.celebrated = false; });
   gardenNpcs.concat(houseNpcs).forEach(n => { n.helped = false; n.met = false; n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; });
   setWorld('garden');
@@ -2296,13 +2195,12 @@ function keyDir(e) {
   return null;
 }
 const isAction = e => e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad0' || e.code === 'Numpad5' || e.code === 'NumpadEnter';
-const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open || simon.open;
+const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open;
 
 function pressAction() {
   if (lk.open) { closeLooks(); return; }
   if (paint.open) { finishPaint(); return; }
   if (bake.open) { finishBake(); return; }
-  if (simon.open) { if (simon.done) el.simonDone.click(); else closeSimon(); return; }
   if (!started) { startGame(); return; }
   if (puzzle) { if (puzzle.locked) finishPuzzle(); else choose(puzzle.sel); return; }
   if (dialog) { advanceDialog(); return; }
@@ -2326,18 +2224,6 @@ window.addEventListener('keydown', e => {
   if (lk.open) { if (e.key === 'Escape' || (isAction(e) && !e.repeat)) { e.preventDefault(); closeLooks(); } return; }
   if (paint.open) { if (e.key === 'Escape') { e.preventDefault(); closePaint(); } return; }
   if (bake.open) { if (e.key === 'Escape') { e.preventDefault(); closeBake(); } return; }
-  if (simon.open) {
-    if (e.key === 'Escape') { e.preventDefault(); closeSimon(); return; }
-    if (d) { e.preventDefault(); if (!e.repeat) simonInput(d); return; }
-    // Space/Enter only replays after a finished round. During play they must
-    // not wipe out the player's progress.
-    if (isAction(e) && !e.repeat) {
-      e.preventDefault();
-      if (simon.phase === 'done') el.simonHear.click();
-      return;
-    }
-    return;
-  }
   if (d || isAction(e)) e.preventDefault();
   if (puzzle && !puzzle.locked) {
     if (d === 'left' || d === 'up') { moveSel(-1); return; }
@@ -2399,7 +2285,10 @@ function tapWalkTo(tx, ty) {
     tapPath = path; tapPending = e; tapMarker = { x: tx, y: ty, life: 0 };
   } else {
     if (curSolid.has(tileAt(tx, ty))) return;
-    if (!player.moving && tx === player.x && ty === player.y) return;
+    if (!player.moving && tx === player.x && ty === player.y) {  // tap Raya to hop
+      if (player.hop === 0) player.hop = 0.0001;
+      return;
+    }
     const path = tapBfs(startX, startY, (x, y) => x === tx && y === ty);
     if (!path || !path.length) return;
     tapPath = path; tapPending = null; tapMarker = { x: tx, y: ty, life: 0 };
@@ -2434,13 +2323,11 @@ function fitGame() {
   const sr = stage.getBoundingClientRect();
   if (!sr.width || !sr.height) return;
   let availW = sr.width - 12, availH = sr.height - 8;
-  if (isTouch && el.touch && !el.touch.classList.contains('hidden') &&
-      !window.matchMedia('(orientation: landscape)').matches) {
-    // Portrait: controls sit below the game, so save room for them.
-    const tr = el.touch.getBoundingClientRect();
+  if (isTouch && !window.matchMedia('(orientation: landscape)').matches) {
+    // Portrait: the turn-sideways tip sits below the game, so save room for it.
     const tipR = el.rotateTip && !el.rotateTip.classList.contains('hidden') ? el.rotateTip.getBoundingClientRect() : null;
     const tipH = tipR ? tipR.height : 0;
-    availH = sr.height - tr.height - tipH - 16;
+    availH = sr.height - tipH - 16;
   }
   const ratio = 640 / 448;
   const maxW = isTouch ? 1200 : 960;
@@ -2456,25 +2343,9 @@ function enableTouch() {
   if (touchReady) return;
   touchReady = true;
   document.body.classList.add('touch');
-  el.touch.classList.remove('hidden');
   if (el.rotateTip) el.rotateTip.classList.remove('hidden');
-  el.help.textContent = 'Use the arrows or tap the garden to walk · Tap the green button for Talk, Read, Enter or Hop · Works offline';
-  el.introKeys.textContent = 'Hold the arrows or tap the garden to walk. Tap the big green button to talk, read, or open.';
-  document.querySelectorAll('.pad').forEach(b => {
-    const d = b.dataset.dir;
-    const release = () => { const i = dirStack.indexOf(d); if (i >= 0) dirStack.splice(i, 1); };
-    b.addEventListener('pointerdown', ev => {
-      ev.preventDefault();
-      stopTapWalk();
-      if (simon.open) { simonInput(d); return; }
-      if (paint.open || bake.open) return;
-      if (puzzle && !puzzle.locked) { moveSel(d === 'left' || d === 'up' ? -1 : 1); return; }
-      if (busy()) return;
-      if (!dirStack.includes(d)) dirStack.push(d);
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => b.addEventListener(t, release));
-  });
-  el.btnA.addEventListener('pointerdown', ev => { ev.preventDefault(); pressAction(); });
+  el.help.textContent = 'Tap where you want to walk · Tap a friend or sign to talk or read · Tap Raya to hop · Works offline';
+  el.introKeys.textContent = 'Tap the ground to walk there. Tap a friend, sign or door to talk, read, or go in. Tap Raya to hop.';
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('dblclick', e => e.preventDefault());
@@ -2508,7 +2379,6 @@ function update(dt) {
     if (!fade.midDone && fade.t >= fade.dur / 2) { fade.midDone = true; fade.mid && fade.mid(); }
     if (fade.t >= fade.dur) { const end = fade.end; fade = null; end && end(); }
   }
-  updateSimon(dt);
   musicTick(dt);
   if (dance.on) {
     dance.heartT -= dt;
@@ -2681,33 +2551,10 @@ function draw() {
   }
 }
 
-let actionLabelCache = '';
-function updateActionLabel() {
-  const hidePad = paint.open || bake.open || lk.open;
-  if (document.body.classList.contains('hide-pad') !== hidePad) document.body.classList.toggle('hide-pad', hidePad);
-  if (!isTouch) return;
-  let label = 'Talk';
-  if (!started) label = 'Start ▶';
-  else if (lk.open || paint.open || bake.open) label = 'Done ✓';
-  else if (simon.open) label = simon.done ? 'Next ▶' : 'Done ✓';
-  else if (puzzle) label = puzzle.locked ? 'Next ▶' : 'Choose';
-  else if (dialog) label = 'Next ▶';
-  else if (fade || player.moving) label = '…';
-  else {
-    const e = getTarget();
-    label = !e ? 'Hop' : e.kind === 'npc' ? 'Talk' : e.kind === 'door' ? 'Enter' : e.kind === 'sign' ? 'Read'
-      : e.kind === 'paint' ? 'Paint' : e.kind === 'bake' ? 'Bake' : 'Talk';
-  }
-  if (label !== actionLabelCache) {
-    actionLabelCache = label; el.btnA.textContent = label; el.btnA.setAttribute('aria-label', label);
-  }
-}
-
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
   update(dt); draw(); if (lk.open) drawLookPreview();
-  updateActionLabel();
   requestAnimationFrame(frame);
 }
 updateHud();
@@ -2731,7 +2578,7 @@ function fixedLines() {
   const out = [];
   const add = l => out.push([l.who, l.say || l.text]);
   Object.values(STORY).forEach(v => (Array.isArray(v) ? v : [v]).forEach(add));
-  gardenSigns.concat(houseSigns).filter(sg => sg.kind !== 'door').forEach(sg => signLines(sg).forEach(add));
+  gardenSigns.concat(houseSigns).filter(sg => sg.kind !== 'door' && sg.word).forEach(sg => signLines(sg).forEach(add));
   for (const id in TALK) {
     TALK[id].hello.forEach(add);
     TALK[id].again.concat(TALK[id].thanks, TRY_AGAIN).forEach(t => out.push([id, t]));
@@ -2740,18 +2587,19 @@ function fixedLines() {
     out.push(['fairy', sc.text]);
     sc.choices.forEach(c => { out.push(['fairy', c.t]); out.push(['fairy', c.fb]); });
   });
-  Object.values(SIMON_WORD).forEach(w => out.push(['pillow', w]));
+  out.push(['pillow', NUM_ASK], ['pillow', 'Yes!']);
+  for (let v = 11; v <= 50; v++) out.push(['pillow', capWord(v)]);
   return out;
 }
 window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitSay, CLIPS, lk, WORLDS, setWorld,
   get npcs() { return npcs; }, get signs() { return signs; }, get curMap() { return curMap; }, get curSolid() { return curSolid; },
   get worldName() { return worldName; }, get dialog() { return dialog; }, get puzzle() { return puzzle; }, get fade() { return fade; }, pressAction,
-  get followers() { return followers; }, get simon() { return simon; }, get paint() { return paint; }, get bake() { return bake; },
+  get followers() { return followers; }, get paint() { return paint; }, get bake() { return bake; },
   get dance() { return dance; }, toggleDance, tapWalkTo, get tapPath() { return tapPath; }, get tapPending() { return tapPending; }, fitGame, enableTouch,
   get isTouch() { return isTouch; }, get tapMarker() { return tapMarker; },
   get audio() { return { ctx: !!actx, state: actx && actx.state, step: musicStep, t: musicT }; },
-  openPaint, closePaint, openBake, closeBake, openSimon, closeSimon, fairyPuzzle,
-  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, luluPuzzle, baoPuzzle, pipPuzzle, coralPuzzle, sprinklesPuzzle, fairyPuzzle } };
+  openPaint, closePaint, openBake, closeBake, fairyPuzzle, pillowPuzzle,
+  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, luluPuzzle, baoPuzzle, pipPuzzle, coralPuzzle, sprinklesPuzzle, fairyPuzzle, pillowPuzzle } };
 })();
 </script>
 </body>

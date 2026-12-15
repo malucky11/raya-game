@@ -5502,64 +5502,16 @@
   "say": "Your cake looks yummy! ⭐"
  },
  {
-  "id": "pillow-001",
-  "voice": "pillow",
-  "text": "Let us play Copy the moves! Watch the arrows, then press them.",
-  "say": "Let us play Copy the moves! Watch the arrows, then press them."
- },
- {
-  "id": "pillow-002",
-  "voice": "pillow",
-  "text": "You did it! What a good listener! ⭐",
-  "say": "You did it! What a good listener! ⭐"
- },
- {
-  "id": "pillow-003",
-  "voice": "pillow",
-  "text": "Up",
-  "say": "Up"
- },
- {
-  "id": "pillow-004",
-  "voice": "pillow",
-  "text": "Down",
-  "say": "Down"
- },
- {
-  "id": "pillow-005",
-  "voice": "pillow",
-  "text": "Left",
-  "say": "Left"
- },
- {
-  "id": "pillow-006",
-  "voice": "pillow",
-  "text": "Right",
-  "say": "Right"
- },
- {
   "id": "pillow-007",
   "voice": "pillow",
   "text": "Yawn... hello! I am the rainbow pillow cat.",
   "say": "Yawn... hello! I am the rainbow pillow cat."
  },
  {
-  "id": "pillow-008",
-  "voice": "pillow",
-  "text": "Let us play Copy the moves with the arrow keys.",
-  "say": "Let us play Copy the moves with the arrow keys."
- },
- {
   "id": "pillow-009",
   "voice": "pillow",
   "text": "Let us play again!",
   "say": "Let us play again!"
- },
- {
-  "id": "pillow-010",
-  "voice": "pillow",
-  "text": "Watch my arrows!",
-  "say": "Watch my arrows!"
  },
  {
   "id": "pillow-011",
@@ -5578,12 +5530,6 @@
   "voice": "pillow",
   "text": "What a good listener!",
   "say": "What a good listener!"
- },
- {
-  "id": "pillow-014",
-  "voice": "pillow",
-  "text": "Hooray! You remembered!",
-  "say": "Hooray! You remembered!"
  },
  {
   "id": "fairy-001",
@@ -5920,5 +5866,287 @@
   "voice": "raya",
   "text": "garden!",
   "say": "garden!"
+ },
+ {
+  "id": "pillow-015",
+  "voice": "pillow",
+  "text": "Let us play a number game. Listen to my number, then find it!",
+  "say": "Let us play a number game. Listen to my number, then find it!"
+ },
+ {
+  "id": "pillow-016",
+  "voice": "pillow",
+  "text": "Listen to my number!",
+  "say": "Listen to my number!"
+ },
+ {
+  "id": "pillow-017",
+  "voice": "pillow",
+  "text": "Hooray! You know your numbers!",
+  "say": "Hooray! You know your numbers!"
+ },
+ {
+  "id": "pillow-018",
+  "voice": "pillow",
+  "text": "Which number do I say?",
+  "say": "Which number do I say?"
+ },
+ {
+  "id": "pillow-019",
+  "voice": "pillow",
+  "text": "Yes!",
+  "say": "Yes!"
+ },
+ {
+  "id": "pillow-020",
+  "voice": "pillow",
+  "text": "Eleven.",
+  "say": "Eleven."
+ },
+ {
+  "id": "pillow-021",
+  "voice": "pillow",
+  "text": "Twelve.",
+  "say": "Twelve."
+ },
+ {
+  "id": "pillow-022",
+  "voice": "pillow",
+  "text": "Thirteen.",
+  "say": "Thirteen."
+ },
+ {
+  "id": "pillow-023",
+  "voice": "pillow",
+  "text": "Fourteen.",
+  "say": "Fourteen."
+ },
+ {
+  "id": "pillow-024",
+  "voice": "pillow",
+  "text": "Fifteen.",
+  "say": "Fifteen."
+ },
+ {
+  "id": "pillow-025",
+  "voice": "pillow",
+  "text": "Sixteen.",
+  "say": "Sixteen."
+ },
+ {
+  "id": "pillow-026",
+  "voice": "pillow",
+  "text": "Seventeen.",
+  "say": "Seventeen."
+ },
+ {
+  "id": "pillow-027",
+  "voice": "pillow",
+  "text": "Eighteen.",
+  "say": "Eighteen."
+ },
+ {
+  "id": "pillow-028",
+  "voice": "pillow",
+  "text": "Nineteen.",
+  "say": "Nineteen."
+ },
+ {
+  "id": "pillow-029",
+  "voice": "pillow",
+  "text": "Twenty.",
+  "say": "Twenty."
+ },
+ {
+  "id": "pillow-030",
+  "voice": "pillow",
+  "text": "Twenty-one.",
+  "say": "Twenty-one."
+ },
+ {
+  "id": "pillow-031",
+  "voice": "pillow",
+  "text": "Twenty-two.",
+  "say": "Twenty-two."
+ },
+ {
+  "id": "pillow-032",
+  "voice": "pillow",
+  "text": "Twenty-three.",
+  "say": "Twenty-three."
+ },
+ {
+  "id": "pillow-033",
+  "voice": "pillow",
+  "text": "Twenty-four.",
+  "say": "Twenty-four."
+ },
+ {
+  "id": "pillow-034",
+  "voice": "pillow",
+  "text": "Twenty-five.",
+  "say": "Twenty-five."
+ },
+ {
+  "id": "pillow-035",
+  "voice": "pillow",
+  "text": "Twenty-six.",
+  "say": "Twenty-six."
+ },
+ {
+  "id": "pillow-036",
+  "voice": "pillow",
+  "text": "Twenty-seven.",
+  "say": "Twenty-seven."
+ },
+ {
+  "id": "pillow-037",
+  "voice": "pillow",
+  "text": "Twenty-eight.",
+  "say": "Twenty-eight."
+ },
+ {
+  "id": "pillow-038",
+  "voice": "pillow",
+  "text": "Twenty-nine.",
+  "say": "Twenty-nine."
+ },
+ {
+  "id": "pillow-039",
+  "voice": "pillow",
+  "text": "Thirty.",
+  "say": "Thirty."
+ },
+ {
+  "id": "pillow-040",
+  "voice": "pillow",
+  "text": "Thirty-one.",
+  "say": "Thirty-one."
+ },
+ {
+  "id": "pillow-041",
+  "voice": "pillow",
+  "text": "Thirty-two.",
+  "say": "Thirty-two."
+ },
+ {
+  "id": "pillow-042",
+  "voice": "pillow",
+  "text": "Thirty-three.",
+  "say": "Thirty-three."
+ },
+ {
+  "id": "pillow-043",
+  "voice": "pillow",
+  "text": "Thirty-four.",
+  "say": "Thirty-four."
+ },
+ {
+  "id": "pillow-044",
+  "voice": "pillow",
+  "text": "Thirty-five.",
+  "say": "Thirty-five."
+ },
+ {
+  "id": "pillow-045",
+  "voice": "pillow",
+  "text": "Thirty-six.",
+  "say": "Thirty-six."
+ },
+ {
+  "id": "pillow-046",
+  "voice": "pillow",
+  "text": "Thirty-seven.",
+  "say": "Thirty-seven."
+ },
+ {
+  "id": "pillow-047",
+  "voice": "pillow",
+  "text": "Thirty-eight.",
+  "say": "Thirty-eight."
+ },
+ {
+  "id": "pillow-048",
+  "voice": "pillow",
+  "text": "Thirty-nine.",
+  "say": "Thirty-nine."
+ },
+ {
+  "id": "pillow-049",
+  "voice": "pillow",
+  "text": "Forty.",
+  "say": "Forty."
+ },
+ {
+  "id": "pillow-050",
+  "voice": "pillow",
+  "text": "Forty-one.",
+  "say": "Forty-one."
+ },
+ {
+  "id": "pillow-051",
+  "voice": "pillow",
+  "text": "Forty-two.",
+  "say": "Forty-two."
+ },
+ {
+  "id": "pillow-052",
+  "voice": "pillow",
+  "text": "Forty-three.",
+  "say": "Forty-three."
+ },
+ {
+  "id": "pillow-053",
+  "voice": "pillow",
+  "text": "Forty-four.",
+  "say": "Forty-four."
+ },
+ {
+  "id": "pillow-054",
+  "voice": "pillow",
+  "text": "Forty-five.",
+  "say": "Forty-five."
+ },
+ {
+  "id": "pillow-055",
+  "voice": "pillow",
+  "text": "Forty-six.",
+  "say": "Forty-six."
+ },
+ {
+  "id": "pillow-056",
+  "voice": "pillow",
+  "text": "Forty-seven.",
+  "say": "Forty-seven."
+ },
+ {
+  "id": "pillow-057",
+  "voice": "pillow",
+  "text": "Forty-eight.",
+  "say": "Forty-eight."
+ },
+ {
+  "id": "pillow-058",
+  "voice": "pillow",
+  "text": "Forty-nine.",
+  "say": "Forty-nine."
+ },
+ {
+  "id": "pillow-059",
+  "voice": "pillow",
+  "text": "Fifty.",
+  "say": "Fifty."
+ },
+ {
+  "id": "story-031",
+  "voice": "story",
+  "text": "Tap the ground to walk.",
+  "say": "Tap the ground to walk."
+ },
+ {
+  "id": "story-032",
+  "voice": "story",
+  "text": "Tap your family to talk to them.",
+  "say": "Tap your family to talk to them."
  }
 ]
