@@ -69,10 +69,17 @@
   .eq { font-size:clamp(24px, 4.6vw, 46px); font-weight:bold; }
   .faded { opacity:.2; }
   #pz-opts { display:flex; gap:.8em; justify-content:center; flex-wrap:wrap; margin-top:.2em; }
+  #pz-opts.social-opts { flex-direction:column; align-items:stretch; flex-wrap:nowrap; width:100%; max-width:35em; gap:.45em; }
   .opt { font:inherit; font-size:clamp(26px, 5vw, 50px); font-weight:bold; min-width:2.3em; padding:.12em .5em;
     border-radius:18px; border:4px solid var(--line); background:#fff; color:var(--ink); cursor:pointer;
     transition: transform .15s, opacity .3s, background .3s; }
   .opt.word { font-size:clamp(22px, 4vw, 40px); letter-spacing:.08em; }
+  .opt.social { display:flex; align-items:center; gap:.6em; width:100%; font-size:clamp(15px, 2.1vw, 24px);
+    font-weight:normal; min-width:0; padding:.42em .65em; text-align:left; max-width:none; line-height:1.25; }
+  .opt.social .opt-num { flex:0 0 auto; width:1.7em; height:1.7em; display:grid; place-items:center;
+    border-radius:50%; background:#f6d48b; border:3px solid #d9a94c; font-size:.95em; font-weight:bold; }
+  .opt.social .opt-text { flex:1 1 auto; }
+  .opt.speaking { border-color:#e0b45c; background:#fff8e6; box-shadow:0 0 0 4px rgba(255,214,120,.55); }
   .opt.sel { border-color:#8fb996; transform:translateY(-3px); box-shadow:0 5px 0 #cfe3cf; }
   .opt.tried { opacity:.28; cursor:default; transform:none; box-shadow:none; }
   .opt.right { background:#d9f0d6; border-color:#7cb67c; }
@@ -147,7 +154,7 @@
   body.touch .sw2 { width:42px; height:42px; }
   body.touch .sw { width:40px; height:40px; }
   body.touch .opt { min-height:48px; }
-  body.touch .opt.social { padding:.45em .8em; }
+  body.touch .opt.social { min-height:56px; padding:.5em .7em; font-size:clamp(15px, 2.2vw, 24px); }
   body.touch #puzzle, body.touch #paint, body.touch #bake, body.touch #simon { gap:.35em; padding:.45em .65em; }
   body.touch #paint-canvas { max-width:540px; }
   body.touch .simon-card { font-size:clamp(30px, 7.5vmin, 54px); }
@@ -216,8 +223,6 @@
   .cake-art { width:100%; height:100%; display:block; pointer-events:none; }
   .deco { position:absolute; z-index:2; font-size:20px; transform:translate(-50%,-50%); pointer-events:none;
     filter:drop-shadow(0 1px 1px rgba(90,60,60,.25)); }
-  .opt.social { font-size:clamp(13px, 2vw, 20px); font-weight:normal; min-width:0; padding:.45em .8em;
-    text-align:left; max-width:32em; line-height:1.25; }
   #simon-seq { display:flex; gap:.5em; justify-content:center; align-items:center; flex-wrap:wrap; min-height:4.2em; }
   .simon-card { font-size:clamp(28px, 7vw, 60px); width:1.45em; height:1.45em; display:grid; place-items:center;
     border-radius:18px; border:4px solid var(--line); background:#fff; opacity:.22; transform:scale(.9);
@@ -452,18 +457,22 @@ function initAudio() {
   }
   if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
 }
-function tone(freq, start, dur, vol) {
+function toneAt(freq, when, dur, vol) {
   if (!actx) return;
   try {
     const o = actx.createOscillator(), gn = actx.createGain();
     o.type = 'sine'; o.frequency.value = freq;
-    const t0 = actx.currentTime + start;
+    const t0 = when;
     gn.gain.setValueAtTime(0, t0);
     gn.gain.linearRampToValueAtTime(vol, t0 + 0.03);
     gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(gn); gn.connect(actx.destination);
     o.start(t0); o.stop(t0 + dur + 0.05);
   } catch (e) {}
+}
+function tone(freq, start, dur, vol) {
+  if (!actx) return;
+  toneAt(freq, actx.currentTime + start, dur, vol);
 }
 const chime = () => { tone(523.25, 0, .6, .07); tone(659.25, .14, .6, .07); tone(783.99, .28, .9, .07); };
 const softNo = () => { tone(392, 0, .4, .04); tone(349.23, .16, .5, .04); };
@@ -527,7 +536,10 @@ const VOICE_OF = { mama: 'mama', baba: 'baba', joylina: 'joylina', raya: 'raya',
   lulu: 'lulu', bao: 'bao', pip: 'pip', coral: 'coral', sprinkles: 'sprinkles', fairy: 'fairy', pillow: 'pillow' };
 const splitSay = s => (stripEmoji(s).match(/[^.!?]+(?:[.!?]+|$)/g) || []).map(x => x.trim()).filter(Boolean);
 const bufCache = new Map();
-let playing = [], speakToken = 0;
+let playing = [], speakToken = 0, speechTimers = [];
+function clearSpeechCue() {
+  document.querySelectorAll('.opt.speaking').forEach(b => b.classList.remove('speaking'));
+}
 function b64ToBuf(b64) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
 function decodeClip(key) {
   if (!bufCache.has(key)) bufCache.set(key, new Promise((res, rej) => actx.decodeAudioData(b64ToBuf(CLIPS[key]), res, rej)));
@@ -535,8 +547,10 @@ function decodeClip(key) {
 }
 function stopSpeech() {
   speakToken++;
+  speechTimers.forEach(clearTimeout); speechTimers = [];
   playing.forEach(src => { try { src.stop(); } catch (e) {} });
   playing = [];
+  clearSpeechCue();
   if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) {} }
 }
 function pickVoice() {
@@ -553,35 +567,73 @@ function fallbackSpeak(text) { // the computer's own voice, only if a line has n
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-function speak(text, who) {
-  if (!state.voice || !text) return;
+function clipKeys(text, v) {
+  const whole = v + '|' + text, wholeClean = v + '|' + stripEmoji(text);
+  if (CLIPS[whole]) return [whole];
+  if (CLIPS[wholeClean]) return [wholeClean];
+  return splitSay(text).map(p => v + '|' + p);
+}
+// Speak one line, or a list of parts one after another. A part can be a string
+// or { text, cue, gapAfter }: cue adds soft notes (1-3) before that choice.
+function speakParts(parts, who) {
+  if (!state.voice || !parts || !parts.length) return;
   stopSpeech();
   const v = VOICE_OF[who] || 'story';
-  // Recordings are saved per line, so look for the whole line first. This
-  // keeps multi-sentence lines (and lines with emoji) in one clip. If there
-  // is no whole-line clip, fall back to sentence-by-sentence clips.
-  const whole = v + '|' + text, wholeClean = v + '|' + stripEmoji(text);
-  let keys;
-  if (CLIPS[whole]) keys = [whole];
-  else if (CLIPS[wholeClean]) keys = [wholeClean];
-  else keys = splitSay(text).map(p => v + '|' + p);
-  if (actx && keys.length && keys.every(k => CLIPS[k])) {
+  const list = parts.map(p => typeof p === 'string' ? { text: p } : p).filter(p => p && p.text);
+  if (!list.length) return;
+  const jobs = list.map(p => ({ ...p, keys: clipKeys(p.text, v) }));
+  const allThere = jobs.every(j => j.keys.length && j.keys.every(k => CLIPS[k]));
+  if (actx && allThere) {
     const token = speakToken;
     if (actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
-    Promise.all(keys.map(decodeClip)).then(bufs => {
+    Promise.all(jobs.flatMap(j => j.keys.map(decodeClip))).then(bufs => {
       if (token !== speakToken) return;
-      let t = actx.currentTime + 0.05;
-      bufs.forEach((b, i) => {
-        const rate = CLIP_RATE[keys[i]] || 1;
-        const src = actx.createBufferSource(); src.buffer = b; src.playbackRate.value = rate; src.connect(actx.destination);
-        src.start(t); playing.push(src); t += b.duration / rate + 0.12;
+      const marks = [];
+      let bi = 0, t = actx.currentTime + 0.05;
+      jobs.forEach(job => {
+        if (job.cue) { // gentle one-, two- or three-note chime marks the choice number
+          const n = Math.max(0, Math.min(3, job.cue));
+          for (let i = 0; i < n; i++) toneAt(659.25 + i * 110, t + i * 0.13, 0.13, 0.036);
+          t += n * 0.13 + 0.12;
+        }
+        const jobStart = t;
+        job.keys.forEach(k => {
+          const b = bufs[bi++];
+          const rate = CLIP_RATE[k] || 1;
+          const src = actx.createBufferSource(); src.buffer = b; src.playbackRate.value = rate;
+          src.connect(actx.destination);
+          src.start(t); playing.push(src); t += b.duration / rate + 0.12;
+        });
+        if (job.choice != null) marks.push({ i: job.choice, start: jobStart, dur: Math.max(0.25, t - jobStart - 0.12) });
+        t += job.gapAfter || 0;
       });
-    }).catch(() => { if (token === speakToken) fallbackSpeak(text); });
+      // Light up the matching number button while its choice is being spoken.
+      const base = actx.currentTime;
+      marks.forEach(m => {
+        speechTimers.push(setTimeout(() => {
+          if (token !== speakToken) return;
+          clearSpeechCue();
+          const b = el.pzOpts && el.pzOpts.children[m.i];
+          if (b) b.classList.add('speaking');
+        }, Math.max(0, (m.start - base) * 1000)));
+        speechTimers.push(setTimeout(() => {
+          const b = el.pzOpts && el.pzOpts.children[m.i];
+          if (b) b.classList.remove('speaking');
+        }, Math.max(0, (m.start + m.dur - base) * 1000)));
+      });
+    }).catch(() => {
+      if (token === speakToken) fallbackSpeak(list.map(p => p.text).join(' '));
+    });
     return;
   }
-  if (window.__missingLines) window.__missingLines.push(keys.join(' / '));
-  fallbackSpeak(text);
+  const joined = list.map(p => p.text).join(' ');
+  if (!allThere && window.__missingLines) {
+    jobs.filter(j => !(j.keys.length && j.keys.every(k => CLIPS[k])))
+      .forEach(j => window.__missingLines.push(j.keys.join(' / ') || joined));
+  }
+  fallbackSpeak(joined);
 }
+function speak(text, who) { speakParts([text], who); }
 
 /* ---------- Who's who ---------- */
 const WHO = {
@@ -1561,6 +1613,9 @@ function fairyPuzzle() {
   const wrong = {};
   opts.forEach(o => { if (!o.ok) wrong[o.text] = o.fb; });
   return { who: 'fairy', kind: 'social', question: sc.text, say: sc.text,
+    sayParts: [{ text: sc.text, gapAfter: .32 }].concat(opts.map((o, i) => ({
+      text: o.text, choice: i, cue: i + 1, gapAfter: i < opts.length - 1 ? .22 : 0 }))),
+    numbered: true,
     pic: `<div class="bigpic">${sc.emoji}</div>`, options: opts.map(o => o.text), answer: right.text,
     optClass: 'social', wrong, success: '<span class="hl">Great choice!</span>', successSay: right.fb };
 }
@@ -1686,10 +1741,17 @@ function showPuzzle(p, npc) {
   el.pzQ.textContent = p.question;
   el.pzPic.innerHTML = p.pic;
   el.pzOpts.innerHTML = '';
+  el.pzOpts.classList.toggle('social-opts', !!p.numbered);
+  el.pzHear.textContent = p.numbered ? '🔊 Read all' : '🔊 Hear it';
   p.options.forEach((o, i) => {
     const b = document.createElement('button');
     b.className = 'opt' + (p.wordOpts ? ' word' : '') + (p.optClass ? ' ' + p.optClass : '');
-    b.textContent = String(o);
+    if (p.numbered) {
+      const num = document.createElement('span'); num.className = 'opt-num'; num.textContent = String(i + 1);
+      const txt = document.createElement('span'); txt.className = 'opt-text'; txt.textContent = String(o);
+      b.append(num, txt);
+      b.setAttribute('aria-label', `Choice ${i + 1}: ${o}`);
+    } else b.textContent = String(o);
     b.addEventListener('mousedown', e => e.preventDefault());
     b.addEventListener('click', ev => { ev.stopPropagation(); if (!p.locked) { p.sel = i; choose(i); } });
     el.pzOpts.appendChild(b);
@@ -1697,7 +1759,7 @@ function showPuzzle(p, npc) {
   el.pzMsg.textContent = '';
   el.puzzle.classList.remove('hidden');
   updateSel();
-  speak(p.say, p.who);
+  speakPuzzle(p);
 }
 function updateSel() {
   [...el.pzOpts.children].forEach((b, i) => b.classList.toggle('sel', i === puzzle.sel && !puzzle.locked));
@@ -1740,6 +1802,11 @@ function finishPuzzle() {
   showDialog([{ who: npc.id, text: pick(TALK[npc.id].thanks) }], () => {
     if (!state.celebrated && npcs.every(n => n.helped)) celebrate();
   });
+}
+function speakPuzzle(p) {
+  if (!p) return;
+  if (p.sayParts) speakParts(p.sayParts, p.who);
+  else speak(p.say, p.who);
 }
 /* ---------- Painting mini-game ---------- */
 const PAINT_COLORS = ['#e05d5d', '#f4a98a', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f5a8c8', '#6b5446', '#2d2420'];
@@ -2127,7 +2194,7 @@ function confirmNewDay() {
   }, 3500);
 }
 noFocus(el.btnNewDay, confirmNewDay);
-noFocus(el.pzHear, () => { if (puzzle) speak(puzzle.say, puzzle.who); });
+noFocus(el.pzHear, () => { if (puzzle) speakPuzzle(puzzle); });
 el.dialog.addEventListener('click', () => advanceDialog());
 el.puzzle.addEventListener('click', () => { if (puzzle && puzzle.locked) finishPuzzle(); });
 noFocus(el.btnStart, startGame);
