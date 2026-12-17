@@ -337,10 +337,12 @@
  },
  "baba-085": {
   "text": "Great counting, Raya!",
+  "tts": "Great counting, Rye-uh!",
   "voice": "baba"
  },
  "baba-086": {
   "text": "Hello Raya!",
+  "tts": "Hello Rye-uh!",
   "voice": "baba"
  },
  "baba-087": {
@@ -443,845 +445,560 @@
   "text": "You are so good at adding!",
   "voice": "baba"
  },
- "bao-001": {
+ "cakey-001": {
   "text": "Almost!",
-  "voice": "bao"
+  "voice": "cakey"
  },
- "bao-002": {
-  "text": "Beautiful!",
-  "voice": "bao"
+ "cakey-002": {
+  "text": "B, U, N.",
+  "voice": "cakey"
  },
- "bao-003": {
-  "text": "Can you help me with the letters for my pictures?",
-  "voice": "bao"
+ "cakey-003": {
+  "text": "C, A, K, E.",
+  "voice": "cakey"
  },
- "bao-004": {
+ "cakey-004": {
+  "text": "Can you help me spell my recipe?",
+  "voice": "cakey"
+ },
+ "cakey-005": {
+  "text": "E, G, G.",
+  "voice": "cakey"
+ },
+ "cakey-006": {
   "text": "Good try!",
-  "voice": "bao"
+  "voice": "cakey"
  },
- "bao-005": {
+ "cakey-007": {
+  "text": "Great spelling, Raya!",
+  "tts": "Great spelling, Rye-uh!",
+  "voice": "cakey"
+ },
+ "cakey-008": {
   "text": "Hello Raya!",
-  "voice": "bao"
+  "tts": "Hello Rye-uh!",
+  "voice": "cakey"
  },
- "bao-006": {
+ "cakey-009": {
+  "text": "Here is another recipe word!",
+  "voice": "cakey"
+ },
+ "cakey-010": {
   "text": "Hmm, not that one.",
-  "voice": "bao"
+  "voice": "cakey"
  },
- "bao-007": {
-  "text": "I am painting a new picture!",
-  "voice": "bao"
- },
- "bao-008": {
-  "text": "I love to paint.",
-  "voice": "bao"
- },
- "bao-009": {
-  "text": "Look at this one!",
-  "voice": "bao"
- },
- "bao-010": {
-  "text": "My painting is finished!",
-  "voice": "bao"
- },
- "bao-011": {
-  "text": "One more picture?",
-  "voice": "bao"
- },
- "bao-012": {
-  "text": "Pick another one.",
-  "voice": "bao"
- },
- "bao-013": {
-  "text": "Thank you, Raya!",
-  "voice": "bao"
- },
- "bao-014": {
-  "text": "Try again!",
-  "voice": "bao"
- },
- "bao-015": {
-  "text": "Try again.",
-  "voice": "bao"
- },
- "bao-016": {
-  "text": "What letter does goat start with?",
-  "voice": "bao"
- },
- "bao-017": {
-  "text": "What letter does jellyfish start with?",
-  "voice": "bao"
- },
- "bao-018": {
-  "text": "What letter does lion start with?",
-  "voice": "bao"
- },
- "bao-019": {
-  "text": "What letter does mouse start with?",
-  "voice": "bao"
- },
- "bao-020": {
-  "text": "What letter does panda start with?",
-  "voice": "bao"
- },
- "bao-021": {
-  "text": "What letter does rainbow start with?",
-  "voice": "bao"
- },
- "bao-022": {
-  "text": "What letter does snail start with?",
-  "voice": "bao"
- },
- "bao-023": {
-  "text": "What letter does tiger start with?",
-  "voice": "bao"
- },
- "bao-024": {
-  "text": "What letter does violin start with?",
-  "voice": "bao"
- },
- "bao-025": {
-  "text": "What letter does whale start with?",
-  "voice": "bao"
- },
- "bao-026": {
-  "text": "What letter does yak start with?",
-  "voice": "bao"
- },
- "bao-027": {
-  "text": "What letter does zebra start with?",
-  "voice": "bao"
- },
- "bao-028": {
-  "text": "Yes!",
-  "voice": "bao"
- },
- "bao-029": {
-  "text": "You know your letters so well!",
-  "voice": "bao"
- },
- "bao-030": {
-  "text": "goat starts with G.",
-  "voice": "bao"
- },
- "bao-031": {
-  "text": "jellyfish starts with J.",
-  "voice": "bao"
- },
- "bao-032": {
-  "text": "lion starts with L.",
-  "voice": "bao"
- },
- "bao-033": {
-  "text": "mouse starts with M.",
-  "voice": "bao"
- },
- "bao-034": {
-  "text": "panda starts with P.",
-  "voice": "bao"
- },
- "bao-035": {
-  "text": "rainbow starts with R.",
-  "voice": "bao"
- },
- "bao-036": {
-  "text": "snail starts with S.",
-  "voice": "bao"
- },
- "bao-037": {
-  "text": "tiger starts with T.",
-  "voice": "bao"
- },
- "bao-038": {
-  "text": "violin starts with V.",
-  "voice": "bao"
- },
- "bao-039": {
-  "text": "whale starts with W.",
-  "voice": "bao"
- },
- "bao-040": {
-  "text": "yak starts with Y.",
-  "voice": "bao"
- },
- "bao-041": {
-  "text": "zebra starts with Z.",
-  "voice": "bao"
- },
- "bao-042": {
-  "text": "Welcome to the easel! Draw anything you like.",
-  "voice": "bao"
- },
- "bao-043": {
-  "text": "What a beautiful painting! ⭐",
-  "voice": "bao"
- },
- "coral-001": {
-  "text": "1 pops!",
-  "voice": "coral"
- },
- "coral-002": {
-  "text": "1 swims away.",
-  "voice": "coral"
- },
- "coral-003": {
-  "text": "10 minus 1 equals 9!",
-  "voice": "coral"
- },
- "coral-004": {
-  "text": "10 minus 2 equals 8!",
-  "voice": "coral"
- },
- "coral-005": {
-  "text": "10 minus 3 equals 7!",
-  "voice": "coral"
- },
- "coral-006": {
-  "text": "10 minus 4 equals 6!",
-  "voice": "coral"
- },
- "coral-007": {
-  "text": "10 minus 5 equals 5!",
-  "voice": "coral"
- },
- "coral-008": {
-  "text": "10 minus 6 equals 4!",
-  "voice": "coral"
- },
- "coral-009": {
-  "text": "10 minus 7 equals 3!",
-  "voice": "coral"
- },
- "coral-010": {
-  "text": "10 minus 8 equals 2!",
-  "voice": "coral"
- },
- "coral-011": {
-  "text": "10 minus 9 equals 1!",
-  "voice": "coral"
- },
- "coral-012": {
-  "text": "2 minus 1 equals 1!",
-  "voice": "coral"
- },
- "coral-013": {
-  "text": "2 pop!",
-  "voice": "coral"
- },
- "coral-014": {
-  "text": "2 swim away.",
-  "voice": "coral"
- },
- "coral-015": {
-  "text": "3 minus 1 equals 2!",
-  "voice": "coral"
- },
- "coral-016": {
-  "text": "3 minus 2 equals 1!",
-  "voice": "coral"
- },
- "coral-017": {
-  "text": "3 pop!",
-  "voice": "coral"
- },
- "coral-018": {
-  "text": "3 swim away.",
-  "voice": "coral"
- },
- "coral-019": {
-  "text": "4 minus 1 equals 3!",
-  "voice": "coral"
- },
- "coral-020": {
-  "text": "4 minus 2 equals 2!",
-  "voice": "coral"
- },
- "coral-021": {
-  "text": "4 minus 3 equals 1!",
-  "voice": "coral"
- },
- "coral-022": {
-  "text": "4 pop!",
-  "voice": "coral"
- },
- "coral-023": {
-  "text": "4 swim away.",
-  "voice": "coral"
- },
- "coral-024": {
-  "text": "5 minus 1 equals 4!",
-  "voice": "coral"
- },
- "coral-025": {
-  "text": "5 minus 2 equals 3!",
-  "voice": "coral"
- },
- "coral-026": {
-  "text": "5 minus 3 equals 2!",
-  "voice": "coral"
- },
- "coral-027": {
-  "text": "5 minus 4 equals 1!",
-  "voice": "coral"
- },
- "coral-028": {
-  "text": "5 pop!",
-  "voice": "coral"
- },
- "coral-029": {
-  "text": "5 swim away.",
-  "voice": "coral"
- },
- "coral-030": {
-  "text": "6 minus 1 equals 5!",
-  "voice": "coral"
- },
- "coral-031": {
-  "text": "6 minus 2 equals 4!",
-  "voice": "coral"
- },
- "coral-032": {
-  "text": "6 minus 3 equals 3!",
-  "voice": "coral"
- },
- "coral-033": {
-  "text": "6 minus 4 equals 2!",
-  "voice": "coral"
- },
- "coral-034": {
-  "text": "6 minus 5 equals 1!",
-  "voice": "coral"
- },
- "coral-035": {
-  "text": "6 pop!",
-  "voice": "coral"
- },
- "coral-036": {
-  "text": "6 swim away.",
-  "voice": "coral"
- },
- "coral-037": {
-  "text": "7 minus 1 equals 6!",
-  "voice": "coral"
- },
- "coral-038": {
-  "text": "7 minus 2 equals 5!",
-  "voice": "coral"
- },
- "coral-039": {
-  "text": "7 minus 3 equals 4!",
-  "voice": "coral"
- },
- "coral-040": {
-  "text": "7 minus 4 equals 3!",
-  "voice": "coral"
- },
- "coral-041": {
-  "text": "7 minus 5 equals 2!",
-  "voice": "coral"
- },
- "coral-042": {
-  "text": "7 minus 6 equals 1!",
-  "voice": "coral"
- },
- "coral-043": {
-  "text": "7 pop!",
-  "voice": "coral"
- },
- "coral-044": {
-  "text": "7 swim away.",
-  "voice": "coral"
- },
- "coral-045": {
-  "text": "8 minus 1 equals 7!",
-  "voice": "coral"
- },
- "coral-046": {
-  "text": "8 minus 2 equals 6!",
-  "voice": "coral"
- },
- "coral-047": {
-  "text": "8 minus 3 equals 5!",
-  "voice": "coral"
- },
- "coral-048": {
-  "text": "8 minus 4 equals 4!",
-  "voice": "coral"
- },
- "coral-049": {
-  "text": "8 minus 5 equals 3!",
-  "voice": "coral"
- },
- "coral-050": {
-  "text": "8 minus 6 equals 2!",
-  "voice": "coral"
- },
- "coral-051": {
-  "text": "8 minus 7 equals 1!",
-  "voice": "coral"
- },
- "coral-052": {
-  "text": "8 pop!",
-  "voice": "coral"
- },
- "coral-053": {
-  "text": "8 swim away.",
-  "voice": "coral"
- },
- "coral-054": {
-  "text": "9 minus 1 equals 8!",
-  "voice": "coral"
- },
- "coral-055": {
-  "text": "9 minus 2 equals 7!",
-  "voice": "coral"
- },
- "coral-056": {
-  "text": "9 minus 3 equals 6!",
-  "voice": "coral"
- },
- "coral-057": {
-  "text": "9 minus 4 equals 5!",
-  "voice": "coral"
- },
- "coral-058": {
-  "text": "9 minus 5 equals 4!",
-  "voice": "coral"
- },
- "coral-059": {
-  "text": "9 minus 6 equals 3!",
-  "voice": "coral"
- },
- "coral-060": {
-  "text": "9 minus 7 equals 2!",
-  "voice": "coral"
- },
- "coral-061": {
-  "text": "9 minus 8 equals 1!",
-  "voice": "coral"
- },
- "coral-062": {
-  "text": "9 pop!",
-  "voice": "coral"
- },
- "coral-063": {
-  "text": "9 swim away.",
-  "voice": "coral"
- },
- "coral-064": {
-  "text": "Almost!",
-  "voice": "coral"
- },
- "coral-065": {
-  "text": "Bubbles for you!",
-  "voice": "coral"
- },
- "coral-066": {
-  "text": "Can you help me count?",
-  "voice": "coral"
- },
- "coral-067": {
-  "text": "I blow 10 bubbles.",
-  "voice": "coral"
- },
- "coral-068": {
-  "text": "I blow 2 bubbles.",
-  "voice": "coral"
- },
- "coral-069": {
-  "text": "I blow 3 bubbles.",
-  "voice": "coral"
- },
- "coral-070": {
-  "text": "I blow 4 bubbles.",
-  "voice": "coral"
- },
- "coral-071": {
-  "text": "I blow 5 bubbles.",
-  "voice": "coral"
- },
- "coral-072": {
-  "text": "I blow 6 bubbles.",
-  "voice": "coral"
- },
- "coral-073": {
-  "text": "I blow 7 bubbles.",
-  "voice": "coral"
- },
- "coral-074": {
-  "text": "I blow 8 bubbles.",
-  "voice": "coral"
- },
- "coral-075": {
-  "text": "I blow 9 bubbles.",
-  "voice": "coral"
- },
- "coral-076": {
-  "text": "I give 1 to Raya.",
-  "voice": "coral"
- },
- "coral-077": {
-  "text": "I give 2 to Raya.",
-  "voice": "coral"
- },
- "coral-078": {
-  "text": "I give 3 to Raya.",
-  "voice": "coral"
- },
- "coral-079": {
-  "text": "I give 4 to Raya.",
-  "voice": "coral"
- },
- "coral-080": {
-  "text": "I give 5 to Raya.",
-  "voice": "coral"
- },
- "coral-081": {
-  "text": "I give 6 to Raya.",
-  "voice": "coral"
- },
- "coral-082": {
-  "text": "I give 7 to Raya.",
-  "voice": "coral"
- },
- "coral-083": {
-  "text": "I give 8 to Raya.",
-  "voice": "coral"
- },
- "coral-084": {
-  "text": "I give 9 to Raya.",
-  "voice": "coral"
- },
- "coral-085": {
-  "text": "I have 10 shells.",
-  "voice": "coral"
- },
- "coral-086": {
-  "text": "I have 2 shells.",
-  "voice": "coral"
- },
- "coral-087": {
-  "text": "I have 3 shells.",
-  "voice": "coral"
- },
- "coral-088": {
-  "text": "I have 4 shells.",
-  "voice": "coral"
- },
- "coral-089": {
-  "text": "I have 5 shells.",
-  "voice": "coral"
- },
- "coral-090": {
-  "text": "I have 6 shells.",
-  "voice": "coral"
- },
- "coral-091": {
-  "text": "I have 7 shells.",
-  "voice": "coral"
- },
- "coral-092": {
-  "text": "I have 8 shells.",
-  "voice": "coral"
- },
- "coral-093": {
-  "text": "I have 9 shells.",
-  "voice": "coral"
- },
- "coral-094": {
-  "text": "I see 10 fish.",
-  "voice": "coral"
- },
- "coral-095": {
-  "text": "I see 2 fish.",
-  "voice": "coral"
- },
- "coral-096": {
-  "text": "I see 3 fish.",
-  "voice": "coral"
- },
- "coral-097": {
-  "text": "I see 4 fish.",
-  "voice": "coral"
- },
- "coral-098": {
-  "text": "I see 5 fish.",
-  "voice": "coral"
- },
- "coral-099": {
-  "text": "I see 6 fish.",
-  "voice": "coral"
- },
- "coral-100": {
-  "text": "I see 7 fish.",
-  "voice": "coral"
- },
- "coral-101": {
-  "text": "I see 8 fish.",
-  "voice": "coral"
- },
- "coral-102": {
-  "text": "I see 9 fish.",
-  "voice": "coral"
- },
- "coral-103": {
-  "text": "Good try!",
-  "voice": "coral"
- },
- "coral-104": {
-  "text": "Hello Raya!",
-  "voice": "coral"
- },
- "coral-105": {
-  "text": "Here is another one!",
-  "voice": "coral"
- },
- "coral-106": {
-  "text": "Hmm, not that one.",
-  "voice": "coral"
- },
- "coral-107": {
+ "cakey-011": {
   "text": "Hooray!",
-  "voice": "coral"
+  "voice": "cakey"
  },
- "coral-108": {
-  "text": "How many are left?",
-  "voice": "coral"
+ "cakey-012": {
+  "text": "I am baking yummy treats.",
+  "voice": "cakey"
  },
- "coral-109": {
-  "text": "I am swimming in my pool.",
-  "voice": "coral"
+ "cakey-013": {
+  "text": "It smells so yummy!",
+  "voice": "cakey"
  },
- "coral-110": {
-  "text": "Let's count in the water!",
-  "voice": "coral"
+ "cakey-014": {
+  "text": "K, I, W, I.",
+  "voice": "cakey"
  },
- "coral-111": {
-  "text": "One more, Raya?",
-  "voice": "coral"
+ "cakey-015": {
+  "text": "L, I, M, E.",
+  "voice": "cakey"
  },
- "coral-112": {
+ "cakey-016": {
+  "text": "N, U, T.",
+  "voice": "cakey"
+ },
+ "cakey-017": {
+  "text": "P, E, A, R.",
+  "voice": "cakey"
+ },
+ "cakey-018": {
+  "text": "P, I, E.",
+  "voice": "cakey"
+ },
+ "cakey-019": {
   "text": "Pick another one.",
-  "voice": "coral"
+  "voice": "cakey"
  },
- "coral-113": {
-  "text": "Splash!",
-  "voice": "coral"
+ "cakey-020": {
+  "text": "R, I, C, E.",
+  "voice": "cakey"
  },
- "coral-114": {
-  "text": "Thank you, Raya!",
-  "voice": "coral"
+ "cakey-021": {
+  "text": "S, O, U, P.",
+  "voice": "cakey"
  },
- "coral-115": {
+ "cakey-022": {
+  "text": "T, E, A.",
+  "voice": "cakey"
+ },
+ "cakey-023": {
+  "text": "Thank you!",
+  "voice": "cakey"
+ },
+ "cakey-024": {
+  "text": "Thank you, Raya.",
+  "tts": "Thank you, Rye-uh.",
+  "voice": "cakey"
+ },
+ "cakey-025": {
+  "text": "The treats are ready!",
+  "voice": "cakey"
+ },
+ "cakey-026": {
+  "text": "Time to bake one more!",
+  "voice": "cakey"
+ },
+ "cakey-027": {
   "text": "Try again!",
-  "voice": "coral"
+  "voice": "cakey"
  },
- "coral-116": {
+ "cakey-028": {
   "text": "Try again.",
-  "voice": "coral"
+  "voice": "cakey"
  },
- "coral-117": {
-  "text": "You are a great counter!",
-  "voice": "coral"
+ "cakey-029": {
+  "text": "Try this one!",
+  "voice": "cakey"
  },
- "fairy-001": {
-  "text": "Hello! I am the little garden fairy.",
-  "voice": "fairy"
+ "cakey-030": {
+  "text": "Which letter is missing?",
+  "voice": "cakey"
  },
- "fairy-002": {
-  "text": "Shall we practice being kind together?",
-  "voice": "fairy"
+ "cakey-031": {
+  "text": "Yes!",
+  "voice": "cakey"
  },
- "fairy-003": {
-  "text": "Here is another kindness story!",
-  "voice": "fairy"
- },
- "fairy-004": {
-  "text": "Let us practice being kind again!",
-  "voice": "fairy"
- },
- "fairy-005": {
-  "text": "One more kind choice?",
-  "voice": "fairy"
- },
- "fairy-006": {
+ "cakey-032": {
   "text": "You are so kind!",
-  "voice": "fairy"
+  "voice": "cakey"
  },
- "fairy-007": {
-  "text": "What a good friend you are!",
-  "voice": "fairy"
+ "cakey-033": {
+  "text": "Yum!",
+  "voice": "cakey"
  },
- "fairy-008": {
-  "text": "That was a kind choice!",
-  "voice": "fairy"
+ "cakey-034": {
+  "text": "bun!",
+  "voice": "cakey"
  },
- "fairy-009": {
-  "text": "Two friends are fighting over one toy. What do you do?",
-  "voice": "fairy"
+ "cakey-035": {
+  "text": "bun.",
+  "voice": "cakey"
  },
- "fairy-010": {
-  "text": "Ask them to take turns.",
-  "voice": "fairy"
+ "cakey-036": {
+  "text": "cake!",
+  "voice": "cakey"
  },
- "fairy-011": {
-  "text": "Yes! Taking turns is fair and kind.",
-  "voice": "fairy"
+ "cakey-037": {
+  "text": "cake.",
+  "voice": "cakey"
  },
- "fairy-012": {
-  "text": "Take the toy for yourself.",
-  "voice": "fairy"
+ "cakey-038": {
+  "text": "egg!",
+  "voice": "cakey"
  },
- "fairy-013": {
-  "text": "That would make both friends sad. Try helping them share.",
-  "voice": "fairy"
+ "cakey-039": {
+  "text": "egg.",
+  "voice": "cakey"
  },
- "fairy-014": {
-  "text": "Shout at them.",
-  "voice": "fairy"
+ "cakey-040": {
+  "text": "kiwi!",
+  "voice": "cakey"
  },
- "fairy-015": {
-  "text": "Shouting makes people feel worse. Try calm, kind words.",
-  "voice": "fairy"
+ "cakey-041": {
+  "text": "kiwi.",
+  "voice": "cakey"
  },
- "fairy-016": {
-  "text": "Another kid takes your toy without asking. What do you do?",
-  "voice": "fairy"
+ "cakey-042": {
+  "text": "lime!",
+  "voice": "cakey"
  },
- "fairy-017": {
-  "text": "Say, \"May I have it back, please?\"",
-  "voice": "fairy"
+ "cakey-043": {
+  "text": "lime.",
+  "voice": "cakey"
  },
- "fairy-018": {
-  "text": "Yes! Use your words and ask politely.",
-  "voice": "fairy"
+ "cakey-044": {
+  "text": "nut!",
+  "voice": "cakey"
  },
- "fairy-019": {
-  "text": "Hit them.",
-  "voice": "fairy"
+ "cakey-045": {
+  "text": "nut.",
+  "voice": "cakey"
  },
- "fairy-020": {
-  "text": "Hitting hurts. Use words, or ask a grown-up for help.",
-  "voice": "fairy"
+ "cakey-046": {
+  "text": "pear!",
+  "voice": "cakey"
  },
- "fairy-021": {
-  "text": "Hide their toy.",
-  "voice": "fairy"
+ "cakey-047": {
+  "text": "pear.",
+  "voice": "cakey"
  },
- "fairy-022": {
-  "text": "Hiding their toy makes more trouble. Try talking first.",
-  "voice": "fairy"
+ "cakey-048": {
+  "text": "pie!",
+  "voice": "cakey"
  },
- "fairy-023": {
-  "text": "A kid pushes you. What do you do?",
-  "voice": "fairy"
+ "cakey-049": {
+  "text": "pie.",
+  "voice": "cakey"
  },
- "fairy-024": {
-  "text": "Say, \"Stop, please,\" and tell a grown-up.",
-  "voice": "fairy"
+ "cakey-050": {
+  "text": "rice!",
+  "voice": "cakey"
  },
- "fairy-025": {
-  "text": "Yes! Say stop and get a grown-up to help.",
-  "voice": "fairy"
+ "cakey-051": {
+  "text": "rice.",
+  "voice": "cakey"
  },
- "fairy-026": {
-  "text": "Push them back.",
-  "voice": "fairy"
+ "cakey-052": {
+  "text": "soup!",
+  "voice": "cakey"
  },
- "fairy-027": {
-  "text": "Pushing back can hurt someone. Get a grown-up instead.",
-  "voice": "fairy"
+ "cakey-053": {
+  "text": "soup.",
+  "voice": "cakey"
  },
- "fairy-028": {
-  "text": "Call them names.",
-  "voice": "fairy"
+ "cakey-054": {
+  "text": "tea!",
+  "voice": "cakey"
  },
- "fairy-029": {
-  "text": "Mean words hurt feelings. Use a calm voice and tell a grown-up.",
-  "voice": "fairy"
+ "cakey-055": {
+  "text": "tea.",
+  "voice": "cakey"
  },
- "fairy-030": {
-  "text": "A friend is sitting alone and looks sad. What do you do?",
-  "voice": "fairy"
+ "cakey-056": {
+  "text": "Let us bake a cake! Tap the flour, then the egg, then the milk.",
+  "voice": "cakey"
  },
- "fairy-031": {
-  "text": "Ask, \"Are you okay? Do you want to play?\"",
-  "voice": "fairy"
+ "cakey-057": {
+  "text": "Stir, stir, stir!",
+  "voice": "cakey"
  },
- "fairy-032": {
-  "text": "Yes! That is a kind way to include a friend.",
-  "voice": "fairy"
+ "cakey-058": {
+  "text": "Now decorate the cake!",
+  "voice": "cakey"
  },
- "fairy-033": {
-  "text": "Laugh at them.",
-  "voice": "fairy"
+ "cakey-059": {
+  "text": "Your cake looks yummy! ⭐",
+  "voice": "cakey"
  },
- "fairy-034": {
-  "text": "Laughing can make a sad friend feel worse. Try asking if they are okay.",
-  "voice": "fairy"
+ "catrat-001": {
+  "text": "Almost!",
+  "voice": "catrat"
  },
- "fairy-035": {
-  "text": "Ignore them.",
-  "voice": "fairy"
+ "catrat-002": {
+  "text": "Beautiful!",
+  "voice": "catrat"
  },
- "fairy-036": {
-  "text": "A kind friend notices. Ask if they want to play.",
-  "voice": "fairy"
+ "catrat-003": {
+  "text": "Can you help me with the letters for my pictures?",
+  "voice": "catrat"
  },
- "fairy-037": {
-  "text": "You want to join a game. What do you say?",
-  "voice": "fairy"
+ "catrat-004": {
+  "text": "Good try!",
+  "voice": "catrat"
  },
- "fairy-038": {
-  "text": "\"Can I play too?\"",
-  "voice": "fairy"
+ "catrat-005": {
+  "text": "Hello Raya!",
+  "tts": "Hello Rye-uh!",
+  "voice": "catrat"
  },
- "fairy-039": {
-  "text": "Yes! Asking is the polite way to join in.",
-  "voice": "fairy"
+ "catrat-006": {
+  "text": "Hmm, not that one.",
+  "voice": "catrat"
  },
- "fairy-040": {
-  "text": "Grab the ball.",
-  "voice": "fairy"
+ "catrat-007": {
+  "text": "I am painting a new picture!",
+  "voice": "catrat"
  },
- "fairy-041": {
-  "text": "Grabbing the ball can spoil the game. Ask first.",
-  "voice": "fairy"
+ "catrat-008": {
+  "text": "I love to paint.",
+  "voice": "catrat"
  },
- "fairy-042": {
-  "text": "Cry until they let you play.",
-  "voice": "fairy"
+ "catrat-009": {
+  "text": "Look at this one!",
+  "voice": "catrat"
  },
- "fairy-043": {
-  "text": "Try asking with words. Friends like to be asked.",
-  "voice": "fairy"
+ "catrat-010": {
+  "text": "My painting is finished!",
+  "voice": "catrat"
  },
- "fairy-044": {
-  "text": "You accidentally break a toy. What do you do?",
-  "voice": "fairy"
+ "catrat-011": {
+  "text": "One more picture?",
+  "voice": "catrat"
  },
- "fairy-045": {
-  "text": "Say, \"I am sorry. Can I help fix it?\"",
-  "voice": "fairy"
+ "catrat-012": {
+  "text": "Pick another one.",
+  "voice": "catrat"
  },
- "fairy-046": {
-  "text": "Yes! Being honest and helping is the kind choice.",
-  "voice": "fairy"
+ "catrat-013": {
+  "text": "Thank you, Raya!",
+  "tts": "Thank you, Rye-uh!",
+  "voice": "catrat"
  },
- "fairy-047": {
-  "text": "Hide it.",
-  "voice": "fairy"
+ "catrat-014": {
+  "text": "Try again!",
+  "voice": "catrat"
  },
- "fairy-048": {
-  "text": "Hiding it does not fix it. Tell the truth and help.",
-  "voice": "fairy"
+ "catrat-015": {
+  "text": "Try again.",
+  "voice": "catrat"
  },
- "fairy-049": {
-  "text": "Blame a friend.",
-  "voice": "fairy"
+ "catrat-016": {
+  "text": "What letter does goat start with?",
+  "voice": "catrat"
  },
- "fairy-050": {
-  "text": "Blame is not fair. Say sorry and help fix it.",
-  "voice": "fairy"
+ "catrat-017": {
+  "text": "What letter does jellyfish start with?",
+  "voice": "catrat"
+ },
+ "catrat-018": {
+  "text": "What letter does lion start with?",
+  "voice": "catrat"
+ },
+ "catrat-019": {
+  "text": "What letter does mouse start with?",
+  "voice": "catrat"
+ },
+ "catrat-020": {
+  "text": "What letter does panda start with?",
+  "voice": "catrat"
+ },
+ "catrat-021": {
+  "text": "What letter does rainbow start with?",
+  "voice": "catrat"
+ },
+ "catrat-022": {
+  "text": "What letter does snail start with?",
+  "voice": "catrat"
+ },
+ "catrat-023": {
+  "text": "What letter does tiger start with?",
+  "voice": "catrat"
+ },
+ "catrat-024": {
+  "text": "What letter does violin start with?",
+  "voice": "catrat"
+ },
+ "catrat-025": {
+  "text": "What letter does whale start with?",
+  "voice": "catrat"
+ },
+ "catrat-026": {
+  "text": "What letter does yak start with?",
+  "voice": "catrat"
+ },
+ "catrat-027": {
+  "text": "What letter does zebra start with?",
+  "voice": "catrat"
+ },
+ "catrat-028": {
+  "text": "Yes!",
+  "voice": "catrat"
+ },
+ "catrat-029": {
+  "text": "You know your letters so well!",
+  "voice": "catrat"
+ },
+ "catrat-030": {
+  "text": "goat starts with G.",
+  "voice": "catrat"
+ },
+ "catrat-031": {
+  "text": "jellyfish starts with J.",
+  "voice": "catrat"
+ },
+ "catrat-032": {
+  "text": "lion starts with L.",
+  "voice": "catrat"
+ },
+ "catrat-033": {
+  "text": "mouse starts with M.",
+  "voice": "catrat"
+ },
+ "catrat-034": {
+  "text": "panda starts with P.",
+  "voice": "catrat"
+ },
+ "catrat-035": {
+  "text": "rainbow starts with R.",
+  "voice": "catrat"
+ },
+ "catrat-036": {
+  "text": "snail starts with S.",
+  "voice": "catrat"
+ },
+ "catrat-037": {
+  "text": "tiger starts with T.",
+  "voice": "catrat"
+ },
+ "catrat-038": {
+  "text": "violin starts with V.",
+  "voice": "catrat"
+ },
+ "catrat-039": {
+  "text": "whale starts with W.",
+  "voice": "catrat"
+ },
+ "catrat-040": {
+  "text": "yak starts with Y.",
+  "voice": "catrat"
+ },
+ "catrat-041": {
+  "text": "zebra starts with Z.",
+  "voice": "catrat"
+ },
+ "catrat-042": {
+  "text": "Welcome to the easel! Draw anything you like.",
+  "voice": "catrat"
+ },
+ "catrat-043": {
+  "text": "What a beautiful painting! ⭐",
+  "voice": "catrat"
+ },
+ "gabby-001": {
+  "text": "Almost!",
+  "voice": "gabby"
+ },
+ "gabby-002": {
+  "text": "Can you help me read?",
+  "voice": "gabby"
+ },
+ "gabby-003": {
+  "text": "Can you read this one?",
+  "voice": "gabby"
+ },
+ "gabby-004": {
+  "text": "Good try!",
+  "voice": "gabby"
+ },
+ "gabby-005": {
+  "text": "Great reading, Raya!",
+  "tts": "Great reading, Rye-uh!",
+  "voice": "gabby"
+ },
+ "gabby-006": {
+  "text": "Here is another toy box!",
+  "voice": "gabby"
+ },
+ "gabby-007": {
+  "text": "Hi Raya!",
+  "tts": "Hi Rye-uh!",
+  "voice": "gabby"
+ },
+ "gabby-008": {
+  "text": "Hmm, not that one.",
+  "voice": "gabby"
+ },
+ "gabby-009": {
+  "text": "Hooray!",
+  "voice": "gabby"
+ },
+ "gabby-010": {
+  "text": "I am putting labels on my toy boxes.",
+  "voice": "gabby"
+ },
+ "gabby-011": {
+  "text": "Let's have a tea party!",
+  "voice": "gabby"
+ },
+ "gabby-012": {
+  "text": "Let's read one more label!",
+  "voice": "gabby"
+ },
+ "gabby-013": {
+  "text": "My toys are all tidy now!",
+  "voice": "gabby"
+ },
+ "gabby-014": {
+  "text": "Pick another one.",
+  "voice": "gabby"
+ },
+ "gabby-015": {
+  "text": "Thank you!",
+  "voice": "gabby"
+ },
+ "gabby-016": {
+  "text": "That says bag.",
+  "voice": "gabby"
+ },
+ "gabby-017": {
+  "text": "That says bat.",
+  "voice": "gabby"
+ },
+ "gabby-018": {
+  "text": "That says bell.",
+  "voice": "gabby"
+ },
+ "gabby-019": {
+  "text": "That says doll.",
+  "voice": "gabby"
+ },
+ "gabby-020": {
+  "text": "That says drum.",
+  "voice": "gabby"
+ },
+ "gabby-021": {
+  "text": "That says gift.",
+  "voice": "gabby"
+ },
+ "gabby-022": {
+  "text": "That says jam.",
+  "voice": "gabby"
+ },
+ "gabby-023": {
+  "text": "That says kite.",
+  "voice": "gabby"
+ },
+ "gabby-024": {
+  "text": "That says map.",
+  "voice": "gabby"
+ },
+ "gabby-025": {
+  "text": "That says pen.",
+  "voice": "gabby"
+ },
+ "gabby-026": {
+  "text": "That says ship.",
+  "voice": "gabby"
+ },
+ "gabby-027": {
+  "text": "That says soap.",
+  "voice": "gabby"
+ },
+ "gabby-028": {
+  "text": "That says top.",
+  "voice": "gabby"
+ },
+ "gabby-029": {
+  "text": "That says web.",
+  "voice": "gabby"
+ },
+ "gabby-030": {
+  "text": "Try again!",
+  "voice": "gabby"
+ },
+ "gabby-031": {
+  "text": "Try again.",
+  "voice": "gabby"
+ },
+ "gabby-032": {
+  "text": "Welcome to the dollhouse!",
+  "voice": "gabby"
+ },
+ "gabby-033": {
+  "text": "Which label goes on this toy box?",
+  "voice": "gabby"
+ },
+ "gabby-034": {
+  "text": "Yes!",
+  "voice": "gabby"
+ },
+ "gabby-035": {
+  "text": "You found the right label!",
+  "voice": "gabby"
  },
  "joylina-001": {
   "text": "1 flies away.",
@@ -1605,6 +1322,7 @@
  },
  "joylina-126": {
   "text": "One more, Raya!",
+  "tts": "One more, Rye-uh!",
   "voice": "joylina"
  },
  "joylina-127": {
@@ -1621,10 +1339,12 @@
  },
  "joylina-130": {
   "text": "Raya!",
+  "tts": "Rye-uh!",
   "voice": "joylina"
  },
  "joylina-131": {
   "text": "Thank you, Raya!",
+  "tts": "Thank you, Rye-uh!",
   "voice": "joylina"
  },
  "joylina-132": {
@@ -1831,145 +1551,229 @@
   "text": "9 minus 8 equals 1!",
   "voice": "joylina"
  },
- "lulu-001": {
+ "kittyfairy-001": {
+  "text": "Hello! I am the little garden fairy.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-002": {
+  "text": "Shall we practice being kind together?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-003": {
+  "text": "Here is another kindness story!",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-004": {
+  "text": "Let us practice being kind again!",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-005": {
+  "text": "One more kind choice?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-006": {
+  "text": "You are so kind!",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-007": {
+  "text": "What a good friend you are!",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-008": {
+  "text": "That was a kind choice!",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-009": {
+  "text": "Two friends are fighting over one toy. What do you do?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-010": {
+  "text": "Ask them to take turns.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-011": {
+  "text": "Yes! Taking turns is fair and kind.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-012": {
+  "text": "Take the toy for yourself.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-013": {
+  "text": "That would make both friends sad. Try helping them share.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-014": {
+  "text": "Shout at them.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-015": {
+  "text": "Shouting makes people feel worse. Try calm, kind words.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-016": {
+  "text": "Another kid takes your toy without asking. What do you do?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-017": {
+  "text": "Say, \"May I have it back, please?\"",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-018": {
+  "text": "Yes! Use your words and ask politely.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-019": {
+  "text": "Hit them.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-020": {
+  "text": "Hitting hurts. Use words, or ask a grown-up for help.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-021": {
+  "text": "Hide their toy.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-022": {
+  "text": "Hiding their toy makes more trouble. Try talking first.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-023": {
+  "text": "A kid pushes you. What do you do?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-024": {
+  "text": "Say, \"Stop, please,\" and tell a grown-up.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-025": {
+  "text": "Yes! Say stop and get a grown-up to help.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-026": {
+  "text": "Push them back.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-027": {
+  "text": "Pushing back can hurt someone. Get a grown-up instead.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-028": {
+  "text": "Call them names.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-029": {
+  "text": "Mean words hurt feelings. Use a calm voice and tell a grown-up.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-030": {
+  "text": "A friend is sitting alone and looks sad. What do you do?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-031": {
+  "text": "Ask, \"Are you okay? Do you want to play?\"",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-032": {
+  "text": "Yes! That is a kind way to include a friend.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-033": {
+  "text": "Laugh at them.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-034": {
+  "text": "Laughing can make a sad friend feel worse. Try asking if they are okay.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-035": {
+  "text": "Ignore them.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-036": {
+  "text": "A kind friend notices. Ask if they want to play.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-037": {
+  "text": "You want to join a game. What do you say?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-038": {
+  "text": "\"Can I play too?\"",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-039": {
+  "text": "Yes! Asking is the polite way to join in.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-040": {
+  "text": "Grab the ball.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-041": {
+  "text": "Grabbing the ball can spoil the game. Ask first.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-042": {
+  "text": "Cry until they let you play.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-043": {
+  "text": "Try asking with words. Friends like to be asked.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-044": {
+  "text": "You accidentally break a toy. What do you do?",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-045": {
+  "text": "Say, \"I am sorry. Can I help fix it?\"",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-046": {
+  "text": "Yes! Being honest and helping is the kind choice.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-047": {
+  "text": "Hide it.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-048": {
+  "text": "Hiding it does not fix it. Tell the truth and help.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-049": {
+  "text": "Blame a friend.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-050": {
+  "text": "Blame is not fair. Say sorry and help fix it.",
+  "voice": "kittyfairy"
+ },
+ "kittyfairy-051": {
   "text": "Almost!",
-  "voice": "lulu"
+  "voice": "kittyfairy"
  },
- "lulu-002": {
-  "text": "Can you help me read?",
-  "voice": "lulu"
- },
- "lulu-003": {
-  "text": "Can you read this one?",
-  "voice": "lulu"
- },
- "lulu-004": {
+ "kittyfairy-052": {
   "text": "Good try!",
-  "voice": "lulu"
+  "voice": "kittyfairy"
  },
- "lulu-005": {
-  "text": "Great reading, Raya!",
-  "voice": "lulu"
- },
- "lulu-006": {
-  "text": "Here is another toy box!",
-  "voice": "lulu"
- },
- "lulu-007": {
-  "text": "Hi Raya!",
-  "voice": "lulu"
- },
- "lulu-008": {
+ "kittyfairy-053": {
   "text": "Hmm, not that one.",
-  "voice": "lulu"
+  "voice": "kittyfairy"
  },
- "lulu-009": {
-  "text": "Hooray!",
-  "voice": "lulu"
- },
- "lulu-010": {
-  "text": "I am putting labels on my toy boxes.",
-  "voice": "lulu"
- },
- "lulu-011": {
-  "text": "Let's have a tea party!",
-  "voice": "lulu"
- },
- "lulu-012": {
-  "text": "Let's read one more label!",
-  "voice": "lulu"
- },
- "lulu-013": {
-  "text": "My toys are all tidy now!",
-  "voice": "lulu"
- },
- "lulu-014": {
+ "kittyfairy-054": {
   "text": "Pick another one.",
-  "voice": "lulu"
+  "voice": "kittyfairy"
  },
- "lulu-015": {
-  "text": "Thank you!",
-  "voice": "lulu"
- },
- "lulu-016": {
-  "text": "That says bag.",
-  "voice": "lulu"
- },
- "lulu-017": {
-  "text": "That says bat.",
-  "voice": "lulu"
- },
- "lulu-018": {
-  "text": "That says bell.",
-  "voice": "lulu"
- },
- "lulu-019": {
-  "text": "That says doll.",
-  "voice": "lulu"
- },
- "lulu-020": {
-  "text": "That says drum.",
-  "voice": "lulu"
- },
- "lulu-021": {
-  "text": "That says gift.",
-  "voice": "lulu"
- },
- "lulu-022": {
-  "text": "That says jam.",
-  "voice": "lulu"
- },
- "lulu-023": {
-  "text": "That says kite.",
-  "voice": "lulu"
- },
- "lulu-024": {
-  "text": "That says map.",
-  "voice": "lulu"
- },
- "lulu-025": {
-  "text": "That says pen.",
-  "voice": "lulu"
- },
- "lulu-026": {
-  "text": "That says ship.",
-  "voice": "lulu"
- },
- "lulu-027": {
-  "text": "That says soap.",
-  "voice": "lulu"
- },
- "lulu-028": {
-  "text": "That says top.",
-  "voice": "lulu"
- },
- "lulu-029": {
-  "text": "That says web.",
-  "voice": "lulu"
- },
- "lulu-030": {
+ "kittyfairy-055": {
   "text": "Try again!",
-  "voice": "lulu"
+  "voice": "kittyfairy"
  },
- "lulu-031": {
+ "kittyfairy-056": {
   "text": "Try again.",
-  "voice": "lulu"
- },
- "lulu-032": {
-  "text": "Welcome to the dollhouse!",
-  "voice": "lulu"
- },
- "lulu-033": {
-  "text": "Which label goes on this toy box?",
-  "voice": "lulu"
- },
- "lulu-034": {
-  "text": "Yes!",
-  "voice": "lulu"
- },
- "lulu-035": {
-  "text": "You found the right label!",
-  "voice": "lulu"
+  "voice": "kittyfairy"
  },
  "mama-001": {
   "text": "A, N, T.",
@@ -2089,6 +1893,7 @@
  },
  "mama-030": {
   "text": "Hi Raya!",
+  "tts": "Hi Rye-uh!",
   "voice": "mama"
  },
  "mama-031": {
@@ -2161,10 +1966,12 @@
  },
  "mama-048": {
   "text": "Thank you for helping today, Raya.",
+  "tts": "Thank you for helping today, Rye-uh.",
   "voice": "mama"
  },
  "mama-049": {
   "text": "Thank you, Raya!",
+  "tts": "Thank you, Rye-uh!",
   "voice": "mama"
  },
  "mama-050": {
@@ -2951,689 +2758,1195 @@
   "text": "van.",
   "voice": "mama"
  },
- "pillow-001": {
-  "text": "Let us play Copy the moves! Watch the arrows, then press them.",
-  "voice": "pillow"
- },
- "pillow-002": {
-  "text": "You did it! What a good listener! ⭐",
-  "voice": "pillow"
- },
- "pillow-003": {
-  "text": "Up",
-  "voice": "pillow"
- },
- "pillow-004": {
-  "text": "Down",
-  "voice": "pillow"
- },
- "pillow-005": {
-  "text": "Left",
-  "voice": "pillow"
- },
- "pillow-006": {
-  "text": "Right",
-  "voice": "pillow"
- },
- "pillow-007": {
-  "text": "Yawn... hello! I am the rainbow pillow cat.",
-  "voice": "pillow"
- },
- "pillow-008": {
-  "text": "Let us play Copy the moves with the arrow keys.",
-  "voice": "pillow"
- },
- "pillow-009": {
-  "text": "Let us play again!",
-  "voice": "pillow"
- },
- "pillow-010": {
-  "text": "Watch my arrows!",
-  "voice": "pillow"
- },
- "pillow-011": {
-  "text": "One more game?",
-  "voice": "pillow"
- },
- "pillow-012": {
-  "text": "You did it!",
-  "voice": "pillow"
- },
- "pillow-013": {
-  "text": "What a good listener!",
-  "voice": "pillow"
- },
- "pillow-014": {
-  "text": "Hooray! You remembered!",
-  "voice": "pillow"
- },
- "pillow-015": {
-  "text": "Let us play a number game. Listen to my number, then find it!",
-  "voice": "pillow"
- },
- "pillow-016": {
-  "text": "Listen to my number!",
-  "voice": "pillow"
- },
- "pillow-017": {
-  "text": "Hooray! You know your numbers!",
-  "voice": "pillow"
- },
- "pillow-018": {
-  "text": "Which number do I say?",
-  "voice": "pillow"
- },
- "pillow-019": {
-  "text": "Yes!",
-  "voice": "pillow"
- },
- "pillow-020": {
-  "text": "Eleven.",
-  "voice": "pillow"
- },
- "pillow-021": {
-  "text": "Twelve.",
-  "voice": "pillow"
- },
- "pillow-022": {
-  "text": "Thirteen.",
-  "voice": "pillow"
- },
- "pillow-023": {
-  "text": "Fourteen.",
-  "voice": "pillow"
- },
- "pillow-024": {
-  "text": "Fifteen.",
-  "voice": "pillow"
- },
- "pillow-025": {
-  "text": "Sixteen.",
-  "voice": "pillow"
- },
- "pillow-026": {
-  "text": "Seventeen.",
-  "voice": "pillow"
- },
- "pillow-027": {
-  "text": "Eighteen.",
-  "voice": "pillow"
- },
- "pillow-028": {
-  "text": "Nineteen.",
-  "voice": "pillow"
- },
- "pillow-029": {
-  "text": "Twenty.",
-  "voice": "pillow"
- },
- "pillow-030": {
-  "text": "Twenty-one.",
-  "voice": "pillow"
- },
- "pillow-031": {
-  "text": "Twenty-two.",
-  "voice": "pillow"
- },
- "pillow-032": {
-  "text": "Twenty-three.",
-  "voice": "pillow"
- },
- "pillow-033": {
-  "text": "Twenty-four.",
-  "voice": "pillow"
- },
- "pillow-034": {
-  "text": "Twenty-five.",
-  "voice": "pillow"
- },
- "pillow-035": {
-  "text": "Twenty-six.",
-  "voice": "pillow"
- },
- "pillow-036": {
-  "text": "Twenty-seven.",
-  "voice": "pillow"
- },
- "pillow-037": {
-  "text": "Twenty-eight.",
-  "voice": "pillow"
- },
- "pillow-038": {
-  "text": "Twenty-nine.",
-  "voice": "pillow"
- },
- "pillow-039": {
-  "text": "Thirty.",
-  "voice": "pillow"
- },
- "pillow-040": {
-  "text": "Thirty-one.",
-  "voice": "pillow"
- },
- "pillow-041": {
-  "text": "Thirty-two.",
-  "voice": "pillow"
- },
- "pillow-042": {
-  "text": "Thirty-three.",
-  "voice": "pillow"
- },
- "pillow-043": {
-  "text": "Thirty-four.",
-  "voice": "pillow"
- },
- "pillow-044": {
-  "text": "Thirty-five.",
-  "voice": "pillow"
- },
- "pillow-045": {
-  "text": "Thirty-six.",
-  "voice": "pillow"
- },
- "pillow-046": {
-  "text": "Thirty-seven.",
-  "voice": "pillow"
- },
- "pillow-047": {
-  "text": "Thirty-eight.",
-  "voice": "pillow"
- },
- "pillow-048": {
-  "text": "Thirty-nine.",
-  "voice": "pillow"
- },
- "pillow-049": {
-  "text": "Forty.",
-  "voice": "pillow"
- },
- "pillow-050": {
-  "text": "Forty-one.",
-  "voice": "pillow"
- },
- "pillow-051": {
-  "text": "Forty-two.",
-  "voice": "pillow"
- },
- "pillow-052": {
-  "text": "Forty-three.",
-  "voice": "pillow"
- },
- "pillow-053": {
-  "text": "Forty-four.",
-  "voice": "pillow"
- },
- "pillow-054": {
-  "text": "Forty-five.",
-  "voice": "pillow"
- },
- "pillow-055": {
-  "text": "Forty-six.",
-  "voice": "pillow"
- },
- "pillow-056": {
-  "text": "Forty-seven.",
-  "voice": "pillow"
- },
- "pillow-057": {
-  "text": "Forty-eight.",
-  "voice": "pillow"
- },
- "pillow-058": {
-  "text": "Forty-nine.",
-  "voice": "pillow"
- },
- "pillow-059": {
-  "text": "Fifty.",
-  "voice": "pillow"
- },
- "pip-001": {
-  "text": "1 plus 1 equals 2!",
-  "voice": "pip"
- },
- "pip-002": {
-  "text": "1 plus 2 equals 3!",
-  "voice": "pip"
- },
- "pip-003": {
-  "text": "1 plus 3 equals 4!",
-  "voice": "pip"
- },
- "pip-004": {
-  "text": "1 plus 4 equals 5!",
-  "voice": "pip"
- },
- "pip-005": {
-  "text": "1 plus 5 equals 6!",
-  "voice": "pip"
- },
- "pip-006": {
-  "text": "1 plus 6 equals 7!",
-  "voice": "pip"
- },
- "pip-007": {
-  "text": "1 plus 7 equals 8!",
-  "voice": "pip"
- },
- "pip-008": {
-  "text": "1 plus 8 equals 9!",
-  "voice": "pip"
- },
- "pip-009": {
-  "text": "1 plus 9 equals 10!",
-  "voice": "pip"
- },
- "pip-010": {
-  "text": "2 plus 1 equals 3!",
-  "voice": "pip"
- },
- "pip-011": {
-  "text": "2 plus 2 equals 4!",
-  "voice": "pip"
- },
- "pip-012": {
-  "text": "2 plus 3 equals 5!",
-  "voice": "pip"
- },
- "pip-013": {
-  "text": "2 plus 4 equals 6!",
-  "voice": "pip"
- },
- "pip-014": {
-  "text": "2 plus 5 equals 7!",
-  "voice": "pip"
- },
- "pip-015": {
-  "text": "2 plus 6 equals 8!",
-  "voice": "pip"
- },
- "pip-016": {
-  "text": "2 plus 7 equals 9!",
-  "voice": "pip"
- },
- "pip-017": {
-  "text": "2 plus 8 equals 10!",
-  "voice": "pip"
- },
- "pip-018": {
-  "text": "3 plus 1 equals 4!",
-  "voice": "pip"
- },
- "pip-019": {
-  "text": "3 plus 2 equals 5!",
-  "voice": "pip"
- },
- "pip-020": {
-  "text": "3 plus 3 equals 6!",
-  "voice": "pip"
- },
- "pip-021": {
-  "text": "3 plus 4 equals 7!",
-  "voice": "pip"
- },
- "pip-022": {
-  "text": "3 plus 5 equals 8!",
-  "voice": "pip"
- },
- "pip-023": {
-  "text": "3 plus 6 equals 9!",
-  "voice": "pip"
- },
- "pip-024": {
-  "text": "3 plus 7 equals 10!",
-  "voice": "pip"
- },
- "pip-025": {
-  "text": "4 plus 1 equals 5!",
-  "voice": "pip"
- },
- "pip-026": {
-  "text": "4 plus 2 equals 6!",
-  "voice": "pip"
- },
- "pip-027": {
-  "text": "4 plus 3 equals 7!",
-  "voice": "pip"
- },
- "pip-028": {
-  "text": "4 plus 4 equals 8!",
-  "voice": "pip"
- },
- "pip-029": {
-  "text": "4 plus 5 equals 9!",
-  "voice": "pip"
- },
- "pip-030": {
-  "text": "4 plus 6 equals 10!",
-  "voice": "pip"
- },
- "pip-031": {
-  "text": "5 plus 1 equals 6!",
-  "voice": "pip"
- },
- "pip-032": {
-  "text": "5 plus 2 equals 7!",
-  "voice": "pip"
- },
- "pip-033": {
-  "text": "5 plus 3 equals 8!",
-  "voice": "pip"
- },
- "pip-034": {
-  "text": "5 plus 4 equals 9!",
-  "voice": "pip"
- },
- "pip-035": {
-  "text": "5 plus 5 equals 10!",
-  "voice": "pip"
- },
- "pip-036": {
-  "text": "6 plus 1 equals 7!",
-  "voice": "pip"
- },
- "pip-037": {
-  "text": "6 plus 2 equals 8!",
-  "voice": "pip"
- },
- "pip-038": {
-  "text": "6 plus 3 equals 9!",
-  "voice": "pip"
- },
- "pip-039": {
-  "text": "6 plus 4 equals 10!",
-  "voice": "pip"
- },
- "pip-040": {
-  "text": "7 plus 1 equals 8!",
-  "voice": "pip"
- },
- "pip-041": {
-  "text": "7 plus 2 equals 9!",
-  "voice": "pip"
- },
- "pip-042": {
-  "text": "7 plus 3 equals 10!",
-  "voice": "pip"
- },
- "pip-043": {
-  "text": "8 plus 1 equals 9!",
-  "voice": "pip"
- },
- "pip-044": {
-  "text": "8 plus 2 equals 10!",
-  "voice": "pip"
- },
- "pip-045": {
-  "text": "9 plus 1 equals 10!",
-  "voice": "pip"
- },
- "pip-046": {
+ "mercat-001": {
+  "text": "1 pops!",
+  "voice": "mercat"
+ },
+ "mercat-002": {
+  "text": "1 swims away.",
+  "voice": "mercat"
+ },
+ "mercat-003": {
+  "text": "10 minus 1 equals 9!",
+  "voice": "mercat"
+ },
+ "mercat-004": {
+  "text": "10 minus 2 equals 8!",
+  "voice": "mercat"
+ },
+ "mercat-005": {
+  "text": "10 minus 3 equals 7!",
+  "voice": "mercat"
+ },
+ "mercat-006": {
+  "text": "10 minus 4 equals 6!",
+  "voice": "mercat"
+ },
+ "mercat-007": {
+  "text": "10 minus 5 equals 5!",
+  "voice": "mercat"
+ },
+ "mercat-008": {
+  "text": "10 minus 6 equals 4!",
+  "voice": "mercat"
+ },
+ "mercat-009": {
+  "text": "10 minus 7 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-010": {
+  "text": "10 minus 8 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-011": {
+  "text": "10 minus 9 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-012": {
+  "text": "2 minus 1 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-013": {
+  "text": "2 pop!",
+  "voice": "mercat"
+ },
+ "mercat-014": {
+  "text": "2 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-015": {
+  "text": "3 minus 1 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-016": {
+  "text": "3 minus 2 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-017": {
+  "text": "3 pop!",
+  "voice": "mercat"
+ },
+ "mercat-018": {
+  "text": "3 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-019": {
+  "text": "4 minus 1 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-020": {
+  "text": "4 minus 2 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-021": {
+  "text": "4 minus 3 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-022": {
+  "text": "4 pop!",
+  "voice": "mercat"
+ },
+ "mercat-023": {
+  "text": "4 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-024": {
+  "text": "5 minus 1 equals 4!",
+  "voice": "mercat"
+ },
+ "mercat-025": {
+  "text": "5 minus 2 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-026": {
+  "text": "5 minus 3 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-027": {
+  "text": "5 minus 4 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-028": {
+  "text": "5 pop!",
+  "voice": "mercat"
+ },
+ "mercat-029": {
+  "text": "5 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-030": {
+  "text": "6 minus 1 equals 5!",
+  "voice": "mercat"
+ },
+ "mercat-031": {
+  "text": "6 minus 2 equals 4!",
+  "voice": "mercat"
+ },
+ "mercat-032": {
+  "text": "6 minus 3 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-033": {
+  "text": "6 minus 4 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-034": {
+  "text": "6 minus 5 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-035": {
+  "text": "6 pop!",
+  "voice": "mercat"
+ },
+ "mercat-036": {
+  "text": "6 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-037": {
+  "text": "7 minus 1 equals 6!",
+  "voice": "mercat"
+ },
+ "mercat-038": {
+  "text": "7 minus 2 equals 5!",
+  "voice": "mercat"
+ },
+ "mercat-039": {
+  "text": "7 minus 3 equals 4!",
+  "voice": "mercat"
+ },
+ "mercat-040": {
+  "text": "7 minus 4 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-041": {
+  "text": "7 minus 5 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-042": {
+  "text": "7 minus 6 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-043": {
+  "text": "7 pop!",
+  "voice": "mercat"
+ },
+ "mercat-044": {
+  "text": "7 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-045": {
+  "text": "8 minus 1 equals 7!",
+  "voice": "mercat"
+ },
+ "mercat-046": {
+  "text": "8 minus 2 equals 6!",
+  "voice": "mercat"
+ },
+ "mercat-047": {
+  "text": "8 minus 3 equals 5!",
+  "voice": "mercat"
+ },
+ "mercat-048": {
+  "text": "8 minus 4 equals 4!",
+  "voice": "mercat"
+ },
+ "mercat-049": {
+  "text": "8 minus 5 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-050": {
+  "text": "8 minus 6 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-051": {
+  "text": "8 minus 7 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-052": {
+  "text": "8 pop!",
+  "voice": "mercat"
+ },
+ "mercat-053": {
+  "text": "8 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-054": {
+  "text": "9 minus 1 equals 8!",
+  "voice": "mercat"
+ },
+ "mercat-055": {
+  "text": "9 minus 2 equals 7!",
+  "voice": "mercat"
+ },
+ "mercat-056": {
+  "text": "9 minus 3 equals 6!",
+  "voice": "mercat"
+ },
+ "mercat-057": {
+  "text": "9 minus 4 equals 5!",
+  "voice": "mercat"
+ },
+ "mercat-058": {
+  "text": "9 minus 5 equals 4!",
+  "voice": "mercat"
+ },
+ "mercat-059": {
+  "text": "9 minus 6 equals 3!",
+  "voice": "mercat"
+ },
+ "mercat-060": {
+  "text": "9 minus 7 equals 2!",
+  "voice": "mercat"
+ },
+ "mercat-061": {
+  "text": "9 minus 8 equals 1!",
+  "voice": "mercat"
+ },
+ "mercat-062": {
+  "text": "9 pop!",
+  "voice": "mercat"
+ },
+ "mercat-063": {
+  "text": "9 swim away.",
+  "voice": "mercat"
+ },
+ "mercat-064": {
   "text": "Almost!",
-  "voice": "pip"
+  "voice": "mercat"
  },
- "pip-047": {
-  "text": "Can you help me count them?",
-  "voice": "pip"
+ "mercat-065": {
+  "text": "Bubbles for you!",
+  "voice": "mercat"
  },
- "pip-048": {
-  "text": "Count with me again!",
-  "voice": "pip"
+ "mercat-066": {
+  "text": "Can you help me count?",
+  "voice": "mercat"
  },
- "pip-049": {
+ "mercat-067": {
+  "text": "I blow 10 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-068": {
+  "text": "I blow 2 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-069": {
+  "text": "I blow 3 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-070": {
+  "text": "I blow 4 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-071": {
+  "text": "I blow 5 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-072": {
+  "text": "I blow 6 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-073": {
+  "text": "I blow 7 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-074": {
+  "text": "I blow 8 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-075": {
+  "text": "I blow 9 bubbles.",
+  "voice": "mercat"
+ },
+ "mercat-076": {
+  "text": "I give 1 to Raya.",
+  "tts": "I give 1 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-077": {
+  "text": "I give 2 to Raya.",
+  "tts": "I give 2 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-078": {
+  "text": "I give 3 to Raya.",
+  "tts": "I give 3 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-079": {
+  "text": "I give 4 to Raya.",
+  "tts": "I give 4 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-080": {
+  "text": "I give 5 to Raya.",
+  "tts": "I give 5 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-081": {
+  "text": "I give 6 to Raya.",
+  "tts": "I give 6 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-082": {
+  "text": "I give 7 to Raya.",
+  "tts": "I give 7 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-083": {
+  "text": "I give 8 to Raya.",
+  "tts": "I give 8 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-084": {
+  "text": "I give 9 to Raya.",
+  "tts": "I give 9 to Rye-uh.",
+  "voice": "mercat"
+ },
+ "mercat-085": {
+  "text": "I have 10 shells.",
+  "voice": "mercat"
+ },
+ "mercat-086": {
+  "text": "I have 2 shells.",
+  "voice": "mercat"
+ },
+ "mercat-087": {
+  "text": "I have 3 shells.",
+  "voice": "mercat"
+ },
+ "mercat-088": {
+  "text": "I have 4 shells.",
+  "voice": "mercat"
+ },
+ "mercat-089": {
+  "text": "I have 5 shells.",
+  "voice": "mercat"
+ },
+ "mercat-090": {
+  "text": "I have 6 shells.",
+  "voice": "mercat"
+ },
+ "mercat-091": {
+  "text": "I have 7 shells.",
+  "voice": "mercat"
+ },
+ "mercat-092": {
+  "text": "I have 8 shells.",
+  "voice": "mercat"
+ },
+ "mercat-093": {
+  "text": "I have 9 shells.",
+  "voice": "mercat"
+ },
+ "mercat-094": {
+  "text": "I see 10 fish.",
+  "voice": "mercat"
+ },
+ "mercat-095": {
+  "text": "I see 2 fish.",
+  "voice": "mercat"
+ },
+ "mercat-096": {
+  "text": "I see 3 fish.",
+  "voice": "mercat"
+ },
+ "mercat-097": {
+  "text": "I see 4 fish.",
+  "voice": "mercat"
+ },
+ "mercat-098": {
+  "text": "I see 5 fish.",
+  "voice": "mercat"
+ },
+ "mercat-099": {
+  "text": "I see 6 fish.",
+  "voice": "mercat"
+ },
+ "mercat-100": {
+  "text": "I see 7 fish.",
+  "voice": "mercat"
+ },
+ "mercat-101": {
+  "text": "I see 8 fish.",
+  "voice": "mercat"
+ },
+ "mercat-102": {
+  "text": "I see 9 fish.",
+  "voice": "mercat"
+ },
+ "mercat-103": {
   "text": "Good try!",
-  "voice": "pip"
+  "voice": "mercat"
  },
- "pip-050": {
-  "text": "Great counting!",
-  "voice": "pip"
+ "mercat-104": {
+  "text": "Hello Raya!",
+  "tts": "Hello Rye-uh!",
+  "voice": "mercat"
  },
- "pip-051": {
-  "text": "Hi Raya!",
-  "voice": "pip"
+ "mercat-105": {
+  "text": "Here is another one!",
+  "voice": "mercat"
  },
- "pip-052": {
+ "mercat-106": {
   "text": "Hmm, not that one.",
-  "voice": "pip"
+  "voice": "mercat"
  },
- "pip-053": {
-  "text": "How many balls now?",
-  "voice": "pip"
+ "mercat-107": {
+  "text": "Hooray!",
+  "voice": "mercat"
  },
- "pip-054": {
-  "text": "How many blocks now?",
-  "voice": "pip"
+ "mercat-108": {
+  "text": "How many are left?",
+  "voice": "mercat"
  },
- "pip-055": {
-  "text": "How many cars now?",
-  "voice": "pip"
+ "mercat-109": {
+  "text": "I am swimming in my pool.",
+  "voice": "mercat"
  },
- "pip-056": {
-  "text": "How many teddies now?",
-  "voice": "pip"
+ "mercat-110": {
+  "text": "Let's count in the water!",
+  "voice": "mercat"
  },
- "pip-057": {
-  "text": "I have lots of toys.",
-  "voice": "pip"
+ "mercat-111": {
+  "text": "One more, Raya?",
+  "tts": "One more, Rye-uh?",
+  "voice": "mercat"
  },
- "pip-058": {
-  "text": "Meow!",
-  "voice": "pip"
- },
- "pip-059": {
-  "text": "More toys!",
-  "voice": "pip"
- },
- "pip-060": {
-  "text": "Now I know how many!",
-  "voice": "pip"
- },
- "pip-061": {
-  "text": "One more?",
-  "voice": "pip"
- },
- "pip-062": {
-  "text": "Party!",
-  "voice": "pip"
- },
- "pip-063": {
+ "mercat-112": {
   "text": "Pick another one.",
-  "voice": "pip"
+  "voice": "mercat"
  },
- "pip-064": {
-  "text": "I find 1 more!",
-  "voice": "pip"
+ "mercat-113": {
+  "text": "Splash!",
+  "voice": "mercat"
  },
- "pip-065": {
-  "text": "I find 2 more!",
-  "voice": "pip"
- },
- "pip-066": {
-  "text": "I find 3 more!",
-  "voice": "pip"
- },
- "pip-067": {
-  "text": "I find 4 more!",
-  "voice": "pip"
- },
- "pip-068": {
-  "text": "I find 5 more!",
-  "voice": "pip"
- },
- "pip-069": {
-  "text": "I find 6 more!",
-  "voice": "pip"
- },
- "pip-070": {
-  "text": "I find 7 more!",
-  "voice": "pip"
- },
- "pip-071": {
-  "text": "I find 8 more!",
-  "voice": "pip"
- },
- "pip-072": {
-  "text": "I find 9 more!",
-  "voice": "pip"
- },
- "pip-073": {
-  "text": "I have 1 ball.",
-  "voice": "pip"
- },
- "pip-074": {
-  "text": "I have 1 block.",
-  "voice": "pip"
- },
- "pip-075": {
-  "text": "I have 1 car.",
-  "voice": "pip"
- },
- "pip-076": {
-  "text": "I have 1 teddy.",
-  "voice": "pip"
- },
- "pip-077": {
-  "text": "I have 2 balls.",
-  "voice": "pip"
- },
- "pip-078": {
-  "text": "I have 2 blocks.",
-  "voice": "pip"
- },
- "pip-079": {
-  "text": "I have 2 cars.",
-  "voice": "pip"
- },
- "pip-080": {
-  "text": "I have 2 teddies.",
-  "voice": "pip"
- },
- "pip-081": {
-  "text": "I have 3 balls.",
-  "voice": "pip"
- },
- "pip-082": {
-  "text": "I have 3 blocks.",
-  "voice": "pip"
- },
- "pip-083": {
-  "text": "I have 3 cars.",
-  "voice": "pip"
- },
- "pip-084": {
-  "text": "I have 3 teddies.",
-  "voice": "pip"
- },
- "pip-085": {
-  "text": "I have 4 balls.",
-  "voice": "pip"
- },
- "pip-086": {
-  "text": "I have 4 blocks.",
-  "voice": "pip"
- },
- "pip-087": {
-  "text": "I have 4 cars.",
-  "voice": "pip"
- },
- "pip-088": {
-  "text": "I have 4 teddies.",
-  "voice": "pip"
- },
- "pip-089": {
-  "text": "I have 5 balls.",
-  "voice": "pip"
- },
- "pip-090": {
-  "text": "I have 5 blocks.",
-  "voice": "pip"
- },
- "pip-091": {
-  "text": "I have 5 cars.",
-  "voice": "pip"
- },
- "pip-092": {
-  "text": "I have 5 teddies.",
-  "voice": "pip"
- },
- "pip-093": {
-  "text": "I have 6 balls.",
-  "voice": "pip"
- },
- "pip-094": {
-  "text": "I have 6 blocks.",
-  "voice": "pip"
- },
- "pip-095": {
-  "text": "I have 6 cars.",
-  "voice": "pip"
- },
- "pip-096": {
-  "text": "I have 6 teddies.",
-  "voice": "pip"
- },
- "pip-097": {
-  "text": "I have 7 balls.",
-  "voice": "pip"
- },
- "pip-098": {
-  "text": "I have 7 blocks.",
-  "voice": "pip"
- },
- "pip-099": {
-  "text": "I have 7 cars.",
-  "voice": "pip"
- },
- "pip-100": {
-  "text": "I have 7 teddies.",
-  "voice": "pip"
- },
- "pip-101": {
-  "text": "I have 8 balls.",
-  "voice": "pip"
- },
- "pip-102": {
-  "text": "I have 8 blocks.",
-  "voice": "pip"
- },
- "pip-103": {
-  "text": "I have 8 cars.",
-  "voice": "pip"
- },
- "pip-104": {
-  "text": "I have 8 teddies.",
-  "voice": "pip"
- },
- "pip-105": {
-  "text": "I have 9 balls.",
-  "voice": "pip"
- },
- "pip-106": {
-  "text": "I have 9 blocks.",
-  "voice": "pip"
- },
- "pip-107": {
-  "text": "I have 9 cars.",
-  "voice": "pip"
- },
- "pip-108": {
-  "text": "I have 9 teddies.",
-  "voice": "pip"
- },
- "pip-109": {
+ "mercat-114": {
   "text": "Thank you, Raya!",
-  "voice": "pip"
+  "tts": "Thank you, Rye-uh!",
+  "voice": "mercat"
  },
- "pip-110": {
+ "mercat-115": {
   "text": "Try again!",
-  "voice": "pip"
+  "voice": "mercat"
  },
- "pip-111": {
+ "mercat-116": {
   "text": "Try again.",
-  "voice": "pip"
+  "voice": "mercat"
  },
- "pip-112": {
+ "mercat-117": {
+  "text": "You are a great counter!",
+  "voice": "mercat"
+ },
+ "pandy-001": {
+  "text": "1 plus 1 equals 2!",
+  "voice": "pandy"
+ },
+ "pandy-002": {
+  "text": "1 plus 2 equals 3!",
+  "voice": "pandy"
+ },
+ "pandy-003": {
+  "text": "1 plus 3 equals 4!",
+  "voice": "pandy"
+ },
+ "pandy-004": {
+  "text": "1 plus 4 equals 5!",
+  "voice": "pandy"
+ },
+ "pandy-005": {
+  "text": "1 plus 5 equals 6!",
+  "voice": "pandy"
+ },
+ "pandy-006": {
+  "text": "1 plus 6 equals 7!",
+  "voice": "pandy"
+ },
+ "pandy-007": {
+  "text": "1 plus 7 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-008": {
+  "text": "1 plus 8 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-009": {
+  "text": "1 plus 9 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-010": {
+  "text": "2 plus 1 equals 3!",
+  "voice": "pandy"
+ },
+ "pandy-011": {
+  "text": "2 plus 2 equals 4!",
+  "voice": "pandy"
+ },
+ "pandy-012": {
+  "text": "2 plus 3 equals 5!",
+  "voice": "pandy"
+ },
+ "pandy-013": {
+  "text": "2 plus 4 equals 6!",
+  "voice": "pandy"
+ },
+ "pandy-014": {
+  "text": "2 plus 5 equals 7!",
+  "voice": "pandy"
+ },
+ "pandy-015": {
+  "text": "2 plus 6 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-016": {
+  "text": "2 plus 7 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-017": {
+  "text": "2 plus 8 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-018": {
+  "text": "3 plus 1 equals 4!",
+  "voice": "pandy"
+ },
+ "pandy-019": {
+  "text": "3 plus 2 equals 5!",
+  "voice": "pandy"
+ },
+ "pandy-020": {
+  "text": "3 plus 3 equals 6!",
+  "voice": "pandy"
+ },
+ "pandy-021": {
+  "text": "3 plus 4 equals 7!",
+  "voice": "pandy"
+ },
+ "pandy-022": {
+  "text": "3 plus 5 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-023": {
+  "text": "3 plus 6 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-024": {
+  "text": "3 plus 7 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-025": {
+  "text": "4 plus 1 equals 5!",
+  "voice": "pandy"
+ },
+ "pandy-026": {
+  "text": "4 plus 2 equals 6!",
+  "voice": "pandy"
+ },
+ "pandy-027": {
+  "text": "4 plus 3 equals 7!",
+  "voice": "pandy"
+ },
+ "pandy-028": {
+  "text": "4 plus 4 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-029": {
+  "text": "4 plus 5 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-030": {
+  "text": "4 plus 6 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-031": {
+  "text": "5 plus 1 equals 6!",
+  "voice": "pandy"
+ },
+ "pandy-032": {
+  "text": "5 plus 2 equals 7!",
+  "voice": "pandy"
+ },
+ "pandy-033": {
+  "text": "5 plus 3 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-034": {
+  "text": "5 plus 4 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-035": {
+  "text": "5 plus 5 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-036": {
+  "text": "6 plus 1 equals 7!",
+  "voice": "pandy"
+ },
+ "pandy-037": {
+  "text": "6 plus 2 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-038": {
+  "text": "6 plus 3 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-039": {
+  "text": "6 plus 4 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-040": {
+  "text": "7 plus 1 equals 8!",
+  "voice": "pandy"
+ },
+ "pandy-041": {
+  "text": "7 plus 2 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-042": {
+  "text": "7 plus 3 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-043": {
+  "text": "8 plus 1 equals 9!",
+  "voice": "pandy"
+ },
+ "pandy-044": {
+  "text": "8 plus 2 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-045": {
+  "text": "9 plus 1 equals 10!",
+  "voice": "pandy"
+ },
+ "pandy-046": {
+  "text": "Almost!",
+  "voice": "pandy"
+ },
+ "pandy-047": {
+  "text": "Can you help me count them?",
+  "voice": "pandy"
+ },
+ "pandy-048": {
+  "text": "Count with me again!",
+  "voice": "pandy"
+ },
+ "pandy-049": {
+  "text": "Good try!",
+  "voice": "pandy"
+ },
+ "pandy-050": {
+  "text": "Great counting!",
+  "voice": "pandy"
+ },
+ "pandy-051": {
+  "text": "Hi Raya!",
+  "tts": "Hi Rye-uh!",
+  "voice": "pandy"
+ },
+ "pandy-052": {
+  "text": "Hmm, not that one.",
+  "voice": "pandy"
+ },
+ "pandy-053": {
+  "text": "How many balls now?",
+  "voice": "pandy"
+ },
+ "pandy-054": {
+  "text": "How many blocks now?",
+  "voice": "pandy"
+ },
+ "pandy-055": {
+  "text": "How many cars now?",
+  "voice": "pandy"
+ },
+ "pandy-056": {
+  "text": "How many teddies now?",
+  "voice": "pandy"
+ },
+ "pandy-057": {
+  "text": "I have lots of toys.",
+  "voice": "pandy"
+ },
+ "pandy-058": {
+  "text": "Meow!",
+  "voice": "pandy"
+ },
+ "pandy-059": {
+  "text": "More toys!",
+  "voice": "pandy"
+ },
+ "pandy-060": {
+  "text": "Now I know how many!",
+  "voice": "pandy"
+ },
+ "pandy-061": {
+  "text": "One more?",
+  "voice": "pandy"
+ },
+ "pandy-062": {
+  "text": "Party!",
+  "voice": "pandy"
+ },
+ "pandy-063": {
+  "text": "Pick another one.",
+  "voice": "pandy"
+ },
+ "pandy-064": {
+  "text": "I find 1 more!",
+  "voice": "pandy"
+ },
+ "pandy-065": {
+  "text": "I find 2 more!",
+  "voice": "pandy"
+ },
+ "pandy-066": {
+  "text": "I find 3 more!",
+  "voice": "pandy"
+ },
+ "pandy-067": {
+  "text": "I find 4 more!",
+  "voice": "pandy"
+ },
+ "pandy-068": {
+  "text": "I find 5 more!",
+  "voice": "pandy"
+ },
+ "pandy-069": {
+  "text": "I find 6 more!",
+  "voice": "pandy"
+ },
+ "pandy-070": {
+  "text": "I find 7 more!",
+  "voice": "pandy"
+ },
+ "pandy-071": {
+  "text": "I find 8 more!",
+  "voice": "pandy"
+ },
+ "pandy-072": {
+  "text": "I find 9 more!",
+  "voice": "pandy"
+ },
+ "pandy-073": {
+  "text": "I have 1 ball.",
+  "voice": "pandy"
+ },
+ "pandy-074": {
+  "text": "I have 1 block.",
+  "voice": "pandy"
+ },
+ "pandy-075": {
+  "text": "I have 1 car.",
+  "voice": "pandy"
+ },
+ "pandy-076": {
+  "text": "I have 1 teddy.",
+  "voice": "pandy"
+ },
+ "pandy-077": {
+  "text": "I have 2 balls.",
+  "voice": "pandy"
+ },
+ "pandy-078": {
+  "text": "I have 2 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-079": {
+  "text": "I have 2 cars.",
+  "voice": "pandy"
+ },
+ "pandy-080": {
+  "text": "I have 2 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-081": {
+  "text": "I have 3 balls.",
+  "voice": "pandy"
+ },
+ "pandy-082": {
+  "text": "I have 3 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-083": {
+  "text": "I have 3 cars.",
+  "voice": "pandy"
+ },
+ "pandy-084": {
+  "text": "I have 3 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-085": {
+  "text": "I have 4 balls.",
+  "voice": "pandy"
+ },
+ "pandy-086": {
+  "text": "I have 4 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-087": {
+  "text": "I have 4 cars.",
+  "voice": "pandy"
+ },
+ "pandy-088": {
+  "text": "I have 4 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-089": {
+  "text": "I have 5 balls.",
+  "voice": "pandy"
+ },
+ "pandy-090": {
+  "text": "I have 5 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-091": {
+  "text": "I have 5 cars.",
+  "voice": "pandy"
+ },
+ "pandy-092": {
+  "text": "I have 5 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-093": {
+  "text": "I have 6 balls.",
+  "voice": "pandy"
+ },
+ "pandy-094": {
+  "text": "I have 6 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-095": {
+  "text": "I have 6 cars.",
+  "voice": "pandy"
+ },
+ "pandy-096": {
+  "text": "I have 6 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-097": {
+  "text": "I have 7 balls.",
+  "voice": "pandy"
+ },
+ "pandy-098": {
+  "text": "I have 7 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-099": {
+  "text": "I have 7 cars.",
+  "voice": "pandy"
+ },
+ "pandy-100": {
+  "text": "I have 7 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-101": {
+  "text": "I have 8 balls.",
+  "voice": "pandy"
+ },
+ "pandy-102": {
+  "text": "I have 8 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-103": {
+  "text": "I have 8 cars.",
+  "voice": "pandy"
+ },
+ "pandy-104": {
+  "text": "I have 8 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-105": {
+  "text": "I have 9 balls.",
+  "voice": "pandy"
+ },
+ "pandy-106": {
+  "text": "I have 9 blocks.",
+  "voice": "pandy"
+ },
+ "pandy-107": {
+  "text": "I have 9 cars.",
+  "voice": "pandy"
+ },
+ "pandy-108": {
+  "text": "I have 9 teddies.",
+  "voice": "pandy"
+ },
+ "pandy-109": {
+  "text": "Thank you, Raya!",
+  "tts": "Thank you, Rye-uh!",
+  "voice": "pandy"
+ },
+ "pandy-110": {
+  "text": "Try again!",
+  "voice": "pandy"
+ },
+ "pandy-111": {
+  "text": "Try again.",
+  "voice": "pandy"
+ },
+ "pandy-112": {
   "text": "Yay!",
-  "voice": "pip"
+  "voice": "pandy"
+ },
+ "pillowcat-001": {
+  "text": "Let us play Copy the moves! Watch the arrows, then press them.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-002": {
+  "text": "You did it! What a good listener! ⭐",
+  "voice": "pillowcat"
+ },
+ "pillowcat-003": {
+  "text": "Up",
+  "voice": "pillowcat"
+ },
+ "pillowcat-004": {
+  "text": "Down",
+  "voice": "pillowcat"
+ },
+ "pillowcat-005": {
+  "text": "Left",
+  "voice": "pillowcat"
+ },
+ "pillowcat-006": {
+  "text": "Right",
+  "voice": "pillowcat"
+ },
+ "pillowcat-007": {
+  "text": "Yawn... hello! I am the rainbow pillow cat.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-008": {
+  "text": "Let us play Copy the moves with the arrow keys.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-009": {
+  "text": "Let us play again!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-010": {
+  "text": "Watch my arrows!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-011": {
+  "text": "One more game?",
+  "voice": "pillowcat"
+ },
+ "pillowcat-012": {
+  "text": "You did it!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-013": {
+  "text": "What a good listener!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-014": {
+  "text": "Hooray! You remembered!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-015": {
+  "text": "Let us play a number game. Listen to my number, then find it!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-016": {
+  "text": "Listen to my number!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-017": {
+  "text": "Hooray! You know your numbers!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-018": {
+  "text": "Which number do I say?",
+  "voice": "pillowcat"
+ },
+ "pillowcat-019": {
+  "text": "Yes!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-020": {
+  "text": "Eleven.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-021": {
+  "text": "Twelve.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-022": {
+  "text": "Thirteen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-023": {
+  "text": "Fourteen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-024": {
+  "text": "Fifteen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-025": {
+  "text": "Sixteen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-026": {
+  "text": "Seventeen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-027": {
+  "text": "Eighteen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-028": {
+  "text": "Nineteen.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-029": {
+  "text": "Twenty.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-030": {
+  "text": "Twenty-one.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-031": {
+  "text": "Twenty-two.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-032": {
+  "text": "Twenty-three.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-033": {
+  "text": "Twenty-four.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-034": {
+  "text": "Twenty-five.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-035": {
+  "text": "Twenty-six.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-036": {
+  "text": "Twenty-seven.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-037": {
+  "text": "Twenty-eight.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-038": {
+  "text": "Twenty-nine.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-039": {
+  "text": "Thirty.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-040": {
+  "text": "Thirty-one.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-041": {
+  "text": "Thirty-two.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-042": {
+  "text": "Thirty-three.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-043": {
+  "text": "Thirty-four.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-044": {
+  "text": "Thirty-five.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-045": {
+  "text": "Thirty-six.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-046": {
+  "text": "Thirty-seven.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-047": {
+  "text": "Thirty-eight.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-048": {
+  "text": "Thirty-nine.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-049": {
+  "text": "Forty.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-050": {
+  "text": "Forty-one.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-051": {
+  "text": "Forty-two.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-052": {
+  "text": "Forty-three.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-053": {
+  "text": "Forty-four.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-054": {
+  "text": "Forty-five.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-055": {
+  "text": "Forty-six.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-056": {
+  "text": "Forty-seven.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-057": {
+  "text": "Forty-eight.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-058": {
+  "text": "Forty-nine.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-059": {
+  "text": "Fifty.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-060": {
+  "text": "Almost!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-061": {
+  "text": "Good try!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-062": {
+  "text": "Hmm, not that one.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-063": {
+  "text": "Pick another one.",
+  "voice": "pillowcat"
+ },
+ "pillowcat-064": {
+  "text": "Try again!",
+  "voice": "pillowcat"
+ },
+ "pillowcat-065": {
+  "text": "Try again.",
+  "voice": "pillowcat"
  },
  "raya-001": {
   "text": "A, P, P, L, E.",
@@ -3763,248 +4076,13 @@
   "text": "garden!",
   "voice": "raya"
  },
- "sprinkles-001": {
-  "text": "Almost!",
-  "voice": "sprinkles"
- },
- "sprinkles-002": {
-  "text": "B, U, N.",
-  "voice": "sprinkles"
- },
- "sprinkles-003": {
-  "text": "C, A, K, E.",
-  "voice": "sprinkles"
- },
- "sprinkles-004": {
-  "text": "Can you help me spell my recipe?",
-  "voice": "sprinkles"
- },
- "sprinkles-005": {
-  "text": "E, G, G.",
-  "voice": "sprinkles"
- },
- "sprinkles-006": {
-  "text": "Good try!",
-  "voice": "sprinkles"
- },
- "sprinkles-007": {
-  "text": "Great spelling, Raya!",
-  "voice": "sprinkles"
- },
- "sprinkles-008": {
-  "text": "Hello Raya!",
-  "voice": "sprinkles"
- },
- "sprinkles-009": {
-  "text": "Here is another recipe word!",
-  "voice": "sprinkles"
- },
- "sprinkles-010": {
-  "text": "Hmm, not that one.",
-  "voice": "sprinkles"
- },
- "sprinkles-011": {
-  "text": "Hooray!",
-  "voice": "sprinkles"
- },
- "sprinkles-012": {
-  "text": "I am baking yummy treats.",
-  "voice": "sprinkles"
- },
- "sprinkles-013": {
-  "text": "It smells so yummy!",
-  "voice": "sprinkles"
- },
- "sprinkles-014": {
-  "text": "K, I, W, I.",
-  "voice": "sprinkles"
- },
- "sprinkles-015": {
-  "text": "L, I, M, E.",
-  "voice": "sprinkles"
- },
- "sprinkles-016": {
-  "text": "N, U, T.",
-  "voice": "sprinkles"
- },
- "sprinkles-017": {
-  "text": "P, E, A, R.",
-  "voice": "sprinkles"
- },
- "sprinkles-018": {
-  "text": "P, I, E.",
-  "voice": "sprinkles"
- },
- "sprinkles-019": {
-  "text": "Pick another one.",
-  "voice": "sprinkles"
- },
- "sprinkles-020": {
-  "text": "R, I, C, E.",
-  "voice": "sprinkles"
- },
- "sprinkles-021": {
-  "text": "S, O, U, P.",
-  "voice": "sprinkles"
- },
- "sprinkles-022": {
-  "text": "T, E, A.",
-  "voice": "sprinkles"
- },
- "sprinkles-023": {
-  "text": "Thank you!",
-  "voice": "sprinkles"
- },
- "sprinkles-024": {
-  "text": "Thank you, Raya.",
-  "voice": "sprinkles"
- },
- "sprinkles-025": {
-  "text": "The treats are ready!",
-  "voice": "sprinkles"
- },
- "sprinkles-026": {
-  "text": "Time to bake one more!",
-  "voice": "sprinkles"
- },
- "sprinkles-027": {
-  "text": "Try again!",
-  "voice": "sprinkles"
- },
- "sprinkles-028": {
-  "text": "Try again.",
-  "voice": "sprinkles"
- },
- "sprinkles-029": {
-  "text": "Try this one!",
-  "voice": "sprinkles"
- },
- "sprinkles-030": {
-  "text": "Which letter is missing?",
-  "voice": "sprinkles"
- },
- "sprinkles-031": {
-  "text": "Yes!",
-  "voice": "sprinkles"
- },
- "sprinkles-032": {
-  "text": "You are so kind!",
-  "voice": "sprinkles"
- },
- "sprinkles-033": {
-  "text": "Yum!",
-  "voice": "sprinkles"
- },
- "sprinkles-034": {
-  "text": "bun!",
-  "voice": "sprinkles"
- },
- "sprinkles-035": {
-  "text": "bun.",
-  "voice": "sprinkles"
- },
- "sprinkles-036": {
-  "text": "cake!",
-  "voice": "sprinkles"
- },
- "sprinkles-037": {
-  "text": "cake.",
-  "voice": "sprinkles"
- },
- "sprinkles-038": {
-  "text": "egg!",
-  "voice": "sprinkles"
- },
- "sprinkles-039": {
-  "text": "egg.",
-  "voice": "sprinkles"
- },
- "sprinkles-040": {
-  "text": "kiwi!",
-  "voice": "sprinkles"
- },
- "sprinkles-041": {
-  "text": "kiwi.",
-  "voice": "sprinkles"
- },
- "sprinkles-042": {
-  "text": "lime!",
-  "voice": "sprinkles"
- },
- "sprinkles-043": {
-  "text": "lime.",
-  "voice": "sprinkles"
- },
- "sprinkles-044": {
-  "text": "nut!",
-  "voice": "sprinkles"
- },
- "sprinkles-045": {
-  "text": "nut.",
-  "voice": "sprinkles"
- },
- "sprinkles-046": {
-  "text": "pear!",
-  "voice": "sprinkles"
- },
- "sprinkles-047": {
-  "text": "pear.",
-  "voice": "sprinkles"
- },
- "sprinkles-048": {
-  "text": "pie!",
-  "voice": "sprinkles"
- },
- "sprinkles-049": {
-  "text": "pie.",
-  "voice": "sprinkles"
- },
- "sprinkles-050": {
-  "text": "rice!",
-  "voice": "sprinkles"
- },
- "sprinkles-051": {
-  "text": "rice.",
-  "voice": "sprinkles"
- },
- "sprinkles-052": {
-  "text": "soup!",
-  "voice": "sprinkles"
- },
- "sprinkles-053": {
-  "text": "soup.",
-  "voice": "sprinkles"
- },
- "sprinkles-054": {
-  "text": "tea!",
-  "voice": "sprinkles"
- },
- "sprinkles-055": {
-  "text": "tea.",
-  "voice": "sprinkles"
- },
- "sprinkles-056": {
-  "text": "Let us bake a cake! Tap the flour, then the egg, then the milk.",
-  "voice": "sprinkles"
- },
- "sprinkles-057": {
-  "text": "Stir, stir, stir!",
-  "voice": "sprinkles"
- },
- "sprinkles-058": {
-  "text": "Now decorate the cake!",
-  "voice": "sprinkles"
- },
- "sprinkles-059": {
-  "text": "Your cake looks yummy! ⭐",
-  "voice": "sprinkles"
- },
  "story-001": {
   "text": "A new sunny day.",
   "voice": "story"
  },
  "story-002": {
   "text": "Good morning, Raya!",
+  "tts": "Good morning, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>!",
   "voice": "story"
  },
  "story-003": {
@@ -4017,6 +4095,7 @@
  },
  "story-005": {
   "text": "Raya helped Mama, Baba and Joylina today!",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> helped Mama, Baba and Joylina today!",
   "voice": "story"
  },
  "story-006": {
@@ -4065,18 +4144,22 @@
  },
  "story-017": {
   "text": "Raya is in the dollhouse. Lots of friends live here!",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> is in the dollhouse. Lots of friends live here!",
   "voice": "story"
  },
  "story-018": {
   "text": "Raya goes inside.",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> goes inside.",
   "voice": "story"
  },
  "story-019": {
   "text": "Raya helped everyone in the dollhouse!",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> helped everyone in the dollhouse!",
   "voice": "story"
  },
  "story-020": {
   "text": "Raya is in the dollhouse.",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> is in the dollhouse.",
   "voice": "story"
  },
  "story-021": {
@@ -4105,6 +4188,7 @@
  },
  "story-027": {
   "text": "Splash! Raya can swim in the pool. 🏊",
+  "tts": "Splash! <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> can swim in the pool. 🏊",
   "voice": "story"
  },
  "story-028": {
@@ -4117,6 +4201,14 @@
  },
  "story-030": {
   "text": "What a fun dance!",
+  "voice": "story"
+ },
+ "story-031": {
+  "text": "Tap the ground to walk.",
+  "voice": "story"
+ },
+ "story-032": {
+  "text": "Tap your family to talk to them.",
   "voice": "story"
  }
 }

@@ -29,9 +29,17 @@ Steps
      MODEL     eleven_multilingual_v2 by default; eleven_v4 is newer and
                more expressive at the same price
      SPEED     speaking speed per character (narrator now 0.9, a bit slower)
-     RAYA_SAY  how "Raya" is spelled for the voice (now "Raiya", with no pause)
-     PITCH_UP  how much higher a character is played (Joylina, Pip, Sprinkles,
-               Lulu, Coral, Fairy, Pillow); changing it needs no remaking, only step 7
+     RAYA_PICK which way of writing "Raya" the voices get (A to E in
+               RAYA_WAYS). Default A writes it "Rye-uh", which the voices read
+               as RYE-uh; the narrator uses D (a phoneme tag) because it says
+               "Rye-uh" as "rai-oh". If any voice still sounds wrong, run
+                 python3 make_voices.py name
+               (about 1,200 characters for all 9 voices; "name story" tests one),
+               listen to samples/raya-name, then set RAYA_PICK to the best
+               letter (or e.g. RAYA_PICK = {'joylina': 'B'} for one voice) and
+               run: python3 make_voices.py redo raya-name
+     PITCH_UP  how much higher a character is played (Joylina, Pandy, MerCat,
+               Cakey, Kitty Fairy, Pillow Cat); changing it needs no remaking, only step 7
    Then run sample again.
 5. Make every line:
      python3 make_voices.py all
@@ -42,9 +50,10 @@ Steps
      python3 make_voices.py redo story
    or the spelled words with the letter A:
      python3 make_voices.py redo letter-a
-   or every line that says Raya's name:
+   or every line that says Raya's name (remakes these if the spelling for
+   "Raya" changes):
      python3 make_voices.py redo raya-name
-   or every line whose old audio says different words:
+   or every line whose old audio says different words or an old spelling:
      python3 make_voices.py redo stale
    You can put several on one line: redo raya-name stale letter-a
 
@@ -56,7 +65,8 @@ Putting the voices into the game
    inside it. Open it in a browser; it works with no internet. No key needed.
    Any line you haven't made yet uses the computer voice.
    The script also keeps audio_texts.json, a note of which words each recording
-   says, so an old clip with a removed name is never played by mistake.
+   says (including how "Raya" was spelled for the voice), so an old clip with a
+   removed name or old pronunciation is never played by mistake.
    Some characters' clips play a little faster, which makes them higher and
    younger (Joylina about 19% faster). To change that, edit PITCH_UP at the top
    of make_voices.py (in semitones, 0 turns it off) and run "game" again.
@@ -88,10 +98,18 @@ Whenever you rebuild with "python3 make_voices.py game", upload the new
 Rayas-Garden-Day.html and sw.js together. The script puts a new version in
 sw.js so the installed app refreshes its offline copy.
 
-Dollhouse friends' names
-------------------------
-The dollhouse friends no longer show or say their names. Their speech bubbles
-use a picture badge instead (🧸 🎨 🐱 🐠 🧁 🧚 🌈). Old audio that still says an
-old name is never played; the game uses the computer voice for those lines.
+Dollhouse friends
+-----------------
+The dollhouse friends are modeled on characters from Gabby's Dollhouse and are
+named after them in the game: Gabby (🎀), CatRat (✨), Pandy Paws (🐼),
+MerCat (🐚), Cakey Cat (🧁), Kitty Fairy (🧚) and Pillow Cat (🌈). Their names
+show in speech bubbles, puzzle headers and above their heads, and in lines.json
+their voice ids are gabby, catrat, pandy, mercat, cakey, kittyfairy and
+pillowcat (line ids start with those names too). The existing voices for the
+'pandy' and 'catrat' slots were swapped between the two characters without
+re-recording: the 'pandy' slot now belongs to CatRat and the 'catrat' slot to
+Pandy Paws (see WHO and CREATURES in game-template.html).
+If you change a character's name or words, old audio is never played by mistake:
+the game uses the computer voice for those lines until you remake them.
 Run "python3 make_voices.py redo stale" with your key to remake them in their
 own voices.

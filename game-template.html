@@ -524,7 +524,7 @@ function musicTick(dt) {
 const CLIPS = /*VOICE_DATA*/{}/*END_VOICE_DATA*/;
 const CLIP_RATE = /*VOICE_RATE*/{}/*END_VOICE_RATE*/; // playback speed per clip; above 1 also raises the pitch
 const VOICE_OF = { mama: 'mama', baba: 'baba', joylina: 'joylina', raya: 'raya', sign: 'story', story: 'story',
-  lulu: 'lulu', bao: 'bao', pip: 'pip', coral: 'coral', sprinkles: 'sprinkles', fairy: 'fairy', pillow: 'pillow' };
+  gabby: 'gabby', catrat: 'catrat', pandy: 'pandy', mercat: 'mercat', cakey: 'cakey', kittyfairy: 'kittyfairy', pillowcat: 'pillowcat' };
 const splitSay = s => (stripEmoji(s).match(/[^.!?]+(?:[.!?]+|$)/g) || []).map(x => x.trim()).filter(Boolean);
 const bufCache = new Map();
 let playing = [], speakToken = 0, speechTimers = [];
@@ -632,14 +632,14 @@ const WHO = {
   baba:    { name: 'Baba',    color: '#5b85b3' },
   joylina: { name: 'Joylina', color: '#d47fb0' },
   raya:    { name: 'Raya',    color: '#8b6cc4' },
-  // Dollhouse friends have no names in the game. The icon is their speech-bubble badge.
-  lulu:      { name: 'Lulu',      color: '#d9a23c', anon: true, icon: '🧸' },
-  bao:       { name: 'Bao',       color: '#6f7f8f', anon: true, icon: '🎨' },  // a white cat who paints
-  pip:       { name: 'Pip',       color: '#4f86c6', anon: true, icon: '🐱' },
-  coral:     { name: 'Coral',     color: '#3fa58f', anon: true, icon: '🐠' },
-  sprinkles: { name: 'Sprinkles', color: '#c77aa8', anon: true, icon: '🧁' },
-  fairy:     { name: 'Fairy',     color: '#e88ab8', anon: true, icon: '🧚' },  // pink cat fairy in the garden room
-  pillow:    { name: 'Pillow',    color: '#b39ae0', anon: true, icon: '🌈' },  // long rainbow pillow cat in the bedroom
+  // The dollhouse friends are modeled on the Gabby's Dollhouse characters.
+  gabby:      { name: 'Gabby',       color: '#c76bb0', icon: '🎀' },  // the girl with the cat-ear headband
+  catrat:     { name: 'Pandy Paws',  color: '#5b6b7a', icon: '🐼' },  // a white panda-cat with black ears and paws (who has the painting lines & catrat voice slot)
+  pandy:      { name: 'CatRat',      color: '#3fa8c9', icon: '✨' },  // a cyan cat who loves crafts and shiny things (who has the toy-counting lines & pandy voice slot)
+  mercat:     { name: 'MerCat',      color: '#2f9e8f', icon: '🐚' },  // a seafoam mermaid cat in the pool
+  cakey:      { name: 'Cakey Cat',   color: '#d47fa0', icon: '🧁' },  // a white cupcake cat with sprinkle hair
+  kittyfairy: { name: 'Kitty Fairy', color: '#8fbf6a', icon: '🧚' },  // the pink fairy cat in the garden room
+  pillowcat:  { name: 'Pillow Cat',  color: '#b39ae0', icon: '🌈' },  // the patchwork pillow cat in the bedroom
   sign:    { name: 'Sign',    color: '#a08660' },
   story:   { name: '☀️',      color: '#d0a44a' },
 };
@@ -680,18 +680,18 @@ const gardenNpcs = [
   { id: 'baba',    kind: 'npc', home: [14, 3], homeDir: 'down', picnic: [11, 10], picnicDir: 'left',  helped: false, met: false },
   { id: 'joylina', kind: 'npc', home: [3, 9],  homeDir: 'down', picnic: [10, 11], picnicDir: 'up',    helped: false, met: false },
 ];
-const LULU_LOOK = { skin: '#e3b48e', hair: '#1c1714', style: 'bun', shirt: '#f6d48b', pants: '#9fd3c7', dress: false,
-  glasses: false, beard: false, bow: false, size: .86, phase: 4.2 };
+const GABBY_LOOK = { skin: '#9c6644', hair: '#2b1d17', style: 'bun', shirt: '#b06fc4', pants: '#f2a8c8', dress: false,
+  glasses: false, beard: false, bow: false, catEars: '#f27ab0', size: .86, phase: 4.2 };
 const houseNpcs = [
-  { id: 'lulu',      kind: 'npc', home: [4, 10], homeDir: 'down', picnic: [10, 11], picnicDir: 'up',    helped: false, met: false },
-  { id: 'bao',       kind: 'npc', home: [13, 3], homeDir: 'down', picnic: [11, 10], picnicDir: 'left',  helped: false, met: false },
-  { id: 'pip',       kind: 'npc', home: [3, 9],  homeDir: 'down', picnic: [9, 9],   picnicDir: 'down',  helped: false, met: false },
-  { id: 'coral',     kind: 'npc', home: [15, 9], homeDir: 'up',   picnic: [15, 9],  picnicDir: 'left',  helped: false, met: false },
-  { id: 'sprinkles', kind: 'npc', home: [6, 3],  homeDir: 'down', picnic: [8, 10],  picnicDir: 'right', helped: false, met: false },
-  { id: 'fairy',     kind: 'npc', home: [16, 4], homeDir: 'down', picnic: [12, 10], picnicDir: 'left',  helped: false, met: false },
-  { id: 'pillow',    kind: 'npc', home: [9, 9],  homeDir: 'down', picnic: [9, 8],   picnicDir: 'right', helped: false, met: false },
+  { id: 'gabby',      kind: 'npc', home: [4, 10], homeDir: 'down', picnic: [10, 11], picnicDir: 'up',    helped: false, met: false },
+  { id: 'catrat',     kind: 'npc', home: [13, 3], homeDir: 'down', picnic: [11, 10], picnicDir: 'left',  helped: false, met: false },
+  { id: 'pandy',      kind: 'npc', home: [3, 9],  homeDir: 'down', picnic: [9, 9],   picnicDir: 'down',  helped: false, met: false },
+  { id: 'mercat',     kind: 'npc', home: [15, 9], homeDir: 'up',   picnic: [15, 9],  picnicDir: 'left',  helped: false, met: false },
+  { id: 'cakey',      kind: 'npc', home: [6, 3],  homeDir: 'down', picnic: [8, 10],  picnicDir: 'right', helped: false, met: false },
+  { id: 'kittyfairy', kind: 'npc', home: [16, 4], homeDir: 'down', picnic: [12, 10], picnicDir: 'left',  helped: false, met: false },
+  { id: 'pillowcat',  kind: 'npc', home: [9, 9],  homeDir: 'down', picnic: [9, 8],   picnicDir: 'right', helped: false, met: false },
 ];
-gardenNpcs.concat(houseNpcs).forEach(n => { n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; n.look = LOOK[n.id] || (n.id === 'lulu' ? LULU_LOOK : null); });
+gardenNpcs.concat(houseNpcs).forEach(n => { n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; n.look = LOOK[n.id] || (n.id === 'gabby' ? GABBY_LOOK : null); });
 
 const gardenSigns = [
   { kind: 'sign', x: 6,  y: 7,  word: 'HOME',   emoji: '🏠' },
@@ -1107,14 +1107,44 @@ function drawPerson(cx, fy, look, dir, t, hop, walk) {
     g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + 3 * s, by - 2 * s); g.lineTo(bx + 3 * s, by + 2 * s); g.closePath(); g.fill();
     circle(bx, by, 1 * s);
   }
+  if (look.catEars) { // Gabby's cat-ear headband
+    const hx = cx + back * 1.2 * s;
+    [-1, 1].forEach(sd => {
+      g.fillStyle = look.catEars;
+      g.beginPath();
+      g.moveTo(hx + sd * 2 * s, hy - r + 2 * s);
+      g.lineTo(hx + sd * 5.6 * s, hy - r - 4.4 * s);
+      g.lineTo(hx + sd * 7 * s, hy - r + 1.6 * s);
+      g.closePath(); g.fill();
+      g.fillStyle = '#ffd6e7';
+      g.beginPath();
+      g.moveTo(hx + sd * 3.2 * s, hy - r + 1.6 * s);
+      g.lineTo(hx + sd * 5.4 * s, hy - r - 2.4 * s);
+      g.lineTo(hx + sd * 6 * s, hy - r + 1 * s);
+      g.closePath(); g.fill();
+    });
+    g.strokeStyle = look.catEars; g.lineWidth = 1.3 * s;
+    g.beginPath(); g.arc(hx, hy, r + 0.4 * s, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  }
   return hy - r - (st === 'bun' ? 4 * s : 0); // top of head
 }
-/* ---------- Dollhouse friends (original characters) ---------- */
+/* ---------- Dollhouse friends (modeled on the Gabby's Dollhouse cats) ---------- */
 function eyes(cx, cy, dir, gap, r) {
   if (dir === 'up') return;
   const off = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0;
   g.fillStyle = '#2d2420'; circle(cx - gap + off, cy, r); circle(cx + gap + off, cy, r);
   g.fillStyle = '#ffffff'; circle(cx - gap + off + .5, cy - .6, r * .35); circle(cx + gap + off + .5, cy - .6, r * .35);
+}
+function dollEyes(cx, cy, dir, gap, r, iris) { // big doll-like eyes with a coloured iris
+  if (dir === 'up') return;
+  const off = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0;
+  [-1, 1].forEach(sd => {
+    const x = cx + sd * gap + off;
+    g.fillStyle = '#ffffff'; circle(x, cy, r);
+    g.fillStyle = iris; circle(x + sd * .15, cy + .15, r * .62);
+    g.fillStyle = '#2d2420'; circle(x, cy + .15, r * .3);
+    g.fillStyle = '#ffffff'; circle(x - .35, cy - .35, r * .22);
+  });
 }
 function smile(cx, cy, dir, w) {
   if (dir === 'up') return;
@@ -1128,89 +1158,131 @@ function catEars(cx, cy, w, col, inner) {
     g.fillStyle = inner; g.beginPath(); g.moveTo(cx + s * (w - 2.5), cy + 1); g.lineTo(cx + s * (w - 3), cy - 4); g.lineTo(cx + s * (w - 6.5), cy - .5); g.fill();
   });
 }
-function drawBao(cx, fy, dir, t) { // a white cat who loves to paint: one black ear, black paws, black tail tip, red beret, blue smock
+function drawCatRat(cx, fy, dir, t) { // CatRat: a cyan cat with dark blue marks, a white muzzle and tummy, grey paw tips and a long striped tail
   const b = Math.sin(t * 2.2) * .7;
   shadow(cx, fy, 10);
   const sway = Math.sin(t * 1.8) * 2;
+  // long prehensile tail with dark blue stripes
   g.lineCap = 'round';
-  g.strokeStyle = '#f7f5f0'; g.lineWidth = 3.4;
+  g.strokeStyle = '#41c3e0'; g.lineWidth = 3.4;
   g.beginPath(); g.moveTo(cx - 7, fy - 5); g.quadraticCurveTo(cx - 16, fy - 7, cx - 14 + sway, fy - 17); g.stroke();
-  g.strokeStyle = '#2f2f36'; g.lineWidth = 3.6;
-  g.beginPath(); g.moveTo(cx - 14.4 + sway * .9, fy - 15); g.lineTo(cx - 14 + sway, fy - 18); g.stroke();
+  g.strokeStyle = '#1c6d92'; g.lineWidth = 1.1;
+  for (let i = 0; i < 3; i++) {
+    g.beginPath(); g.moveTo(cx - 8.4 - i * 2.5, fy - 6 - i * 2.6); g.lineTo(cx - 6.6 - i * 2.5, fy - 8.6 - i * 2.6); g.stroke();
+  }
   g.lineCap = 'butt';
-  g.fillStyle = '#f7f5f0'; rr(cx - 7, fy - 6, 5, 6, 2.5); g.fill(); rr(cx + 2, fy - 6, 5, 6, 2.5); g.fill();
-  g.fillStyle = '#7fa6d8'; rr(cx - 8, fy - 17 + b, 16, 13, 6); g.fill();
-  g.fillStyle = '#f5a3a3'; circle(cx - 3, fy - 10 + b, 1.4); g.fillStyle = '#f6d48b'; circle(cx + 3, fy - 8 + b, 1.4);
-  g.fillStyle = '#2f2f36'; rr(cx - 11, fy - 12 + b, 4.5, 4.5, 2.2); g.fill(); rr(cx + 6.5, fy - 12 + b, 4.5, 4.5, 2.2); g.fill();
-  g.fillStyle = '#7fa6d8'; g.fillRect(cx - 10.5, fy - 16 + b, 3.5, 4.5); g.fillRect(cx + 7, fy - 16 + b, 3.5, 4.5);
+  // front paws with medium grey tips
+  g.fillStyle = '#41c3e0'; rr(cx - 7, fy - 6, 5, 6, 2.5); g.fill(); rr(cx + 2, fy - 6, 5, 6, 2.5); g.fill();
+  g.fillStyle = '#8e9aa3'; rr(cx - 7, fy - 2.4, 5, 2.4, 1.2); g.fill(); rr(cx + 2, fy - 2.4, 5, 2.4, 1.2); g.fill();
+  // body with a white tummy
+  g.fillStyle = '#41c3e0'; rr(cx - 8, fy - 17 + b, 16, 13, 6); g.fill();
+  g.fillStyle = '#f4fbfd'; g.beginPath(); g.ellipse(cx, fy - 9.5 + b, 5.2, 4.4, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#1c6d92'; g.fillRect(cx - 9.6, fy - 15.4 + b, 3.2, 3); g.fillRect(cx + 6.4, fy - 15.4 + b, 3.2, 3);
+  // a little paintbrush in one paw
   if (dir !== 'up') { g.fillStyle = '#a27b56'; g.fillRect(cx + 9.5, fy - 21 + b, 1.6, 10); g.fillStyle = '#e05d5d'; circle(cx + 10.3, fy - 22 + b, 1.8); }
   const hy = fy - 23 + b;
-  catEars(cx, hy - 3, 9, '#f7f5f0', '#f5c2d7');
-  g.fillStyle = '#2f2f36'; g.beginPath(); g.moveTo(cx - 8, hy - 1); g.lineTo(cx - 7, hy - 10); g.lineTo(cx - 1, hy - 4); g.fill(); // the one black ear
-  g.fillStyle = '#f7f5f0'; g.beginPath(); g.ellipse(cx, hy, 9.5, 7.5, 0, 0, Math.PI * 2); g.fill();
-  eyes(cx, hy, dir, 3.4, 1.6);
+  catEars(cx, hy - 3, 9.5, '#41c3e0', '#f5c2d7');
+  g.fillStyle = '#41c3e0'; g.beginPath(); g.ellipse(cx, hy, 9.5, 7.5, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#1c6d92'; // dark blue stripes on the head
+  g.fillRect(cx - 2.2, hy - 7.4, 1.6, 3); g.fillRect(cx + 1.6, hy - 7.8, 1.6, 3);
+  eyes(cx, hy - .5, dir, 3.4, 1.7);
   if (dir !== 'up') {
     const o = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0;
-    g.fillStyle = '#e8728f'; circle(cx + o, hy + 2.4, 1);
-    g.strokeStyle = '#c9c4bb'; g.lineWidth = .7;
-    [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(cx + o + sd * 3, hy + 3); g.lineTo(cx + o + sd * 9, hy + 2); g.stroke(); });
+    g.fillStyle = '#f4fbfd'; g.beginPath(); g.ellipse(cx + o, hy + 2.8, 4.4, 2.9, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#e8728f'; circle(cx + o, hy + 1.8, 1);
+    g.strokeStyle = '#1c6d92'; g.lineWidth = .8;
+    [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(cx + o + sd * 3.4, hy + 2.6); g.lineTo(cx + o + sd * 10, hy + 1.4); g.stroke(); });
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9;
+    g.beginPath(); g.arc(cx + o, hy + 3.2, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
   }
-  g.fillStyle = '#d94b4b'; g.beginPath(); g.ellipse(cx + .5, hy - 7.2, 5.2, 2.5, -.1, 0, Math.PI * 2); g.fill();
-  g.fillRect(cx, hy - 11, 1.4, 2.5);
-  return hy - 12;
+  return hy - 10;
 }
-function drawPip(cx, fy, dir, t) { // a small sky-blue cat with a yellow bandana
+function drawPandy(cx, fy, dir, t) { // Pandy Paws: a white panda-cat with black ears and paws, grey muzzle and tummy, pink heart nose
   const b = Math.abs(Math.sin(t * 3)) * 1.2;
-  shadow(cx, fy, 7);
+  shadow(cx, fy, 8);
   const tail = Math.sin(t * 2.5) * 2;
-  g.strokeStyle = '#7fb6e6'; g.lineWidth = 2.6; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(cx + 5, fy - 4); g.quadraticCurveTo(cx + 12, fy - 6, cx + 10 + tail, fy - 14); g.stroke(); g.lineCap = 'butt';
-  g.fillStyle = '#8ec5ef'; rr(cx - 6, fy - 12 - b, 12, 11, 5); g.fill();
-  g.fillStyle = '#e8f4fd'; g.beginPath(); g.ellipse(cx, fy - 6 - b, 3.6, 4, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#7fb6e6'; rr(cx - 6, fy - 3, 4, 3, 1.5); g.fill(); rr(cx + 2, fy - 3, 4, 3, 1.5); g.fill();
+  g.strokeStyle = '#f7f5f0'; g.lineWidth = 2.6; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 5, fy - 4); g.quadraticCurveTo(cx + 12, fy - 6, cx + 10 + tail, fy - 14); g.stroke();
+  g.strokeStyle = '#2f2f36'; g.lineWidth = 2.8;
+  g.beginPath(); g.moveTo(cx + 10 + tail, fy - 11.6); g.lineTo(cx + 10 + tail, fy - 14.6); g.stroke(); g.lineCap = 'butt';
+  g.fillStyle = '#f7f5f0'; rr(cx - 6, fy - 12 - b, 12, 11, 5); g.fill();
+  g.fillStyle = '#d8d8dc'; g.beginPath(); g.ellipse(cx, fy - 6.4 - b, 3.4, 3.6, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#9a9aa2'; g.lineWidth = .7; // X-shaped belly button
+  g.beginPath(); g.moveTo(cx - 1.4, fy - 7.6 - b); g.lineTo(cx + 1.4, fy - 5.4 - b); g.moveTo(cx + 1.4, fy - 7.6 - b); g.lineTo(cx - 1.4, fy - 5.4 - b); g.stroke();
+  g.fillStyle = '#2f2f36'; rr(cx - 6, fy - 3, 4.4, 3, 1.5); g.fill(); rr(cx + 1.6, fy - 3, 4.4, 3, 1.5); g.fill();
   const hy = fy - 18 - b;
-  catEars(cx, hy - 3, 8, '#8ec5ef', '#f5c2d7');
-  g.fillStyle = '#8ec5ef'; g.beginPath(); g.ellipse(cx, hy, 8, 6.5, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#f6c945'; g.beginPath(); g.moveTo(cx - 6, hy + 5); g.lineTo(cx + 6, hy + 5); g.lineTo(cx, hy + 10); g.fill();
+  catEars(cx, hy - 3, 8, '#f7f5f0', '#f5c2d7');
+  g.fillStyle = '#2f2f36'; [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(cx + sd * 7.4, hy - 1.6); g.lineTo(cx + sd * 6.2, hy - 9.8); g.lineTo(cx + sd * 2.4, hy - 4.2); g.fill(); });
+  g.fillStyle = '#f7f5f0'; g.beginPath(); g.ellipse(cx, hy, 8.2, 6.8, 0, 0, Math.PI * 2); g.fill();
   eyes(cx, hy - .5, dir, 3, 1.5);
-  if (dir !== 'up') { const o = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0; g.fillStyle = '#e8728f'; circle(cx + o, hy + 2, .9); }
+  if (dir !== 'up') {
+    const o = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0;
+    g.fillStyle = '#d8d8dc'; g.beginPath(); g.ellipse(cx + o, hy + 3, 3.2, 2.2, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#e8728f'; g.beginPath(); // pink heart-shaped nose
+    g.moveTo(cx + o, hy + 4.6); g.quadraticCurveTo(cx + o - 2.2, hy + 1.8, cx + o, hy + 1.8);
+    g.quadraticCurveTo(cx + o + 2.2, hy + 1.8, cx + o, hy + 4.6); g.fill();
+  }
   return hy - 9;
 }
-function drawCoral(cx, fy, dir, t) { // a ginger tabby cat with a sea-green fish tail, swimming in the bath pool
+function drawMerCat(cx, fy, dir, t) { // MerCat: a seafoam mermaid cat with scale hair, a fuchsia star and a purple tail
   const b = Math.sin(t * 1.8) * 1.2;
   const wave = Math.sin(t * 2.4) * .5;
+  // tail, dark purple up to fuchsia
   g.save(); g.translate(cx + 8, fy - 7 + b); g.rotate(-.5 + wave);
-  g.fillStyle = '#4fbf9f'; g.beginPath(); g.ellipse(0, 0, 4, 7, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#7fd8bd'; g.beginPath(); g.moveTo(0, -6); g.lineTo(-5, -12); g.lineTo(0, -9); g.lineTo(5, -12); g.fill();
+  g.fillStyle = '#8b4fc0'; g.beginPath(); g.ellipse(0, 0, 4, 7, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#d4509a'; g.beginPath(); g.moveTo(0, -6); g.lineTo(-5, -12); g.lineTo(0, -9); g.lineTo(5, -12); g.fill();
+  g.fillStyle = '#c96bb0'; for (let i = -1; i <= 1; i++) { g.beginPath(); g.arc(i * 2.1, i * 1.7, 1.3, Math.PI, 0); g.fill(); }
   g.restore();
-  g.fillStyle = '#f2a65a'; rr(cx - 6, fy - 16 + b, 12, 11, 5); g.fill();
-  g.fillStyle = '#fbe2c4'; g.beginPath(); g.ellipse(cx, fy - 10 + b, 3.6, 4, 0, 0, Math.PI * 2); g.fill();
+  // body
+  g.fillStyle = '#8fe3c2'; rr(cx - 6, fy - 16 + b, 12, 11, 5); g.fill();
+  g.fillStyle = '#c8f5e2'; g.beginPath(); g.ellipse(cx, fy - 10 + b, 3.4, 3.6, 0, 0, Math.PI * 2); g.fill();
   const hy = fy - 22 + b;
-  catEars(cx, hy - 3, 8, '#f2a65a', '#fbe2c4');
-  g.fillStyle = '#f2a65a'; g.beginPath(); g.ellipse(cx, hy, 8.5, 6.8, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = '#d9843a'; g.fillRect(cx - 1, hy - 6.5, 2, 3.5); g.fillRect(cx - 4.5, hy - 6, 1.6, 3); g.fillRect(cx + 3, hy - 6, 1.6, 3);
-  g.fillStyle = '#ffb36b'; g.save(); g.translate(cx - 6, hy - 5); for (let i = 0; i < 5; i++) { g.rotate(Math.PI * 2 / 5); g.fillRect(-.8, 0, 1.6, 3.2); } g.restore();
-  eyes(cx, hy, dir, 3.2, 1.5);
-  smile(cx, hy + 2.8, dir, 1.6);
+  // scale hair, navy blue up to mint green
+  g.fillStyle = '#2a4f9e'; g.beginPath(); g.ellipse(cx, hy - 1.5, 9.4, 6.2, 0, Math.PI, 0); g.fill();
+  g.fillStyle = '#4f86c6'; for (let i = -3; i <= 3; i++) { g.beginPath(); g.arc(cx + i * 2.5, hy - 3.6, 2.1, 0, Math.PI); g.fill(); }
+  g.fillStyle = '#7fd8bd'; for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(cx + i * 2.8, hy - 5.6, 1.7, 0, Math.PI); g.fill(); }
+  catEars(cx, hy - 3, 8, '#8fe3c2', '#f7b8d6');
+  g.fillStyle = '#8fe3c2'; g.beginPath(); g.ellipse(cx, hy + .8, 7.8, 6.2, 0, 0, Math.PI * 2); g.fill();
+  dollEyes(cx, hy + .6, dir, 3.2, 1.9, '#2a4f9e');
+  if (dir !== 'up') {
+    const o = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0;
+    g.fillStyle = 'rgba(232,114,143,.45)'; circle(cx - 5.2 + o, hy + 3.4, 1.3); circle(cx + 5.2 + o, hy + 3.4, 1.3);
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9; g.beginPath(); g.arc(cx + o, hy + 3.2, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
+  }
+  // fuchsia star on the head
+  g.fillStyle = '#e84fa0'; starShape(cx, hy - 8.8, 3.2); g.fill();
+  g.fillStyle = '#f7b8d6'; starShape(cx, hy - 8.8, 1.4); g.fill();
   g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1;
   g.beginPath(); g.ellipse(cx, fy - 4, 11 + Math.sin(t * 2) * .8, 2.4, 0, 0, Math.PI * 2); g.stroke();
   return hy - 9;
 }
-function drawSprinkles(cx, fy, dir, t) { // a cupcake friend: lavender wrapper, mint frosting, a blueberry on top
+function drawCakey(cx, fy, dir, t) { // Cakey Cat: a white cupcake cat with sprinkle hair, blue eyes and a pink, purple and blue wrapper
   const b = Math.abs(Math.sin(t * 2.6)) * 1.6;
   shadow(cx, fy, 8);
   const by = fy - b;
-  g.fillStyle = '#b39ae0'; g.beginPath(); g.moveTo(cx - 9, by - 12); g.lineTo(cx + 9, by - 12); g.lineTo(cx + 6.5, by); g.lineTo(cx - 6.5, by); g.fill();
-  g.fillStyle = '#9a84c9'; for (let i = -6; i <= 6; i += 3) g.fillRect(cx + i * .9 - .5, by - 11, 1, 10);
-  g.fillStyle = '#e8728f'; if (dir !== 'up') { circle(cx - 5, by - 7, 1.4); circle(cx + 5, by - 7, 1.4); }
-  eyes(cx, by - 8, dir, 3, 1.4);
-  smile(cx, by - 5.5, dir, 1.6);
-  g.fillStyle = '#9ee2c4';
-  circle(cx - 6, by - 13, 4.5); circle(cx + 6, by - 13, 4.5); circle(cx, by - 15, 6); circle(cx - 2, by - 19, 4); circle(cx + 2.5, by - 19.5, 3.6);
-  const cols = ['#f5c2d7', '#f6d48b', '#ffffff', '#8fb4dc', '#e05d5d'];
-  [[-6, -14], [-2, -17], [3, -15], [6, -12], [0, -20], [-4, -12]].forEach(([x, y], i) => { g.fillStyle = cols[i % 5]; g.fillRect(cx + x, by + y, 2, 1); });
-  g.fillStyle = '#4d5fa8'; circle(cx + .5, by - 24, 2.8); g.fillStyle = '#7f8fd0'; circle(cx - .3, by - 24.8, .9);
-  return by - 27;
+  // cupcake wrapper body
+  g.fillStyle = '#f2a8c8'; g.beginPath(); g.moveTo(cx - 9, by - 12); g.lineTo(cx + 9, by - 12); g.lineTo(cx + 6.5, by); g.lineTo(cx - 6.5, by); g.fill();
+  g.fillStyle = '#b39ae0'; g.beginPath(); g.moveTo(cx - 6.2, by - 12); g.lineTo(cx - 1.2, by - 12); g.lineTo(cx - .6, by); g.lineTo(cx - 4.6, by); g.fill();
+  g.fillStyle = '#8fb4dc'; g.beginPath(); g.moveTo(cx + 2.6, by - 12); g.lineTo(cx + 8.6, by - 12); g.lineTo(cx + 6.4, by); g.lineTo(cx + 2.4, by); g.fill();
+  // white frosting ruffle at the top
+  g.fillStyle = '#fff6f9';
+  for (let i = -2; i <= 2; i++) circle(cx + i * 4, by - 13.5, 3.6);
+  // head
+  const hy = by - 21;
+  catEars(cx, hy - 1.5, 7.5, '#ffffff', '#f7c6dd');
+  g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(cx, hy, 8, 6.6, 0, 0, Math.PI * 2); g.fill();
+  dollEyes(cx, hy, dir, 3, 1.8, '#4f86c6');
+  if (dir !== 'up') {
+    const o = dir === 'left' ? -1.5 : dir === 'right' ? 1.5 : 0;
+    g.fillStyle = '#f2a8c8'; circle(cx - 5 + o, hy + 2.8, 1.2); circle(cx + 5 + o, hy + 2.8, 1.2);
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9; g.beginPath(); g.arc(cx + o, hy + 2.8, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
+  }
+  // rainbow sprinkle hair
+  const cols = ['#f28b82', '#f6b26b', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f5a8c8'];
+  [[-5, -5.6], [-2.4, -6.6], [.4, -6.9], [3, -6.2], [5.4, -5.2], [-4, -7.4], [1.6, -7.6]].forEach(([x, y], i) => {
+    g.save(); g.translate(cx + x, hy + y); g.rotate((i % 3 - 1) * .5); g.fillStyle = cols[i % 7]; g.fillRect(-1.2, -.5, 2.4, 1); g.restore();
+  });
+  return hy - 9;
 }
 function starShape(cx, cy, r) {
   g.beginPath();
@@ -1220,7 +1292,7 @@ function starShape(cx, cy, r) {
   }
   g.closePath();
 }
-function drawFairyCat(cx, fy, dir, t) { // a tiny pink cat fairy: wings, green dress and a star wand
+function drawKittyFairy(cx, fy, dir, t) { // Kitty Fairy: a pink cat with wings, a flower crown, deely boppers and a green flower dress
   const float = Math.sin(t * 2.2) * 2;
   const y = fy - 3 + float;
   shadow(cx, fy, 7);
@@ -1235,63 +1307,85 @@ function drawFairyCat(cx, fy, dir, t) { // a tiny pink cat fairy: wings, green d
     g.restore();
   });
   g.restore();
-  // tail and paws
+  // tail with a glowing flower bud at the tip
   g.strokeStyle = '#f3a8c8'; g.lineWidth = 2.3; g.lineCap = 'round';
   g.beginPath(); g.moveTo(cx + 5, y); g.quadraticCurveTo(cx + 12, y - 1, cx + 11 + Math.sin(t * 3) * 2, y - 7); g.stroke();
   g.lineCap = 'butt';
+  g.fillStyle = '#a8d5a2'; circle(cx + 11 + Math.sin(t * 3) * 2, y - 8, 2);
+  g.fillStyle = '#fff6d8'; circle(cx + 11 + Math.sin(t * 3) * 2, y - 8, .9);
+  // paws
   g.fillStyle = '#f3a8c8'; circle(cx - 7, y - 4, 2.1); circle(cx + 7, y - 4, 2.1);
-  // green dress
+  // green top with a white skirt shaped like a flower
   g.fillStyle = '#7cc47f'; g.beginPath();
-  g.moveTo(cx - 4, y - 8); g.lineTo(cx + 4, y - 8); g.lineTo(cx + 8, y + 2); g.lineTo(cx - 8, y + 2); g.closePath(); g.fill();
-  g.fillStyle = '#a8d5a2'; g.beginPath();
-  g.moveTo(cx - 5, y - 8); g.lineTo(cx + 5, y - 8); g.lineTo(cx + 3, y - 4); g.lineTo(cx - 3, y - 4); g.fill();
-  // star wand
-  g.strokeStyle = '#c9a25a'; g.lineWidth = 1.4;
-  g.beginPath(); g.moveTo(cx + 7, y - 8); g.lineTo(cx + 11, y - 17); g.stroke();
-  g.fillStyle = '#f6d48b'; starShape(cx + 11, y - 20, 3.4); g.fill();
-  g.fillStyle = '#fff6d8'; starShape(cx + 11, y - 20, 1.5); g.fill();
+  g.moveTo(cx - 4, y - 9); g.lineTo(cx + 4, y - 9); g.lineTo(cx + 5, y - 2); g.lineTo(cx - 5, y - 2); g.closePath(); g.fill();
+  g.fillStyle = '#ffffff';
+  for (let i = -2; i <= 2; i++) circle(cx + i * 2.6, y + 1.4 - Math.abs(i) * .5, 2.6);
+  g.fillStyle = '#f6d48b'; circle(cx, y - 1, 1.6);
   // head
   const hy = y - 16;
   catEars(cx, hy - 2, 7, '#f3a8c8', '#ffd6e7');
   g.fillStyle = '#f3a8c8'; g.beginPath(); g.ellipse(cx, hy, 7.5, 6.2, 0, 0, Math.PI * 2); g.fill();
-  eyes(cx, hy, dir, 2.8, 1.5);
+  dollEyes(cx, hy, dir, 2.8, 1.9, '#2f7a3f');
   if (dir !== 'up') {
     const o = dir === 'left' ? -1.3 : dir === 'right' ? 1.3 : 0;
-    g.fillStyle = '#d94b7c'; circle(cx + o, hy + 2.2, .9);
-    g.strokeStyle = '#2d2420'; g.lineWidth = .9;
-    g.beginPath(); g.arc(cx + o, hy + 2.5, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
+    g.fillStyle = 'rgba(232,114,143,.45)'; circle(cx - 4.4 + o, hy + 2.6, 1.1); circle(cx + 4.4 + o, hy + 2.6, 1.1);
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9; g.beginPath(); g.arc(cx + o, hy + 2.6, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
   }
+  // deely boppers: antennae with white fluffy balls
+  g.strokeStyle = '#8fbf6a'; g.lineWidth = .9;
+  [-1, 1].forEach(sd => {
+    g.beginPath(); g.moveTo(cx + sd * 3, hy - 5.6); g.quadraticCurveTo(cx + sd * 5, hy - 9, cx + sd * 4.4, hy - 10.6); g.stroke();
+    g.fillStyle = '#ffffff'; circle(cx + sd * 4.4, hy - 11.4, 1.5);
+  });
   // flower crown and sparkles
   g.fillStyle = '#f6d48b'; circle(cx - 5, hy - 6, 1.5); circle(cx, hy - 7, 1.8); circle(cx + 5, hy - 6, 1.5);
   g.fillStyle = '#ffffff';
   circle(cx - 12 + Math.sin(t * 3) * 2, y - 21, 1.1);
   circle(cx + 15 + Math.cos(t * 2.4) * 2, y - 12, .9);
-  return hy - 8;
+  return hy - 12;
 }
-function drawPillowCat(cx, fy, dir, t) { // a long rainbow pillow cat, sleepy and cozy
+function drawPillowCat(cx, fy, dir, t) { // Pillow Cat: a patchwork pillow cat with a fuchsia tail, stitched cheeks and button paw pads
   const b = Math.sin(t * 1.8) * 1.2;
   shadow(cx, fy, 18);
   const y = fy - 7 + b;
-  g.strokeStyle = '#b39ae0'; g.lineWidth = 4; g.lineCap = 'round';
+  // long fuchsia tail
+  g.strokeStyle = '#d94b9b'; g.lineWidth = 4; g.lineCap = 'round';
   g.beginPath(); g.moveTo(cx + 15, y); g.quadraticCurveTo(cx + 23, y - 2, cx + 21 + Math.sin(t * 2) * 2, y - 9); g.stroke();
   g.lineCap = 'butt';
+  // patchwork pillow body with stitches between the patches
   const bx = cx - 14, by = y - 8, bw = 30, bh = 13;
-  g.save(); rr(bx, by, bw, bh, 6); g.clip();
   const cols = ['#f28b82', '#f6b26b', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f5a8c8'];
+  g.save(); rr(bx, by, bw, bh, 6); g.clip();
   cols.forEach((c, i) => { g.fillStyle = c; g.fillRect(bx + i * (bw / cols.length), by, bw / cols.length + 1, bh); });
   g.restore();
+  g.strokeStyle = 'rgba(90,70,90,.5)'; g.lineWidth = .7; g.setLineDash([1.4, 1.4]);
+  cols.forEach((c, i) => { if (i) { const lx = bx + i * (bw / cols.length); g.beginPath(); g.moveTo(lx, by + 1); g.lineTo(lx, by + bh - 1); g.stroke(); } });
+  g.setLineDash([]);
   g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.2; rr(bx, by, bw, bh, 6); g.stroke();
+  // magenta paws with pale button pads
+  g.fillStyle = '#d94b9b'; circle(cx - 8, y - 2, 2.2); circle(cx + 8, y - 2, 2.2);
+  g.fillStyle = '#f7d6e6'; circle(cx - 8, y - 2, .9); circle(cx + 8, y - 2, .9);
   // sleepy pillow-cat head
   const hy = y - 13;
   catEars(cx - 14, hy - 2, 7, '#f5a8c8', '#ffd6e7');
   g.fillStyle = '#f5a8c8'; g.beginPath(); g.ellipse(cx - 14, hy, 7.5, 6, 0, 0, Math.PI * 2); g.fill();
   if (dir !== 'up') {
-    eyes(cx - 14, hy, dir, 2.8, 1.35);
     const o = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
-    g.fillStyle = '#e8728f'; circle(cx - 14 + o, hy + 2.2, .9);
-    g.strokeStyle = '#2d2420'; g.lineWidth = .9;
-    g.beginPath(); g.arc(cx - 14 + o, hy + 2.5, 1.5, .2 * Math.PI, .8 * Math.PI); g.stroke();
+    [-1, 1].forEach(sd => { // white eyes with black pupils
+      g.fillStyle = '#ffffff'; circle(cx - 14 + sd * 2.8 + o, hy, 1.5);
+      g.fillStyle = '#2d2420'; circle(cx - 14 + sd * 2.8 + o, hy + .2, .7);
+    });
+    g.strokeStyle = 'rgba(232,114,143,.6)'; g.lineWidth = .7; // stitched rosy cheeks
+    [-1, 1].forEach(sd => {
+      g.beginPath();
+      for (let i = -1; i <= 1; i++) { g.moveTo(cx - 14 + sd * 5 + i * 1.2, hy + 2.4); g.lineTo(cx - 14 + sd * 5 + i * 1.2, hy + 3.4); }
+      g.stroke();
+    });
+    g.strokeStyle = '#4f9e5a'; g.lineWidth = .6; // green whiskers
+    [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(cx - 14 + sd * 3, hy + 3.4); g.lineTo(cx - 14 + sd * 10, hy + 2.6); g.stroke(); });
+    g.strokeStyle = '#2d2420'; g.lineWidth = .9; g.beginPath(); g.arc(cx - 14 + o, hy + 3.6, 1.4, .2 * Math.PI, .8 * Math.PI); g.stroke();
   }
+  // bow between the ears
   g.fillStyle = '#e8728f';
   g.beginPath(); g.moveTo(cx - 19, hy - 6); g.lineTo(cx - 23, hy - 8); g.lineTo(cx - 23, hy - 4); g.fill();
   g.beginPath(); g.moveTo(cx - 19, hy - 6); g.lineTo(cx - 15, hy - 8); g.lineTo(cx - 15, hy - 4); g.fill();
@@ -1300,7 +1394,10 @@ function drawPillowCat(cx, fy, dir, t) { // a long rainbow pillow cat, sleepy an
   circle(cx + 20 + Math.sin(t * 2.5) * 1.5, y - 15, 1.1);
   return hy - 8;
 }
-const CREATURES = { bao: drawBao, pip: drawPip, coral: drawCoral, sprinkles: drawSprinkles, fairy: drawFairyCat, pillow: drawPillowCat };
+const CREATURES = { catrat: drawPandy, pandy: drawCatRat, mercat: drawMerCat, cakey: drawCakey, kittyfairy: drawKittyFairy, pillowcat: drawPillowCat };
+// The character looks and the recorded voices were deliberately swapped here:
+// the "catrat" slot (painting lines, catrat voice) is now Pandy Paws, and the
+// "pandy" slot (toy-counting lines, pandy voice) is now CatRat.
 function drawDoor(s) {
   const px = s.x * TILE, py = s.y * TILE;
   if (s.to === 'house') { // a little pink dollhouse in the garden
@@ -1501,40 +1598,40 @@ function joylinaPuzzle() {
 }
 
 /* Dollhouse puzzles. The friends have no names, so their questions use "I". */
-function luluPuzzle() { // read the label for a toy box
+function gabbyPuzzle() { // read the label for a toy box
   const pool = state.level === 1
     ? [['BAG','👜'],['PEN','🖊️'],['MAP','🗺️'],['WEB','🕸️'],['BAT','🦇'],['JAM','🍯'],['TOP','🪀']]
     : [['DRUM','🥁'],['BELL','🔔'],['DOLL','🪆'],['GIFT','🎁'],['SOAP','🧼'],['KITE','🪁'],['SHIP','🚢']];
-  const [w, e] = freshPick('lulu', pool);
+  const [w, e] = freshPick('gabby', pool);
   const others = shuffle(pool.filter(p => p[0] !== w)).slice(0, 2).map(p => p[0]);
-  return { who: 'lulu', question: 'Which label goes on this toy box?', say: 'Which label goes on this toy box?',
+  return { who: 'gabby', question: 'Which label goes on this toy box?', say: 'Which label goes on this toy box?',
     pic: `<div class="bigpic">📦${e}</div>`, options: shuffle([w, ...others]), answer: w, wordOpts: true,
     success: `<span class="letters">${w}</span>`, successSay: `Yes! That says ${w.toLowerCase()}.` };
 }
-function baoPuzzle() { // first letter of the animal being painted
+function catratPuzzle() { // Pandy Paws's painting puzzle (on the catrat voice slot: first letter of the animal being painted)
   const pool = state.level === 1
     ? [['LION','🦁'],['GOAT','🐐'],['PANDA','🐼'],['MOUSE','🐭'],['TIGER','🐯'],['SNAIL','🐌']]
     : [['ZEBRA','🦓'],['WHALE','🐳'],['RAINBOW','🌈'],['YAK','🐃'],['VIOLIN','🎻'],['JELLYFISH','🪼']];
-  const [w, e] = freshPick('bao', pool);
-  return { who: 'bao', question: 'I am painting this. What letter does it start with?', say: `What letter does ${w.toLowerCase()} start with?`,
+  const [w, e] = freshPick('catrat', pool);
+  return { who: 'catrat', question: 'I am painting this. What letter does it start with?', say: `What letter does ${w.toLowerCase()} start with?`,
     pic: `<div class="bigpic">🎨${e}</div>`, options: letterOpts(w[0]), answer: w[0],
     success: `<span class="letters">${spaced(w, 0)}</span>`, successSay: `Yes! ${w.toLowerCase()} starts with ${w[0]}.` };
 }
-function sprinklesPuzzle() { // missing letter in a recipe word
+function cakeyPuzzle() { // missing letter in a recipe word
   const pool = state.level === 1
     ? [['PIE','🥧'],['TEA','🍵'],['NUT','🥜'],['EGG','🥚'],['BUN','🍞']]
     : [['KIWI','🥝'],['PEAR','🍐'],['RICE','🍚'],['CAKE','🎂'],['SOUP','🍲'],['LIME','🍋‍🟩']];
-  const [w, e] = freshPick('sprinkles', pool);
+  const [w, e] = freshPick('cakey', pool);
   const idx = 1 + rnd(w.length - 1);
   const shown = w.split('').map((ch, i) => i === idx ? '<span class="blank">_</span>' : ch).join('');
-  return { who: 'sprinkles', question: 'Which letter is missing in my recipe?', say: `${w.toLowerCase()}. Which letter is missing?`,
+  return { who: 'cakey', question: 'Which letter is missing in my recipe?', say: `${w.toLowerCase()}. Which letter is missing?`,
     pic: `<div class="bigpic">${e}</div><div class="letters">${shown}</div>`, options: letterOpts(w[idx]), answer: w[idx],
     success: `<span class="letters">${spaced(w, idx)}</span>`, successSay: `Yes! ${w.split('').join(', ')}. ${w.toLowerCase()}!` };
 }
-function pipPuzzle() { // adding toys
+function pandyPuzzle() { // CatRat's toy-counting puzzle (on the pandy voice slot): adding toys
   const max = state.level === 1 ? 5 : 10;
   const a = 1 + rnd(max - 1), b = 1 + rnd(max - a), ans = a + b;
-  const it = freshPick('pip', [
+  const it = freshPick('pandy', [
     { e: '🚗', one: 'car', many: 'cars' },
     { e: '⚽', one: 'ball', many: 'balls' },
     { e: '🧸', one: 'teddy', many: 'teddies' },
@@ -1542,29 +1639,29 @@ function pipPuzzle() { // adding toys
   ]);
   const n = k => k === 1 ? it.one : it.many;
   const q = `I have ${a} ${n(a)}. I find ${b} more! How many ${it.many} now?`;
-  return { who: 'pip', question: q, say: q,
+  return { who: 'pandy', question: q, say: q,
     pic: `<div class="row"><span>${it.e.repeat(a)}</span><span class="op">+</span><span>${it.e.repeat(b)}</span></div>
           <div class="eq">${a} + ${b} = ?</div>`,
     options: numOpts(ans, max), answer: ans,
     success: `<span class="eq">${a} + ${b} = <span class="hl">${ans}</span></span>`, successSay: `${a} plus ${b} equals ${ans}!` };
 }
-function coralPuzzle() { // taking away
+function mercatPuzzle() { // taking away
   const max = state.level === 1 ? 5 : 10;
   const a = 2 + rnd(max - 1), b = 1 + rnd(a - 1), ans = a - b;
-  const sc = freshPick('coral', [
+  const sc = freshPick('mercat', [
     { e: '🐠', t: `I see ${a} fish. ${b} ${b === 1 ? 'swims' : 'swim'} away.` },
     { e: '🐚', t: `I have ${a} shells. I give ${b} to Raya.` },
     { e: '🫧', t: `I blow ${a} bubbles. ${b} ${b === 1 ? 'pops' : 'pop'}!` },
   ]);
   const q = `${sc.t} How many are left?`;
-  return { who: 'coral', question: q, say: q,
+  return { who: 'mercat', question: q, say: q,
     pic: `<div class="row"><span>${sc.e.repeat(a - b)}</span><span class="faded">${sc.e.repeat(b)}</span></div>
           <div class="eq">${a} − ${b} = ?</div>`,
     options: numOpts(ans, max), answer: ans,
     success: `<span class="eq">${a} − ${b} = <span class="hl">${ans}</span></span>`, successSay: `${a} minus ${b} equals ${ans}!` };
 }
 
-/* The garden fairy's gentle social questions. Each choice has its own kind feedback. */
+/* Kitty Fairy's gentle social questions. Each choice has its own kind feedback. */
 const SOCIAL = [
   { emoji: '🧸', text: 'Two friends are fighting over one toy. What do you do?', choices: [
     { t: 'Ask them to take turns.', ok: true, fb: 'Yes! Taking turns is fair and kind.' },
@@ -1597,13 +1694,13 @@ const SOCIAL = [
     { t: 'Blame a friend.', fb: 'Blame is not fair. Say sorry and help fix it.' },
   ] },
 ];
-function fairyPuzzle() {
-  const sc = freshPick('fairy', SOCIAL);
+function kittyFairyPuzzle() {
+  const sc = freshPick('kittyfairy', SOCIAL);
   const opts = shuffle(sc.choices.map(c => ({ text: c.t, ok: !!c.ok, fb: c.fb })));
   const right = opts.find(o => o.ok);
   const wrong = {};
   opts.forEach(o => { if (!o.ok) wrong[o.text] = o.fb; });
-  return { who: 'fairy', kind: 'social', question: sc.text, say: sc.text,
+  return { who: 'kittyfairy', kind: 'social', question: sc.text, say: sc.text,
     sayParts: [{ text: sc.text, gapAfter: .32 }].concat(opts.map((o, i) => ({
       text: o.text, choice: i, cue: i + 1, gapAfter: i < opts.length - 1 ? .22 : 0 }))),
     numbered: true,
@@ -1611,7 +1708,7 @@ function fairyPuzzle() {
     optClass: 'social', wrong, success: '<span class="hl">Great choice!</span>', successSay: right.fb };
 }
 
-/* Rainbow pillow cat: hear a number, then find it. Easy is 11 to 20, harder is 21 to 50. */
+/* Pillow Cat: hear a number, then find it. Easy is 11 to 20, harder is 21 to 50. */
 const ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
@@ -1636,12 +1733,12 @@ function numberOpts(n, lo, hi) {
   for (const v of near) { if (set.size >= 3) break; set.add(v); }
   return [...set].sort((a, b) => a - b);
 }
-function pillowPuzzle() {
+function pillowCatPuzzle() {
   const [lo, hi] = state.level === 1 ? [11, 20] : [21, 50];
   const all = []; for (let v = lo; v <= hi; v++) all.push(v);
-  const n = freshPick('pillow', all);
+  const n = freshPick('pillowcat', all);
   const word = capWord(n);
-  return { who: 'pillow', question: 'Listen! Which number do I say?', say: `${NUM_ASK} ${word}`,
+  return { who: 'pillowcat', question: 'Listen! Which number do I say?', say: `${NUM_ASK} ${word}`,
     sayParts: [{ text: NUM_ASK, gapAfter: .25 }, { text: word }],
     pic: `<div class="bigpic listen" onclick="document.getElementById('pz-hear').click()">🐱👂</div>${state.voice ? '' : `<div class="eq">${numberWord(n)}</div>`}`,
     options: numberOpts(n, lo, hi), answer: n,
@@ -1670,21 +1767,21 @@ const STORY = {
   houseHello: { who: 'story', text: 'Raya is in the dollhouse. Lots of friends live here!' },
   toGarden: { who: 'story', text: 'Back to the garden! 🌼' },
   swim: { who: 'story', text: 'Splash! Raya can swim in the pool. 🏊' },
-  paintHello: { who: 'bao', text: 'Welcome to the easel! Draw anything you like.' },
-  paintDone: { who: 'bao', text: 'What a beautiful painting! ⭐' },
-  bakeHello: { who: 'sprinkles', text: 'Let us bake a cake! Tap the flour, then the egg, then the milk.' },
-  bakeStir: { who: 'sprinkles', text: 'Stir, stir, stir!' },
-  bakeDecorate: { who: 'sprinkles', text: 'Now decorate the cake!' },
-  bakeDone: { who: 'sprinkles', text: 'Your cake looks yummy! ⭐' },
+  paintHello: { who: 'catrat', text: 'Welcome to the easel! Draw anything you like.' },
+  paintDone: { who: 'catrat', text: 'What a beautiful painting! ⭐' },
+  bakeHello: { who: 'cakey', text: 'Let us bake a cake! Tap the flour, then the egg, then the milk.' },
+  bakeStir: { who: 'cakey', text: 'Stir, stir, stir!' },
+  bakeDecorate: { who: 'cakey', text: 'Now decorate the cake!' },
+  bakeDone: { who: 'cakey', text: 'Your cake looks yummy! ⭐' },
   dance: { who: 'story', text: 'Dance party! Everybody dance! 🎉' },
   danceStop: { who: 'story', text: 'What a fun dance!' },
   party1: [
     { who: 'story', text: 'Raya helped everyone in the dollhouse!' },
-    { who: 'lulu', text: "Let's have a tea party!" },
-    { who: 'pip', text: 'Party! Party!' },
+    { who: 'gabby', text: "Let's have a tea party!" },
+    { who: 'pandy', text: 'Party! Party!' },
   ],
   party2: [
-    { who: 'sprinkles', text: 'Thank you, Raya. You are so kind!' },
+    { who: 'cakey', text: 'Thank you, Raya. You are so kind!' },
     { who: 'raya', text: 'I love the dollhouse!' },
     { who: 'story', text: 'Talk to your friends any time for more puzzles. ⭐' },
   ],
@@ -1715,47 +1812,47 @@ const TALK = {
     thanks: ['Yay! Thank you, Raya!', 'You are the best big sister!', 'Hooray! We did it!'],
     make: joylinaPuzzle,
   },
-  lulu: {
-    hello: [{ who: 'lulu', text: 'Hi Raya! Welcome to the dollhouse!' }, { who: 'lulu', text: 'I am putting labels on my toy boxes. Can you help me read?' }, { who: 'raya', text: 'Sure!' }],
+  gabby: {
+    hello: [{ who: 'gabby', text: 'Hi Raya! Welcome to the dollhouse!' }, { who: 'gabby', text: 'I am putting labels on my toy boxes. Can you help me read?' }, { who: 'raya', text: 'Sure!' }],
     again: ['Here is another toy box!', "Let's read one more label!", 'Can you read this one?'],
     thanks: ['Thank you! My toys are all tidy now!', 'Great reading, Raya!', 'Hooray! You found the right label!'],
-    make: luluPuzzle,
+    make: gabbyPuzzle,
   },
-  bao: {
-    hello: [{ who: 'bao', text: 'Hello Raya! I love to paint.' }, { who: 'bao', text: 'Can you help me with the letters for my pictures?' }, { who: 'raya', text: "Okay, let's paint!" }],
+  catrat: {
+    hello: [{ who: 'catrat', text: 'Hello Raya! I love to paint.' }, { who: 'catrat', text: 'Can you help me with the letters for my pictures?' }, { who: 'raya', text: "Okay, let's paint!" }],
     again: ['I am painting a new picture!', 'Look at this one!', 'One more picture?'],
     thanks: ['Beautiful! Thank you, Raya!', 'You know your letters so well!', 'My painting is finished!'],
-    make: baoPuzzle,
+    make: catratPuzzle,
   },
-  pip: {
-    hello: [{ who: 'pip', text: 'Meow! Hi Raya! I have lots of toys.' }, { who: 'pip', text: 'Can you help me count them?' }, { who: 'raya', text: 'Yes, I can!' }],
+  pandy: {
+    hello: [{ who: 'pandy', text: 'Meow! Hi Raya! I have lots of toys.' }, { who: 'pandy', text: 'Can you help me count them?' }, { who: 'raya', text: 'Yes, I can!' }],
     again: ['More toys! More toys!', 'Count with me again!', 'Meow! One more?'],
     thanks: ['Meow! Thank you, Raya!', 'Great counting!', 'Yay! Now I know how many!'],
-    make: pipPuzzle,
+    make: pandyPuzzle,
   },
-  coral: {
-    hello: [{ who: 'coral', text: 'Splash! Hello Raya! I am swimming in my pool.' }, { who: 'coral', text: 'Can you help me count?' }, { who: 'raya', text: 'Okay, let us count!' }],
+  mercat: {
+    hello: [{ who: 'mercat', text: 'Splash! Hello Raya! I am swimming in my pool.' }, { who: 'mercat', text: 'Can you help me count?' }, { who: 'raya', text: 'Okay, let us count!' }],
     again: ['Splash! Here is another one!', "Let's count in the water!", 'One more, Raya?'],
     thanks: ['Thank you, Raya! Splash!', 'You are a great counter!', 'Hooray! Bubbles for you!'],
-    make: coralPuzzle,
+    make: mercatPuzzle,
   },
-  sprinkles: {
-    hello: [{ who: 'sprinkles', text: 'Hello Raya! I am baking yummy treats.' }, { who: 'sprinkles', text: 'Can you help me spell my recipe?' }, { who: 'raya', text: 'I can help!' }],
+  cakey: {
+    hello: [{ who: 'cakey', text: 'Hello Raya! I am baking yummy treats.' }, { who: 'cakey', text: 'Can you help me spell my recipe?' }, { who: 'raya', text: 'I can help!' }],
     again: ['Here is another recipe word!', 'Time to bake one more!', 'Yum! Try this one!'],
     thanks: ['Thank you! It smells so yummy!', 'Great spelling, Raya!', 'Hooray! The treats are ready!'],
-    make: sprinklesPuzzle,
+    make: cakeyPuzzle,
   },
-  fairy: {
-    hello: [{ who: 'fairy', text: 'Hello! I am the little garden fairy.' }, { who: 'fairy', text: 'Shall we practice being kind together?' }, { who: 'raya', text: 'Yes, let us play!' }],
+  kittyfairy: {
+    hello: [{ who: 'kittyfairy', text: 'Hello! I am the little garden fairy.' }, { who: 'kittyfairy', text: 'Shall we practice being kind together?' }, { who: 'raya', text: 'Yes, let us play!' }],
     again: ['Here is another kindness story!', 'Let us practice being kind again!', 'One more kind choice?'],
     thanks: ['You are so kind!', 'What a good friend you are!', 'That was a kind choice!'],
-    make: fairyPuzzle,
+    make: kittyFairyPuzzle,
   },
-  pillow: {
-    hello: [{ who: 'pillow', text: 'Yawn... hello! I am the rainbow pillow cat.' }, { who: 'pillow', text: 'Let us play a number game. Listen to my number, then find it!' }, { who: 'raya', text: 'I am ready!' }],
+  pillowcat: {
+    hello: [{ who: 'pillowcat', text: 'Yawn... hello! I am the rainbow pillow cat.' }, { who: 'pillowcat', text: 'Let us play a number game. Listen to my number, then find it!' }, { who: 'raya', text: 'I am ready!' }],
     again: ['Let us play again!', 'Listen to my number!', 'One more game?'],
     thanks: ['You did it!', 'What a good listener!', 'Hooray! You know your numbers!'],
-    make: pillowPuzzle,
+    make: pillowCatPuzzle,
   },
 };
 
@@ -2653,11 +2750,11 @@ function fixedLines() {
     TALK[id].again.concat(TALK[id].thanks, TRY_AGAIN).forEach(t => out.push([id, t]));
   }
   SOCIAL.forEach(sc => {
-    out.push(['fairy', sc.text]);
-    sc.choices.forEach(c => { out.push(['fairy', c.t]); out.push(['fairy', c.fb]); });
+    out.push(['kittyfairy', sc.text]);
+    sc.choices.forEach(c => { out.push(['kittyfairy', c.t]); out.push(['kittyfairy', c.fb]); });
   });
-  out.push(['pillow', NUM_ASK], ['pillow', 'Yes!']);
-  for (let v = 11; v <= 50; v++) out.push(['pillow', capWord(v)]);
+  out.push(['pillowcat', NUM_ASK], ['pillowcat', 'Yes!']);
+  for (let v = 11; v <= 50; v++) out.push(['pillowcat', capWord(v)]);
   return out;
 }
 window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitSay, CLIPS, lk, WORLDS, setWorld,
@@ -2667,8 +2764,8 @@ window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitS
   get dance() { return dance; }, toggleDance, tapWalkTo, get tapPath() { return tapPath; }, get tapPending() { return tapPending; }, fitGame, enableTouch,
   get isTouch() { return isTouch; }, get tapMarker() { return tapMarker; },
   get audio() { return { ctx: !!actx, state: actx && actx.state, step: musicStep, t: musicT }; },
-  openPaint, closePaint, openBake, closeBake, fairyPuzzle, pillowPuzzle,
-  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, luluPuzzle, baoPuzzle, pipPuzzle, coralPuzzle, sprinklesPuzzle, fairyPuzzle, pillowPuzzle } };
+  openPaint, closePaint, openBake, closeBake, kittyFairyPuzzle, pillowCatPuzzle,
+  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, gabbyPuzzle, catratPuzzle, pandyPuzzle, mercatPuzzle, cakeyPuzzle, kittyFairyPuzzle, pillowCatPuzzle } };
 })();
 </script>
 </body>
