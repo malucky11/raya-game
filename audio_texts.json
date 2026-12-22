@@ -1451,6 +1451,10 @@
   "text": "DreamPup has a rhyming game!",
   "voice": "doozie"
  },
+ "doozie-035": {
+  "text": "Puggie has a pattern game!",
+  "voice": "doozie"
+ },
  "dreampup-001": {
   "text": "Hi Raya! I am DreamPup, the boss of bedtime!",
   "tts": "Hi <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! I am DreamPup, the boss of bedtime!",
@@ -4786,7 +4790,7 @@
   "voice": "puggie"
  },
  "puggie-002": {
-  "text": "I love cookies and I love playing with you!",
+  "text": "I love cookies and I love patterns! Let us find what comes next!",
   "voice": "puggie"
  },
  "puggie-003": {
@@ -4921,6 +4925,26 @@
  },
  "puggie-035": {
   "text": "Try again.",
+  "voice": "puggie"
+ },
+ "puggie-036": {
+  "text": "Can you find what comes next?",
+  "voice": "puggie"
+ },
+ "puggie-037": {
+  "text": "What comes next?",
+  "voice": "puggie"
+ },
+ "puggie-038": {
+  "text": "Yes! You found the pattern!",
+  "voice": "puggie"
+ },
+ "puggie-039": {
+  "text": "Snort! That comes next!",
+  "voice": "puggie"
+ },
+ "puggie-040": {
+  "text": "Hooray! What a good pattern!",
   "voice": "puggie"
  },
  "raya-001": {

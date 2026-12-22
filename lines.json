@@ -6320,8 +6320,8 @@
   {
     "id": "puggie-002",
     "voice": "puggie",
-    "text": "I love cookies and I love playing with you!",
-    "say": "I love cookies and I love playing with you!"
+    "text": "I love cookies and I love patterns! Let us find what comes next!",
+    "say": "I love cookies and I love patterns! Let us find what comes next!"
   },
   {
     "id": "puggie-003",
@@ -7256,6 +7256,36 @@
     "say": "Try again."
   },
   {
+    "id": "puggie-036",
+    "voice": "puggie",
+    "text": "Can you find what comes next?",
+    "say": "Can you find what comes next?"
+  },
+  {
+    "id": "puggie-037",
+    "voice": "puggie",
+    "text": "What comes next?",
+    "say": "What comes next?"
+  },
+  {
+    "id": "puggie-038",
+    "voice": "puggie",
+    "text": "Yes! You found the pattern!",
+    "say": "Yes! You found the pattern!"
+  },
+  {
+    "id": "puggie-039",
+    "voice": "puggie",
+    "text": "Snort! That comes next!",
+    "say": "Snort! That comes next!"
+  },
+  {
+    "id": "puggie-040",
+    "voice": "puggie",
+    "text": "Hooray! What a good pattern!",
+    "say": "Hooray! What a good pattern!"
+  },
+  {
     "id": "creampup-036",
     "voice": "creampup",
     "text": "Try again.",
@@ -7320,6 +7350,12 @@
     "voice": "doozie",
     "text": "DreamPup has a rhyming game!",
     "say": "DreamPup has a rhyming game!"
+  },
+  {
+    "id": "doozie-035",
+    "voice": "doozie",
+    "text": "Puggie has a pattern game!",
+    "say": "Puggie has a pattern game!"
   },
   {
     "id": "dreampup-001",

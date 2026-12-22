@@ -1,11 +1,11 @@
 Raya's Garden Day: voices kit for ElevenLabs
 =============================================
 
-This folder makes all 1,297 spoken lines of the game (the garden, the
+This folder makes all 1,303 spoken lines of the game (the garden, the
 dollhouse and Doozie's Doghouse) with ElevenLabs, using your own account. It needs only Python 3, with nothing to install. Your API key stays in
 your terminal; the script never saves it anywhere.
 
-1,297 lines come to about 24,400 characters. If you already made earlier
+1,303 lines come to about 24,600 characters. If you already made earlier
 lines, "all" makes only the new ones (Doozie's Doghouse: Doozie, Puggie Paws,
 CreamPup, BoxPup and DreamPup, with the cupcake baking game and the rhyming
 game), and "python3 make_voices.py count" shows exactly what is left. The free
@@ -124,7 +124,9 @@ CreamPup and BoxPup share the Alice voice, and DreamPup uses Freya, played a
 little higher. The doghouse voices mostly use the D spelling of "Raya",
 while Doozie and BoxPup use the plain "Rye-uh" spelling (see RAYA_PICK) so
 her name sounds the same as in the rest of the game.
-Visit BoxPup for Shapes, CreamPup for More or Less (and cupcakes in the
-kitchen) and DreamPup in the starry Sweet Dream Zone for Rhyming. Talk to all
-five friends to start the Pawty. Every puzzle friend asks two questions
+Visit Puggie Paws for Patterns, BoxPup for Shapes, CreamPup for More or
+Less (and cupcakes in the kitchen) and DreamPup in the starry Sweet Dream
+Zone for Rhyming. Patterns shows picture patterns: easy is an alternating
+AB pattern, and harder adds AAB, ABB, ABC, AABB and ABAC patterns. Talk to
+all five friends to start the Pawty. Every puzzle friend asks two questions
 before Raya goes back to exploring.
