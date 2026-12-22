@@ -86,6 +86,34 @@
   #puzzle > :first-child, #intro > :first-child { margin-top:auto; }
   #puzzle > :last-child, #intro > :last-child { margin-bottom:auto; }
   #pz-msg { min-height:1.5em; font-size:1em; }
+  .plates { display:flex; gap:2em; justify-content:center; align-items:flex-end; margin:.3em 0; }
+  .plate { display:flex; flex-direction:column; align-items:center; cursor:pointer; padding:.6em; border:4px solid var(--line); border-radius:20px; background:#fff; transition:transform .15s, border-color .3s; }
+  .plate:active { transform:scale(.96); }
+  .plate.sel { border-color:#8fb996; transform:translateY(-3px); box-shadow:0 5px 0 #cfe3cf; }
+  .plate.tried { opacity:.4; cursor:default; transform:none; box-shadow:none; }
+  .plate.right { border-color:#7cb67c; background:#d9f0d6; }
+  .plate-name { font-size:.65em; margin-top:.25em; font-weight:bold; color:#6b5446; }
+  .plates-sign { display:flex; gap:1.5em; justify-content:center; align-items:center; margin:.3em 0; }
+  .sign-slot { font-size:2em; font-weight:bold; color:#a08a70; padding:.2em .4em; }
+  .sign-opt { font:inherit; font-size:2.2em; font-weight:bold; min-width:1.6em; padding:.1em .3em; border-radius:16px; border:4px solid var(--line); background:#fff; cursor:pointer; }
+  .sign-opt:active { transform:scale(.94); }
+  .sign-opt.sel { border-color:#8fb996; transform:translateY(-3px); box-shadow:0 5px 0 #cfe3cf; }
+  .sign-opt.tried { opacity:.4; cursor:default; transform:none; box-shadow:none; }
+  .sign-opt.right { background:#d9f0d6; border-color:#7cb67c; }
+  .shape-card { display:flex; flex-direction:column; align-items:center; gap:.4em; }
+  .corner-count { position:relative; width:52px; height:52px; }
+  .corner-dot { position:absolute; width:6px; height:6px; background:#e05d5d; border-radius:50%; opacity:.25; transition:opacity .3s, transform .2s; }
+  .corner-dot.lit { opacity:1; transform:scale(1.4); }
+  .rhyme-prompt { display:inline-flex; align-items:center; gap:.35em; padding:.12em .7em; border-radius:20px;
+    border:4px solid #e3d3f4; background:#fbf5ff; font-weight:bold; }
+  .rhyme-prompt .rhyme-pic { font-size:1.55em; line-height:1; }
+  .rhyme-prompt .rhyme-word { font-size:1.35em; color:#6c4a8c; letter-spacing:.03em; }
+  .opt.rhyme { display:flex; flex-direction:column; align-items:center; gap:.06em; min-width:2.6em;
+    padding:.16em .55em .2em; border-color:#e3d3f4; background:#fff; }
+  .opt.rhyme .opt-pic { font-size:1.5em; line-height:1.05; }
+  .opt.rhyme .opt-word { font-size:.72em; letter-spacing:0; }
+  .opt.rhyme.sel { border-color:#b58ad8; box-shadow:0 5px 0 #e4d2f2; }
+  .opt.rhyme.right { border-color:#7cb67c; background:#d9f0d6; }
   #pz-msg .eq, #pz-msg .letters { display:inline-block; }
   #pz-next { font-size:.7em; opacity:.6; }
 
@@ -155,10 +183,11 @@
   body.touch .sw { width:40px; height:40px; }
   body.touch .opt { min-height:48px; }
   body.touch .opt.social { min-height:44px; padding:.45em .7em; font-size:clamp(13px, calc(var(--u) * 2.4), 24px); }
-  body.touch #puzzle, body.touch #paint, body.touch #bake { gap:.35em; padding:.45em .65em; }
+  body.touch #puzzle, body.touch #paint, body.touch #bake, body.touch #cupcake { gap:.35em; padding:.45em .65em; }
   body.touch #paint-canvas { max-width:min(100%, 540px); }
   body.touch .opt:active, body.touch .tb-btn:active,
   body.touch .mini-btn:active, body.touch .bake-ing:active, body.touch .ch:active,
+  body.touch #cupcake-bowl:active, body.touch #cupcake-oven:active, body.touch .frost-btn:active, body.touch .top-btn:active,
   body.touch .lk-tab:active, body.touch .sw:active, body.touch .sw2:active, body.touch .lk-small:active,
   body.touch #pz-hear:active, body.touch #btnStart:active { filter:brightness(.93); }
   @media (orientation: portrait) {
@@ -189,7 +218,7 @@
   }
   /* Phone held upright: the game is small, so puzzles and activities use the whole screen below the top bar */
   @media (orientation: portrait) and (max-width: 600px) {
-    body.compact #puzzle, body.compact #looks, body.compact #paint, body.compact #bake {
+    body.compact #puzzle, body.compact #looks, body.compact #paint, body.compact #bake, body.compact #cupcake {
       position:fixed; left:max(8px, env(safe-area-inset-left)); right:max(8px, env(safe-area-inset-right));
       top:calc(max(4px, env(safe-area-inset-top)) + 58px); bottom:max(10px, env(safe-area-inset-bottom));
       z-index:20; --u: 7px; }
@@ -206,7 +235,7 @@
   }
 
   /* Painting, baking and copy-the-moves mini-games */
-  #paint, #bake { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
+  #paint, #bake, #cupcake { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
     border:3px solid var(--line); border-radius:20px; padding:.6em .8em; display:flex; flex-direction:column;
     gap:.45em; overflow:auto; font-size:clamp(12px, calc(var(--u) * 1.9), 17px); }
   .mini-head { display:flex; align-items:center; justify-content:space-between; gap:.5em; flex-wrap:wrap; }
@@ -222,7 +251,7 @@
   #paint-area { flex:1 1 0; min-height:0; display:flex; justify-content:center; align-items:center; }
   #paint-canvas { width:auto; max-width:min(100%, 660px); height:auto; max-height:100%; aspect-ratio:16/9; background:#fffdf7;
     border:3px solid #e4d3b8; border-radius:14px; touch-action:none; cursor:crosshair; }
-  #paint-msg, #bake-msg { min-height:1.4em; }
+  #paint-msg, #bake-msg, #cupcake-msg { min-height:1.4em; }
   #bake-steps { display:flex; gap:.5em; align-items:center; justify-content:center; flex-wrap:wrap;
     font-size:clamp(20px, calc(var(--u) * 4.7), 44px); min-height:1.6em; }
   .bake-chip { padding:.1em .35em; border-radius:14px; border:3px solid transparent; opacity:.35; }
@@ -233,15 +262,64 @@
   .bake-ing.on { background:#d9f0d6; border-color:#7cb67c; }
   .bake-ing.bad { animation: shake .3s; }
   @keyframes shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
-  #bake-bowl { font-size:clamp(40px, calc(var(--u) * 10.5), 96px); text-align:center; cursor:pointer; user-select:none;
+  #bake-bowl, #cupcake-bowl { font-size:clamp(40px, calc(var(--u) * 10.5), 96px); text-align:center; cursor:pointer; user-select:none;
     -webkit-user-select:none; transition:transform .1s; }
-  #bake-bowl:active { transform:scale(.94); }
-  #bake-bowl .spoon { display:inline-block; font-size:.48em; vertical-align:middle; margin-left:-.2em; }
+  #bake-bowl:active, #cupcake-bowl:active { transform:scale(.94); }
+  #bake-bowl .spoon, #cupcake-bowl .spoon { display:inline-block; font-size:.48em; vertical-align:middle; margin-left:-.2em; }
   #bake-cake { position:relative; width:min(320px, 84%); aspect-ratio:5/4; margin:0 auto; cursor:pointer;
     filter:drop-shadow(0 6px 4px rgba(120,80,90,.16)); touch-action:manipulation; }
   .cake-art { width:100%; height:100%; display:block; pointer-events:none; }
   .deco { position:absolute; z-index:2; font-size:20px; transform:translate(-50%,-50%); pointer-events:none;
     filter:drop-shadow(0 1px 1px rgba(90,60,60,.25)); }
+
+  /* Doghouse cupcake mini-game */
+  #cupcake-steps { display:flex; gap:.4em; align-items:center; justify-content:center; flex-wrap:wrap;
+    font-size:clamp(16px, calc(var(--u) * 2.9), 24px); min-height:1.8em; font-weight:bold; }
+  #cupcake-steps .bake-chip { display:inline-flex; align-items:center; gap:.25em; }
+  #cupcake-steps .bake-chip .chip-lab { font-size:.58em; line-height:1.1; }
+  #cupcake-steps .bake-chip.done { opacity:.85; border-color:#9fcb9c; background:#eef9eb; }
+  #cupcake-steps .bake-chip-arrow { opacity:.45; font-size:.7em; }
+  #cupcake-ingredients { display:flex; gap:.55em; justify-content:center; flex-wrap:wrap; }
+  .cupcake-ing { display:flex; flex-direction:column; align-items:center; gap:.02em;
+    font-size:clamp(24px, calc(var(--u) * 4.1), 42px); min-width:2.1em; padding:.15em .4em; }
+  .cupcake-ing .ing-lab { font-size:12px; line-height:1.1; font-weight:bold; }
+  #cupcake-oven { width:min(300px, 82%); margin:0 auto; padding:.4em .6em .55em; border-radius:18px;
+    background:linear-gradient(#f7c9dc, #f4a98a); border:4px solid #fff; box-shadow:0 5px 0 rgba(120,80,90,.16);
+    text-align:center; cursor:pointer; user-select:none; -webkit-user-select:none; transition:transform .1s; }
+  #cupcake-oven:active { transform:scale(.97); }
+  .oven-window { background:#5b4a55; border:4px solid #fbeaf1; border-radius:14px; padding:.28em .35em; margin:.2em auto .35em; }
+  .oven-tray { display:flex; justify-content:center; gap:.35em; font-size:clamp(28px, calc(var(--u) * 6.6), 54px);
+    line-height:1; transition:transform .2s, filter .2s; }
+  #cupcake-oven.warm-1 .oven-tray { transform:translateY(-2px); filter:brightness(1.05); }
+  #cupcake-oven.warm-2 .oven-tray { transform:translateY(-4px); filter:brightness(1.1) saturate(1.15); }
+  #cupcake-oven.baked .oven-tray { transform:translateY(-6px) scale(1.06); filter:brightness(1.12) saturate(1.2); }
+  #cupcake-oven.baked { animation:oven-pop .35s ease; }
+  @keyframes oven-pop { 40% { transform:scale(1.05); } }
+  .oven-row { display:flex; justify-content:center; gap:.5em; align-items:center; }
+  .oven-dot { width:.6em; height:.6em; border-radius:50%; background:#fff; opacity:.55; display:inline-block; }
+  #cupcake-oven.warm-1 .oven-dot:nth-child(1), #cupcake-oven.warm-2 .oven-dot:nth-child(-n+2),
+  #cupcake-oven.baked .oven-dot { opacity:1; background:#ffe066; box-shadow:0 0 8px #ffd93d; }
+  #cupcake-stage { display:flex; flex-direction:column; align-items:center; gap:.4em; }
+  .cupcake-palette { display:flex; gap:.35em; justify-content:center; flex-wrap:wrap; align-items:center; }
+  .frost-btn { display:inline-flex; align-items:center; gap:.3em; font:inherit; font-size:.85em; font-weight:bold;
+    padding:.18em .5em; border:2px solid var(--line); border-radius:14px; background:#fff; color:var(--ink); cursor:pointer; }
+  .frost-btn .dot { width:1.15em; height:1.15em; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1.5px var(--line); flex:0 0 auto; }
+  .frost-btn.on { border-color:#6a9a6a; background:#eef9eb; }
+  .top-btn { font:inherit; font-size:clamp(20px, calc(var(--u) * 3.8), 34px); width:1.85em; height:1.85em;
+    display:inline-flex; align-items:center; justify-content:center; border:2px solid var(--line); border-radius:14px;
+    background:#fff; cursor:pointer; padding:0; }
+  .top-btn.on { border-color:#6a9a6a; background:#eef9eb; transform:translateY(-2px); }
+  #cupcake-art { position:relative; width:min(280px, 78%); aspect-ratio:10/9; margin:0 auto; cursor:pointer;
+    filter:drop-shadow(0 6px 4px rgba(120,80,90,.16)); touch-action:manipulation; }
+  .cupcake-art-svg { width:100%; height:100%; display:block; pointer-events:none; }
+  .cupcake-art-svg .frosting { opacity:0; transition:opacity .18s; fill:var(--frost, #f8e7c2); }
+  #cupcake-art.frosted .cupcake-art-svg .frosting { opacity:1; }
+  .cupcake-deco { position:absolute; z-index:2; font-size:22px; transform:translate(-50%,-50%); pointer-events:none;
+    filter:drop-shadow(0 1px 1px rgba(90,60,60,.25)); animation:deco-pop .2s ease; }
+  @keyframes deco-pop { from { transform:translate(-50%,-50%) scale(.35); } to { transform:translate(-50%,-50%) scale(1); } }
+  #cupcake-bowl.stirring { animation:bowl-stir .22s ease; }
+  @keyframes bowl-stir { 25% { transform:rotate(-7deg) scale(.97); } 75% { transform:rotate(7deg) scale(.97); } }
+  .mini-btn.ready { border-color:#6a9a6a; background:#c7ecc3; box-shadow:0 0 0 3px rgba(124,182,124,.25); }
 </style>
 </head>
 <body>
@@ -327,9 +405,38 @@
     </div>
     <div id="bake-msg"></div>
   </div>
+  <div id="cupcake" class="hidden">
+    <div class="mini-head"><b>🧁 Bake cupcakes</b><button id="cupcake-done" class="mini-btn good">Done ✓</button></div>
+    <div id="cupcake-steps"></div>
+    <div id="cupcake-ingredients"></div>
+    <div id="cupcake-bowl" class="hidden">🥣<span class="spoon">🥄</span></div>
+    <div id="cupcake-oven" class="hidden" role="button" aria-label="Tap the oven to bake"></div>
+    <div id="cupcake-stage" class="hidden">
+      <div id="cupcake-frosts" class="cupcake-palette"></div>
+      <div id="cupcake-tops" class="cupcake-palette"></div>
+      <div id="cupcake-art" aria-label="A cupcake to frost and decorate">
+        <svg class="cupcake-art-svg" viewBox="0 0 200 180" aria-hidden="true">
+          <ellipse cx="100" cy="166" rx="80" ry="10" fill="#e9e3f4"/>
+          <ellipse cx="100" cy="163" rx="72" ry="8" fill="#dcd4ec"/>
+          <path d="M52 98 L148 98 L134 158 Q100 170 66 158 Z" fill="#f6c3d6"/>
+          <path d="M52 98 L148 98 L146 108 L54 108 Z" fill="#fbe1ea"/>
+          <path d="M68 106 L73 160 M84 106 L86 163 M100 106 L100 165 M116 106 L114 163 M132 106 L127 160" fill="none" stroke="#fff6fa" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <ellipse cx="100" cy="98" rx="48" ry="15" fill="#f8dcae"/>
+          <ellipse cx="100" cy="95" rx="43" ry="12" fill="#fbe8c4"/>
+          <g class="frosting">
+            <path d="M48 96 Q42 84 58 78 Q54 62 74 58 Q78 38 100 42 Q122 38 126 58 Q146 62 142 78 Q158 84 152 96 Q142 108 100 108 Q58 108 48 96 Z"/>
+            <path d="M60 86 Q74 78 88 84 Q100 90 112 84 Q126 78 140 86" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M68 68 Q80 62 92 68 Q100 72 108 68 Q120 62 132 68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="78" cy="54" rx="9" ry="5" fill="rgba(255,255,255,.4)" transform="rotate(-25 78 54)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div id="cupcake-msg"></div>
+  </div>
   <div id="intro">
     <h1>🌼 Raya's Garden Day 🌼</h1>
-    <p>Help Mama, Baba and Joylina on a sunny day, then visit the dollhouse to swim, paint and bake.</p>
+    <p>Help Mama, Baba and Joylina on a sunny day, then visit the dollhouse or Doozie's Doghouse to play and learn.</p>
     <p id="intro-keys">Arrow keys to walk. Space to talk, read signs, or hop.</p>
     <p id="intro-rotate">↻ Turn your phone or tablet sideways for a bigger view.</p>
     <button id="btnStart">Start ▶</button>
@@ -388,6 +495,28 @@ const HOUSE_MAP = [
   "xxxxxxxxxxxxxxxxxxxx",
 ];
 const HOUSE_SOLID = new Set(['x', 'w', 'c', 'q', 'e', 'y', 's']); // W is water: Raya can swim there
+
+// Doozie's Doghouse: x frame, w wall, c treat counter, k kitchen floor, o wood floor,
+// q bone table, y craft shelf, s dog bed, p paw-print play rug, m door mat,
+// g grass patch, j indoor flowers, d starry Sweet Dream Zone rug
+const DOGHOUSE_MAP = [
+  "xxxxxxxxxxxxxxxxxxxx",
+  "xwwwwwwwwwwwwwwwwwwx",
+  "xccccckkooodddooooyx",
+  "xckkkkkkooodddooggyx",
+  "xckkkqkkooodddooggyx",
+  "xckkkkkkooooppppppox",
+  "xwwwkwwwwwwwppppppox",
+  "xmooooooooooppppppox",
+  "xpppppppppppppppppox",
+  "xpppppppppppppppppox",
+  "xpppppppppppppppppox",
+  "xssssssspppppssssssx",
+  "xssssssssssssssssssx",
+  "xxxxxxxxxxxxxxxxxxxx",
+];
+const DOGHOUSE_SOLID = new Set(['x', 'w', 'c', 'q', 'y', 's']); // p play rug, d dream rug, m mat, o/k floors are walkable
+
 let curMap = MAP, curSolid = SOLID;
 const tileAt = (x, y) => (y < 0 || y >= ROWS || x < 0 || x >= COLS) ? 'X' : curMap[y][x];
 
@@ -406,6 +535,10 @@ const el = {
   paint: $('paint'), paintDone: $('paint-done'), paintTools: $('paint-tools'), paintCanvas: $('paint-canvas'),
   paintMsg: $('paint-msg'), bake: $('bake'), bakeDone: $('bake-done'), bakeSteps: $('bake-steps'),
   bakeIngredients: $('bake-ingredients'), bakeBowl: $('bake-bowl'), bakeCake: $('bake-cake'), bakeMsg: $('bake-msg'),
+  cupcake: $('cupcake'), cupcakeDone: $('cupcake-done'), cupcakeSteps: $('cupcake-steps'),
+  cupcakeIngredients: $('cupcake-ingredients'), cupcakeBowl: $('cupcake-bowl'), cupcakeOven: $('cupcake-oven'),
+  cupcakeStage: $('cupcake-stage'), cupcakeFrosts: $('cupcake-frosts'), cupcakeTops: $('cupcake-tops'),
+  cupcakeArt: $('cupcake-art'), cupcakeMsg: $('cupcake-msg'),
 };
 
 /* ---------- Saved settings ---------- */
@@ -416,12 +549,14 @@ const state = {
   voice: saved.voice !== false,
   music: saved.music !== false,
   stars: Number(saved.stars) || 0,
+  cupcake: saved.cupcake && typeof saved.cupcake.frost === 'string' && Number.isFinite(saved.cupcake.deco)
+    ? { frost: saved.cupcake.frost, deco: saved.cupcake.deco } : null,
 };
 const dance = { on: false, heartT: 0 };
 function save() {
   const looks = {};
   for (const id in DEFAULT_LOOK) { looks[id] = {}; LOOK_KEYS.forEach(k => looks[id][k] = LOOK[id][k]); }
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, voice: state.voice, music: state.music, stars: state.stars, looks })); } catch (e) {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify({ level: state.level, voice: state.voice, music: state.music, stars: state.stars, looks, cupcake: state.cupcake })); } catch (e) {}
 }
 
 /* ---------- Helpers ---------- */
@@ -524,7 +659,8 @@ function musicTick(dt) {
 const CLIPS = /*VOICE_DATA*/{}/*END_VOICE_DATA*/;
 const CLIP_RATE = /*VOICE_RATE*/{}/*END_VOICE_RATE*/; // playback speed per clip; above 1 also raises the pitch
 const VOICE_OF = { mama: 'mama', baba: 'baba', joylina: 'joylina', raya: 'raya', sign: 'story', story: 'story',
-  gabby: 'gabby', catrat: 'catrat', pandy: 'pandy', mercat: 'mercat', cakey: 'cakey', kittyfairy: 'kittyfairy', pillowcat: 'pillowcat' };
+  gabby: 'gabby', catrat: 'catrat', pandy: 'pandy', mercat: 'mercat', cakey: 'cakey', kittyfairy: 'kittyfairy', pillowcat: 'pillowcat',
+  doozie: 'doozie', puggie: 'puggie', creampup: 'creampup', boxpup: 'boxpup', dreampup: 'dreampup' };
 const splitSay = s => (stripEmoji(s).match(/[^.!?]+(?:[.!?]+|$)/g) || []).map(x => x.trim()).filter(Boolean);
 const bufCache = new Map();
 let playing = [], speakToken = 0, speechTimers = [];
@@ -640,6 +776,12 @@ const WHO = {
   cakey:      { name: 'Cakey Cat',   color: '#d47fa0', icon: '🧁' },  // a white cupcake cat with sprinkle hair
   kittyfairy: { name: 'Kitty Fairy', color: '#8fbf6a', icon: '🧚' },  // the pink fairy cat in the garden room
   pillowcat:  { name: 'Pillow Cat',  color: '#b39ae0', icon: '🌈' },  // the patchwork pillow cat in the bedroom
+  // Doozie's Doghouse friends (Doozie's Doghouse, the Gabby's Dollhouse spin-off)
+  doozie:     { name: 'Doozie',      color: '#e05d5d', icon: '🐾' },  // Gabby's little sister, dog-ear headband
+  puggie:     { name: 'Puggie Paws', color: '#c0a080', icon: '🐶' },  // fawn puggle sidekick
+  creampup:   { name: 'CreamPup',    color: '#f4a98a', icon: '🍦' },  // soft-serve puppy, bakes treats
+  boxpup:     { name: 'BoxPup',      color: '#d2b48c', icon: '📦' },  // cardboard-box puppy, loves shapes
+  dreampup:   { name: 'DreamPup',    color: '#b07ad8', icon: '🌙' },  // unicorn pup, boss of bedtime, loves rhymes
   sign:    { name: 'Sign',    color: '#a08660' },
   story:   { name: '☀️',      color: '#d0a44a' },
 };
@@ -674,6 +816,7 @@ loadLooks();
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const START = [4, 7];
 const HOUSE_START = [3, 7];
+const DOGHOUSE_START = [3, 7];
 
 const gardenNpcs = [
   { id: 'mama',    kind: 'npc', home: [5, 3],  homeDir: 'down', picnic: [9, 9],   picnicDir: 'down',  helped: false, met: false },
@@ -699,6 +842,7 @@ const gardenSigns = [
   { kind: 'sign', x: 11, y: 9,  word: 'POND',   emoji: '🦆' },
   { kind: 'sign', x: 2,  y: 12, word: 'FLOWER', emoji: '🌸' },
   { kind: 'door', x: 17, y: 7, to: 'house' },
+  { kind: 'door', x: 14, y: 5, to: 'doghouse' },
 ];
 const houseSigns = [
   { kind: 'sign', x: 2,  y: 5,  word: 'CAKE',   emoji: '🧁' },
@@ -710,9 +854,26 @@ const houseSigns = [
   { kind: 'bake',  x: 2,  y: 2 },  // the kitchen counter
   { kind: 'door', x: 1,  y: 7, to: 'garden' },
 ];
+const doghouseNpcs = [
+  { id: 'doozie',    kind: 'npc', home: [10, 8], homeDir: 'down', picnic: [10, 10], picnicDir: 'up',    helped: false, met: false },
+  { id: 'puggie',    kind: 'npc', home: [8, 8],  homeDir: 'down', picnic: [8, 10],  picnicDir: 'up',    helped: false, met: false },
+  { id: 'creampup',  kind: 'npc', home: [3, 2],  homeDir: 'down', picnic: [3, 10],  picnicDir: 'down',  helped: false, met: false },
+  { id: 'boxpup',    kind: 'npc', home: [15, 2], homeDir: 'down', picnic: [15, 10], picnicDir: 'down',  helped: false, met: false },
+  { id: 'dreampup',  kind: 'npc', home: [12, 3], homeDir: 'down', picnic: [13, 10], picnicDir: 'left',  helped: false, met: false },
+];
+  doghouseNpcs.forEach(n => { n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; n.look = null; });
+const doghouseSigns = [
+  { kind: 'sign', x: 4,  y: 2,  word: 'TREAT',  emoji: '🍪' },
+  { kind: 'cupcake', x: 2, y: 2 },  // CreamPup's cupcake counter
+  { kind: 'sign', x: 17, y: 2,  word: 'CRAFT',  emoji: '📦' },
+  { kind: 'sign', x: 10, y: 2,  word: 'DREAM',  emoji: '🌙' },
+  { kind: 'sign', x: 10, y: 6,  word: 'PLAY',   emoji: '🐾' },
+  { kind: 'door', x: 1,  y: 7, to: 'garden' },
+];
 const WORLDS = {
   garden: { map: MAP, solid: SOLID, npcs: gardenNpcs, signs: gardenSigns, start: START, title: "🌼 Raya's Garden Day", celebrated: false },
   house:  { map: HOUSE_MAP, solid: HOUSE_SOLID, npcs: houseNpcs, signs: houseSigns, start: HOUSE_START, title: '🏠 The Dollhouse', celebrated: false },
+  doghouse: { map: DOGHOUSE_MAP, solid: DOGHOUSE_SOLID, npcs: doghouseNpcs, signs: doghouseSigns, start: DOGHOUSE_START, title: '🐶 Doozie\'s Doghouse', celebrated: false },
 };
 let worldName = 'garden', npcs = gardenNpcs, signs = gardenSigns;
 const world = () => WORLDS[worldName];
@@ -726,7 +887,7 @@ const FAMILY_SPAWN = { mama: [2, 7], baba: [1, 7], joylina: [2, 8] };
 const followers = FAMILY_IDS.map(id => ({ id, x: 0, y: 0, dir: 'right', moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, swim: false }));
 let followersActive = false;
 const trail = [];
-let paintedToday = false, bakedToday = false, swimHinted = false;
+let paintedToday = false, bakedToday = false, cupcakedToday = false, swimHinted = false;
 let swimSoundT = 0;
 
 function resetFollowers() {
@@ -894,6 +1055,129 @@ function drawHouseTile(c, x, y) {
     case 't': case 'W': drawBathTile(px, py); break;
   }
 }
+function drawDoghouseTile(c, x, y) {
+  const px = x * TILE, py = y * TILE;
+  switch (c) {
+    case 'x':
+      g.fillStyle = '#c99c74'; g.fillRect(px, py, TILE, TILE);
+      g.fillStyle = '#b88a62'; g.fillRect(px, py + 14, TILE, 4);
+      g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(px, py, TILE, 3);
+      break;
+    case 'w':
+      g.fillStyle = '#f4c2d7'; g.fillRect(px, py, TILE, TILE);
+      g.fillStyle = '#e8728f'; for (let k = 4; k < TILE; k += 10) g.fillRect(px + k, py, 3, TILE);
+      g.fillStyle = '#fbeaf1'; g.fillRect(px, py, TILE, 5);
+      g.fillStyle = '#d9a9bd'; g.fillRect(px, py + TILE - 3, TILE, 3);
+      if (y === 1 && (x === 3 || x === 7 || x === 12 || x === 16)) {
+        g.fillStyle = '#fff'; rr(px + 6, py + 7, 20, 17, 4); g.fill();
+        g.fillStyle = '#fce4ec'; rr(px + 8, py + 9, 16, 13, 3); g.fill();
+      }
+      break;
+    case 'c':
+      g.fillStyle = '#fff8e1'; g.fillRect(px, py, TILE, TILE);
+      g.fillStyle = '#ffe0b2'; for (let k = 4; k < TILE; k += 10) g.fillRect(px + k, py, 3, TILE);
+      g.fillStyle = '#ffe5b4'; g.fillRect(px, py, TILE, 5);
+      if (x === 3) { g.fillStyle = '#f6c89a'; rr(px + 6, py + 11, 20, 13, 2); g.fill(); g.fillStyle = '#8a8f99'; rr(px + 9, py + 14, 14, 7, 2); g.fill(); }
+      break;
+    case 'k':
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+        g.fillStyle = (i + j + x + y) % 2 ? '#fdf3e1' : '#dff0ea'; g.fillRect(px + i * 16, py + j * 16, 16, 16);
+      }
+      break;
+    case 'o':
+      g.fillStyle = '#e8dcc6'; g.fillRect(px, py, TILE, TILE);
+      g.fillStyle = '#dccca6';
+      for (let k = 0; k < TILE; k += 8) g.fillRect(px, py + k, TILE, 1);
+      break;
+    case 'q': // bone-shaped craft table
+      g.fillStyle = '#fdf3e1'; g.fillRect(px + 1, py + 1, TILE - 2, TILE - 2);
+      g.fillStyle = '#e8dcc6'; g.fillRect(px + 3, py + 3, TILE - 6, TILE - 12);
+      g.fillStyle = '#c99c74'; g.fillRect(px + 6, py + 16, 8, 3); g.fillRect(px + 18, py + 16, 8, 3);
+      g.fillStyle = '#b88a62'; g.beginPath(); g.moveTo(px + 4, py + 13); g.lineTo(px + 16, py + 5); g.lineTo(px + 28, py + 13); g.fill();
+      break;
+    case 'y': // craft shelf with boxes
+      g.fillStyle = '#b98d65'; g.fillRect(px + 1, py + 2, TILE - 2, TILE - 4);
+      g.fillStyle = '#d9b892'; g.fillRect(px + 3, py + 4, TILE - 6, 11); g.fillRect(px + 3, py + 17, TILE - 6, 10);
+      const boxCols = ['#e05d5d', '#f6d48b', '#a8d5a2', '#8fb4dc'];
+      for (let i = 0; i < 3; i++) {
+        g.fillStyle = boxCols[(x + i) % boxCols.length]; g.fillRect(px + 5 + i * 8, py + 7, 6, 7);
+        g.fillStyle = boxCols[(x + i + 2) % boxCols.length]; g.fillRect(px + 5 + i * 8, py + 19, 6, 6);
+      }
+      break;
+    case 's': // dog bed
+      g.fillStyle = '#f3c7a8'; rr(px, py + 4, TILE, 24, 4); g.fill();
+      g.fillStyle = '#efb593'; rr(px + 2, py + 10, TILE - 4, 16, 4); g.fill();
+      g.fillStyle = '#f8dcc8'; g.fillRect(px, py + 2, TILE, 2); g.fillRect(px, py + TILE - 2, TILE, 2);
+      break;
+    case 'p': // paw-print play rug
+      g.fillStyle = '#fde2e4'; g.fillRect(px, py, TILE, TILE);
+      g.fillStyle = '#f8bbd0'; g.fillRect(px, py + 2, TILE, 2); g.fillRect(px, py + TILE - 4, TILE, 2);
+      g.fillStyle = '#f48fb1';
+      circle(px + 8, py + 8, 2.5); circle(px + 20, py + 8, 2.5); circle(px + 14, py + 16, 3);
+      circle(px + 8, py + 22, 2.5); circle(px + 20, py + 22, 2.5); circle(px + 14, py + 28, 3);
+      break;
+    case 'm':
+      g.fillStyle = '#a8c5a0'; rr(px + 3, py + 6, 26, 20, 4); g.fill();
+      g.fillStyle = '#94b48b'; rr(px + 7, py + 10, 18, 12, 3); g.fill();
+      g.fillStyle = '#f6d48b'; circle(px + 16, py + 13, 1.4);
+      break;
+    case 'g': case 'j': {
+      drawGrass(px, py, x, y);
+      const palette = ['#e05d5d', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f4a98a'];
+      const blooms = c === 'j' ? 5 : 3;
+      for (let i = 0; i < blooms; i++) {
+        const fx = px + 4 + hash(x, y, i + 20) * 24;
+        const fy = py + 4 + hash(x, y, i + 30) * 24;
+        const color = palette[Math.floor(hash(x, y, i + 40) * palette.length)];
+        const r = 2 + hash(x, y, i + 50) * 1.2;
+        g.fillStyle = 'rgba(255,255,255,.28)'; circle(fx, fy, r + 1.5);
+        g.fillStyle = color;
+        for (let p2 = 0; p2 < 5; p2++) {
+          const a = p2 * Math.PI * 2 / 5 + hash(x, y, i + 60) * Math.PI * 2;
+          circle(fx + Math.cos(a) * r * .86, fy + Math.sin(a) * r * .86, r * .64);
+        }
+        g.fillStyle = '#ffd93d'; circle(fx, fy, r * .56);
+      }
+      break;
+    }
+    case 'd': { // Sweet Dream Zone: a cozy twilight rug with stars, clouds and a moon
+      const dg = g.createLinearGradient(px, py, px, py + TILE);
+      dg.addColorStop(0, '#cdb9ec'); dg.addColorStop(1, '#b9a3e0');
+      g.fillStyle = dg; g.fillRect(px, py, TILE, TILE);
+      // soft woven border around the outside of the 3 x 2 rug
+      g.fillStyle = 'rgba(255,247,214,.55)';
+      if (x === 11) g.fillRect(px + 1, py, 2, TILE);
+      if (x === 13) g.fillRect(px + TILE - 3, py, 2, TILE);
+      if (y === 2) g.fillRect(px, py + 1, TILE, 2);
+      if (y === 4) g.fillRect(px, py + TILE - 3, TILE, 2);
+      // tiny twinkling stars, different on each tile
+      for (let i = 0; i < 3; i++) {
+        const sx = px + 5 + hash(x, y, i + 71) * 22;
+        const sy = py + 5 + hash(x, y, i + 81) * 22;
+        const sr = 1 + hash(x, y, i + 91) * .9;
+        g.fillStyle = i % 2 ? 'rgba(255,246,180,.95)' : 'rgba(255,255,255,.8)';
+        circle(sx, sy, sr);
+        if (i === 0) { g.fillRect(sx - sr * 2.3, sy - .45, sr * 4.6, .9); g.fillRect(sx - .45, sy - sr * 2.3, .9, sr * 4.6); }
+      }
+      // a sleepy cloud in the lower-left corner of the rug
+      if (x === 11 && y === 4) {
+        g.fillStyle = 'rgba(255,255,255,.72)';
+        circle(px + 8, py + 23, 4); circle(px + 14, py + 20, 5); circle(px + 21, py + 23, 4); g.fillRect(px + 8, py + 22, 13, 5);
+      }
+      // a golden crescent moon and one bright star in the lower-right corner
+      if (x === 13 && y === 4) {
+        g.save(); g.translate(px + 20, py + 13); g.rotate(-.35);
+        g.fillStyle = '#ffe58a';
+        g.beginPath(); g.arc(0, 0, 7.2, 0, Math.PI * 2); g.arc(2.8, -1, 5.8, 0, Math.PI * 2); g.fill('evenodd');
+        g.restore();
+        g.fillStyle = '#fff6c2'; circle(px + 10, py + 8, 1.6);
+        g.fillRect(px + 7.4, py + 7.2, 5.2, .8); g.fillRect(px + 9.6, py + 5.2, .8, 4.6);
+      }
+      break;
+    }
+    case 't': drawBathTile(px, py); break;
+  }
+}
 function drawFloorK(px, py, x, y) {
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
     g.fillStyle = (i + j + x + y) % 2 ? '#fdf3e1' : '#dff0ea'; g.fillRect(px + i * 16, py + j * 16, 16, 16);
@@ -901,6 +1185,7 @@ function drawFloorK(px, py, x, y) {
 }
 function drawStaticTile(c, x, y) {
   if (worldName === 'house') { drawHouseTile(c, x, y); return; }
+  if (worldName === 'doghouse') { drawDoghouseTile(c, x, y); return; }
   const px = x * TILE, py = y * TILE;
   switch (c) {
     case 'G': case 'W': drawGrass(px, py, x, y); break;
@@ -1394,7 +1679,352 @@ function drawPillowCat(cx, fy, dir, t) { // Pillow Cat: a patchwork pillow cat w
   circle(cx + 20 + Math.sin(t * 2.5) * 1.5, y - 15, 1.1);
   return hy - 8;
 }
-const CREATURES = { catrat: drawPandy, pandy: drawCatRat, mercat: drawMerCat, cakey: drawCakey, kittyfairy: drawKittyFairy, pillowcat: drawPillowCat };
+/* ---------- Doozie's Doghouse friends ---------- */
+function drawDoozie(cx, fy, dir, t) { // Doozie: Gabby's little sister, curly puffs, puppy-ear headband, orange tee, blue overalls
+  const s = .92, b = Math.abs(Math.sin(t * 2.2)) * .6;
+  const y = fy - b;
+  shadow(cx, fy, 9.5 * s);
+  // denim legs and little shoes
+  g.fillStyle = '#5b8fc7'; g.fillRect(cx - 4.5 * s, y - 7 * s, 3.4 * s, 6.5 * s); g.fillRect(cx + 1.1 * s, y - 7 * s, 3.4 * s, 6.5 * s);
+  g.fillStyle = '#fff6ec'; rr(cx - 5.2 * s, y - 2.1 * s, 4.4 * s, 2.1 * s, 1 * s); g.fill(); rr(cx + .8 * s, y - 2.1 * s, 4.4 * s, 2.1 * s, 1 * s); g.fill();
+  g.fillStyle = '#f08a3c'; g.fillRect(cx - 4.9 * s, y - 1.2 * s, 3.8 * s, .8 * s); g.fillRect(cx + 1.1 * s, y - 1.2 * s, 3.8 * s, .8 * s);
+  // arms: orange sleeves and brown hands
+  g.fillStyle = '#b9784f'; rr(cx - 9.6 * s, y - 12.5 * s, 2.7 * s, 5.5 * s, 1.3 * s); g.fill(); rr(cx + 6.9 * s, y - 12.5 * s, 2.7 * s, 5.5 * s, 1.3 * s); g.fill();
+  g.fillStyle = '#f08a3c'; rr(cx - 9.7 * s, y - 15.3 * s, 3.2 * s, 4.2 * s, 1.6 * s); g.fill(); rr(cx + 6.5 * s, y - 15.3 * s, 3.2 * s, 4.2 * s, 1.6 * s); g.fill();
+  // orange tee with pink shapes
+  g.fillStyle = '#f08a3c'; rr(cx - 6 * s, y - 16 * s, 12 * s, 8 * s, 3 * s); g.fill();
+  g.fillStyle = '#f26d7f'; circle(cx - 4.4 * s, y - 13.6 * s, 1.3 * s); circle(cx + 4.6 * s, y - 12.2 * s, 1.1 * s);
+  g.fillStyle = '#f6d48b'; circle(cx - 4.8 * s, y - 11.4 * s, .9 * s);
+  // blue denim overalls: bib, straps, buttons and rainbow-striped pocket
+  g.fillStyle = '#5b8fc7'; rr(cx - 4.8 * s, y - 11.2 * s, 9.6 * s, 7.8 * s, 2.2 * s); g.fill();
+  rr(cx - 4.8 * s, y - 15.6 * s, 1.9 * s, 5 * s, .8 * s); g.fill(); rr(cx + 2.9 * s, y - 15.6 * s, 1.9 * s, 5 * s, .8 * s); g.fill();
+  g.fillStyle = '#f6d48b'; circle(cx - 3.85 * s, y - 14.7 * s, .8 * s); circle(cx + 3.85 * s, y - 14.7 * s, .8 * s);
+  g.fillStyle = '#7fb0e0'; rr(cx - 2.6 * s, y - 9.8 * s, 5.2 * s, 3.6 * s, 1 * s); g.fill();
+  ['#e05d5d', '#f6d48b', '#a8d5a2', '#8fb4dc'].forEach((c, i) => { g.fillStyle = c; g.fillRect(cx - 2.1 * s + i * 1.1 * s, y - 9.2 * s, .75 * s, 2.5 * s); });
+  const hy = y - 20.5 * s;
+  // big dark-brown curly hair puffs behind and above the head
+  g.fillStyle = '#3a241e';
+  [-1, 1].forEach(sd => {
+    circle(cx + sd * 8.8 * s, hy + 1 * s, 4.8 * s);
+    circle(cx + sd * 10.1 * s, hy - 1.7 * s, 3.7 * s);
+    circle(cx + sd * 9.4 * s, hy + 4 * s, 3.5 * s);
+    circle(cx + sd * 6.6 * s, hy - 4.4 * s, 3.2 * s);
+  });
+  g.beginPath(); g.ellipse(cx, hy - 1.5 * s, 7.7 * s, 7 * s, 0, Math.PI, Math.PI * 2); g.fill();
+  g.fillStyle = '#5a3a2c';
+  [-1, 1].forEach(sd => {
+    circle(cx + sd * 9.6 * s, hy - 2.6 * s, .9 * s); circle(cx + sd * 11.3 * s, hy + 1 * s, .8 * s);
+    circle(cx + sd * 8.2 * s, hy + 5.2 * s, .8 * s); circle(cx + sd * 6.3 * s, hy - 5.6 * s, .8 * s);
+  });
+  // face and little ears
+  g.fillStyle = '#b9784f'; circle(cx - 6.8 * s, hy + 1.4 * s, 1.7 * s); circle(cx + 6.8 * s, hy + 1.4 * s, 1.7 * s);
+  g.fillStyle = '#c98a5f'; g.beginPath(); g.ellipse(cx, hy + 1 * s, 6.5 * s, 6.2 * s, 0, 0, Math.PI * 2); g.fill();
+  // pink and orange puppy-ear headband
+  [-1, 1].forEach(sd => {
+    g.fillStyle = '#f27ab0';
+    g.beginPath();
+    g.moveTo(cx + sd * 1.8 * s, hy - 4.6 * s);
+    g.quadraticCurveTo(cx + sd * 4.2 * s, hy - 10.5 * s, cx + sd * 8.2 * s, hy - 9.6 * s);
+    g.quadraticCurveTo(cx + sd * 9.4 * s, hy - 8 * s, cx + sd * 6.8 * s, hy - 5 * s);
+    g.quadraticCurveTo(cx + sd * 4.5 * s, hy - 3.8 * s, cx + sd * 1.8 * s, hy - 4.6 * s);
+    g.closePath(); g.fill();
+    g.fillStyle = '#f6a04d';
+    g.beginPath();
+    g.moveTo(cx + sd * 3.3 * s, hy - 6.3 * s);
+    g.quadraticCurveTo(cx + sd * 5 * s, hy - 9 * s, cx + sd * 7.3 * s, hy - 8.6 * s);
+    g.quadraticCurveTo(cx + sd * 7 * s, hy - 7 * s, cx + sd * 5.4 * s, hy - 5.9 * s);
+    g.closePath(); g.fill();
+  });
+  g.strokeStyle = '#f27ab0'; g.lineWidth = 1.7 * s; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, hy - .8 * s, 7.3 * s, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.lineCap = 'butt';
+  // big brown eyes, brows, freckles, blush and smile
+  const off = dir === 'left' ? -1.2 * s : dir === 'right' ? 1.2 * s : 0;
+  dollEyes(cx, hy + .8 * s, dir, 2.7 * s, 1.95 * s, '#6d452b');
+  if (dir !== 'up') {
+    g.strokeStyle = '#3a241e'; g.lineWidth = .8 * s;
+    [-1, 1].forEach(sd => { g.beginPath(); g.moveTo(cx + sd * 4 * s + off - 1.2 * s, hy - 2.5 * s); g.quadraticCurveTo(cx + sd * 4 * s + off, hy - 3.3 * s, cx + sd * 4 * s + off + 1.2 * s, hy - 2.6 * s); g.stroke(); });
+    g.fillStyle = 'rgba(242,150,130,.5)'; circle(cx - 4.2 * s + off, hy + 3.1 * s, 1.4 * s); circle(cx + 4.2 * s + off, hy + 3.1 * s, 1.4 * s);
+    g.fillStyle = 'rgba(110,62,38,.55)';
+    [-1, 1].forEach(sd => { circle(cx + sd * 4.2 * s + off, hy + 1.7 * s, .38 * s); circle(cx + sd * 3.2 * s + off, hy + 2.4 * s, .34 * s); circle(cx + sd * 5.1 * s + off, hy + 2.6 * s, .32 * s); });
+    g.strokeStyle = '#6b3a29'; g.lineWidth = .95 * s; g.lineCap = 'round';
+    g.beginPath(); g.arc(cx + off, hy + 3.5 * s, 1.8 * s, .15 * Math.PI, .85 * Math.PI); g.stroke();
+    g.fillStyle = '#9a5a3a'; circle(cx + off, hy + 2.2 * s, .45 * s);
+    g.lineCap = 'butt';
+  }
+  return hy - 10.5 * s;
+}
+function drawPuggie(cx, fy, dir, t) { // Puggie Paws: plush puppy in a cream spotted onesie, brown face, floppy ears, bone toggles
+  const b = Math.abs(Math.sin(t * 3)) * 1.2;
+  const y = fy - b;
+  shadow(cx, fy, 10);
+  // little brown tail
+  g.strokeStyle = '#9c6b3c'; g.lineWidth = 2; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 7, y - 7); g.quadraticCurveTo(cx + 11, y - 7, cx + 10 + Math.sin(t * 4) * 1.2, y - 11); g.stroke(); g.lineCap = 'butt';
+  // brown feet
+  g.fillStyle = '#a56b3c'; g.beginPath(); g.ellipse(cx - 4, y - 1.4, 3.3, 2.2, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(cx + 4, y - 1.4, 3.3, 2.2, 0, 0, Math.PI * 2); g.fill();
+  // cream onesie body covered in colourful spots
+  g.fillStyle = '#fbf3dd'; rr(cx - 8, y - 16, 16, 13.5, 6); g.fill();
+  g.fillStyle = '#61c97e'; g.beginPath(); g.ellipse(cx - 5.5, y - 12.5, 2.2, 1.8, -.4, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#58c9c4'; g.beginPath(); g.ellipse(cx - 1.3, y - 8, 3, 2.6, -.3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#e9689a'; g.beginPath(); g.ellipse(cx + 4.8, y - 11, 2, 3, .25, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f6b85a'; g.beginPath(); g.ellipse(cx + 4.6, y - 5.4, 2.1, 1.5, .3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#b39ae0'; g.beginPath(); g.ellipse(cx - 4.8, y - 5.2, 1.2, 1, 0, 0, Math.PI * 2); g.fill();
+  // arms: cream sleeves with spots and brown paws
+  g.fillStyle = '#fbf3dd'; rr(cx - 10.2, y - 14.2, 3.4, 6.4, 1.7); g.fill(); rr(cx + 6.8, y - 14.2, 3.4, 6.4, 1.7); g.fill();
+  g.fillStyle = '#e9689a'; circle(cx + 8.5, y - 12.7, 1.1); circle(cx - 8.5, y - 11.4, .9);
+  g.fillStyle = '#a56b3c'; circle(cx - 8.5, y - 7.7, 1.9); circle(cx + 8.5, y - 7.7, 1.9);
+  // two little white bone toggles at the collar
+  g.fillStyle = '#ffffff';
+  [-2.6, 2.6].forEach(o => {
+    rr(cx + o - 2, y - 15.4, 4, 1.4, .7); g.fill();
+    circle(cx + o - 2, y - 15.5, .8); circle(cx + o - 2, y - 13.9, .8); circle(cx + o + 2, y - 15.5, .8); circle(cx + o + 2, y - 13.9, .8);
+  });
+  const hy = y - 21;
+  // floppy brown ears with pink inner
+  [[-1, -.22], [1, .22]].forEach(([sd, rot]) => {
+    g.save(); g.translate(cx + sd * 9.2, hy - .6); g.rotate(rot);
+    g.fillStyle = '#8a5a30'; g.beginPath(); g.ellipse(0, 0, 4.2, 6.4, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#e8658f'; g.beginPath(); g.ellipse(-sd * .6, 1.4, 2, 3.3, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+  });
+  // cream hood with coloured spots
+  g.fillStyle = '#fbf3dd'; g.beginPath(); g.ellipse(cx, hy, 9.2, 8.6, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#61c97e'; g.beginPath(); g.ellipse(cx - 4.4, hy - 4.6, 2.9, 2.2, -.3, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#a986d8'; g.beginPath(); g.ellipse(cx + 4.2, hy - 6.2, 2.8, 1.9, .35, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f6b85a'; g.beginPath(); g.ellipse(cx + 7.2, hy + 1.6, 1.5, 2.2, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#e9689a'; g.beginPath(); g.ellipse(cx - 7.8, hy + 2.4, 1.2, 1.8, 0, 0, Math.PI * 2); g.fill();
+  // brown face with big puppy eyes
+  g.fillStyle = '#a56b3c'; g.beginPath(); g.ellipse(cx, hy + 1.1, 6.1, 5.6, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#bd8149'; g.beginPath(); g.ellipse(cx, hy + 2.3, 4.6, 3.6, 0, 0, Math.PI * 2); g.fill();
+  const off = dir === 'left' ? -1.1 : dir === 'right' ? 1.1 : 0;
+  dollEyes(cx, hy + .6, dir, 2.65, 2.0, '#3b2a20');
+  if (dir !== 'up') {
+    g.fillStyle = 'rgba(232,101,143,.42)'; circle(cx - 4.4 + off, hy + 3.1, 1.4); circle(cx + 4.4 + off, hy + 3.1, 1.4);
+    g.fillStyle = '#6e4524'; g.beginPath(); g.ellipse(cx + off, hy + 2.5, 1.5, 1.05, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#3a2418'; circle(cx + off, hy + 2.5, .55);
+    g.strokeStyle = '#4a2e1a'; g.lineWidth = .85; g.lineCap = 'round';
+    [-1, 1].forEach(sd => { g.beginPath(); g.arc(cx + off + sd * 1.05, hy + 3.5, 1.05, .1 * Math.PI, .9 * Math.PI); g.stroke(); });
+    g.lineCap = 'butt';
+  }
+  return hy - 8.6;
+}
+function drawCreamPup(cx, fy, dir, t) { // CreamPup: pastel soft-serve puppy, sprinkle ears, purple waffle-cup body
+  const b = Math.abs(Math.sin(t * 2.6)) * 1.1;
+  const y = fy - b;
+  shadow(cx, fy, 9.5);
+  // pale pink legs and feet
+  g.fillStyle = '#f6d9ec'; rr(cx - 5.4, y - 5.5, 4, 5.5, 1.8); g.fill(); rr(cx + 1.4, y - 5.5, 4, 5.5, 1.8); g.fill();
+  g.fillStyle = '#fbeaf5'; g.beginPath(); g.ellipse(cx - 3.4, y - 1, 2.5, 1.4, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(cx + 3.4, y - 1, 2.5, 1.4, 0, 0, Math.PI * 2); g.fill();
+  // arms with candy dots
+  g.fillStyle = '#f6d9ec'; rr(cx - 9.4, y - 12.8, 3.4, 5.6, 1.7); g.fill(); rr(cx + 6, y - 12.8, 3.4, 5.6, 1.7); g.fill();
+  g.fillStyle = '#b39ae0'; circle(cx + 7.7, y - 8, 1.2); circle(cx - 7.7, y - 10, .8);
+  // purple waffle-pattern cup body
+  g.fillStyle = '#c9a0e8';
+  g.beginPath(); g.moveTo(cx - 7.6, y - 13); g.lineTo(cx + 7.6, y - 13); g.lineTo(cx + 5.6, y - 4.4); g.quadraticCurveTo(cx, y - 3.6, cx - 5.6, y - 4.4); g.closePath(); g.fill();
+  g.save();
+  g.beginPath(); g.moveTo(cx - 7.6, y - 13); g.lineTo(cx + 7.6, y - 13); g.lineTo(cx + 5.6, y - 4.4); g.quadraticCurveTo(cx, y - 3.6, cx - 5.6, y - 4.4); g.closePath(); g.clip();
+  g.strokeStyle = '#e6a9dd'; g.lineWidth = 1.1;
+  for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(cx + k * 3.4 - 4, y - 13.5); g.lineTo(cx + k * 3.4 + 4, y - 3.5); g.stroke(); }
+  for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(cx + k * 3.4 + 4, y - 13.5); g.lineTo(cx + k * 3.4 - 4, y - 3.5); g.stroke(); }
+  g.restore();
+  g.fillStyle = '#b48ae2'; rr(cx - 7.8, y - 14.5, 15.6, 3, 1.5); g.fill();
+  const hy = y - 20;
+  // chocolate sprinkle-covered floppy ears
+  [[-1, -.32], [1, .32]].forEach(([sd, rot]) => {
+    g.save(); g.translate(cx + sd * 9.2, hy - 1.2); g.rotate(rot);
+    g.fillStyle = '#a8724a'; g.beginPath(); g.ellipse(0, 0, 4.2, 5.8, 0, 0, Math.PI * 2); g.fill();
+    const spr = [['#ff7bac', -1.6, -2.4, .35], ['#ffe066', 1.2, -2.8, -.2], ['#7fe3d8', -1.9, .4, .5], ['#ffffff', 1.6, .9, -.4], ['#ff9ec7', .4, 2.4, .3], ['#8fd4ff', -2, 2.9, -.3]];
+    spr.forEach(([c, sx, sy, a]) => { g.save(); g.translate(sx, sy); g.rotate(a); g.fillStyle = c; rr(-.9, -.4, 1.8, .8, .4); g.fill(); g.restore(); });
+    g.restore();
+  });
+  // pastel soft-serve swirl head
+  const grd = g.createLinearGradient(cx, hy - 8, cx, hy + 8);
+  grd.addColorStop(0, '#aee4f6'); grd.addColorStop(.45, '#e3d4ff'); grd.addColorStop(1, '#fff1f6');
+  g.fillStyle = grd; g.beginPath(); g.ellipse(cx, hy, 9.1, 8, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.3; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx, hy + 1.2, 6.6, Math.PI * 1.12, Math.PI * 1.5); g.stroke();
+  g.beginPath(); g.arc(cx, hy + .4, 4.2, Math.PI * 1.15, Math.PI * 1.55); g.stroke();
+  g.lineCap = 'butt';
+  // blue soft-serve curl on top
+  g.strokeStyle = '#7fd4ec'; g.lineWidth = 2.6; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - 1.2, hy - 6.4); g.quadraticCurveTo(cx - 4.6, hy - 8.8, cx - 4.2, hy - 11); g.quadraticCurveTo(cx - 3.8, hy - 12.2, cx - 2.2, hy - 11.2); g.stroke();
+  g.fillStyle = '#aee4f6'; circle(cx - 1.6, hy - 6.5, 2.2); g.lineCap = 'butt';
+  const off = dir === 'left' ? -1.1 : dir === 'right' ? 1.1 : 0;
+  if (dir !== 'up') {
+    // small dark eyes with highlights, pink nose, blush and smile
+    g.fillStyle = '#2d2420'; circle(cx - 3.1 + off, hy - .2, 1.35); circle(cx + 3.1 + off, hy - .2, 1.35);
+    g.fillStyle = '#ffffff'; circle(cx - 3.45 + off, hy - .65, .48); circle(cx + 2.75 + off, hy - .65, .48);
+    g.fillStyle = 'rgba(246,150,195,.5)'; circle(cx - 5.1 + off, hy + 2.1, 1.6); circle(cx + 5.1 + off, hy + 2.1, 1.6);
+    g.fillStyle = '#f28bb0'; circle(cx + off, hy + 1.4, 1.1);
+    g.strokeStyle = '#8a4a66'; g.lineWidth = .85; g.lineCap = 'round';
+    g.beginPath(); g.arc(cx + off - .95, hy + 2.8, 1, .05 * Math.PI, .85 * Math.PI); g.stroke();
+    g.beginPath(); g.arc(cx + off + .95, hy + 2.8, 1, .15 * Math.PI, .95 * Math.PI); g.stroke();
+    g.lineCap = 'butt';
+  }
+  return hy - 12;
+}
+function drawBoxPup(cx, fy, dir, t) { // BoxPup: crafty puppy with a cardboard box head, wavy-striped onesie and pom-pom cord
+  const b = Math.sin(t * 2) * .9;
+  const y = fy - b;
+  shadow(cx, fy, 10);
+  // tan feet
+  g.fillStyle = '#d99a5b'; g.beginPath(); g.ellipse(cx - 4, y - 1.4, 3.2, 2.2, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(cx + 4, y - 1.4, 3.2, 2.2, 0, 0, Math.PI * 2); g.fill();
+  // white onesie body
+  g.fillStyle = '#fff8ef'; rr(cx - 7.2, y - 16, 14.4, 12.6, 5.5); g.fill();
+  // wavy rainbow stripes clipped to the onesie
+  g.save(); rr(cx - 7.2, y - 16, 14.4, 12.6, 5.5); g.clip();
+  [['#f28379', -13.4, 1.7], ['#7fd4d8', -10.6, 1.6], ['#f6cc6b', -7.8, 1.7], ['#f19bbb', -5.2, 1.5]].forEach(([col, yy, lw]) => {
+    g.strokeStyle = col; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - 8, y + yy);
+    for (let k = 0; k < 4; k++) g.quadraticCurveTo(cx - 8 + k * 4 + 2, y + yy + (k % 2 ? 2.1 : -2.1), cx - 8 + (k + 1) * 4, y + yy);
+    g.stroke();
+  });
+  g.restore();
+  // arms: cream sleeves and tan paws
+  g.fillStyle = '#fff8ef'; rr(cx - 10.4, y - 14.3, 3.6, 5.6, 1.8); g.fill(); rr(cx + 6.8, y - 14.3, 3.6, 5.6, 1.8); g.fill();
+  g.strokeStyle = '#f28379'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - 10, y - 12); g.quadraticCurveTo(cx - 8.6, y - 11, cx - 7, y - 12); g.stroke();
+  g.fillStyle = '#d99a5b'; circle(cx - 8.8, y - 8.5, 2.1); circle(cx + 8.8, y - 8.5, 2.1);
+  const hy = y - 20;
+  // big craft-box head, tilted just a little
+  g.save(); g.translate(cx, hy); g.rotate(-.06);
+  g.fillStyle = '#ee9a4b'; rr(-9.6, -8.6, 19.2, 16.4, 3.6); g.fill();
+  g.fillStyle = '#da8132'; rr(-9.6, 2.6, 19.2, 5.2, 3); g.fill();
+  g.fillStyle = '#f7d27c'; rr(-8.4, -5.4, 16.2, 12, 3.2); g.fill();
+  // pink spots on the lid and face corner
+  g.fillStyle = '#ef6f9d';
+  g.beginPath(); g.ellipse(-4.6, -6.6, 2.2, 1.4, -.2, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(3.6, -6.8, 2.6, 1.5, .1, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(5.4, -3.6, 2.1, 1.9, .2, 0, Math.PI * 2); g.fill();
+  // teal twisted craft cord and pink pom-pom
+  g.strokeStyle = '#5bb8c4'; g.lineWidth = 1.5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(5.8, -4); g.quadraticCurveTo(8.8, -1.5, 8.4, 2.2); g.stroke();
+  g.beginPath(); g.moveTo(6.6, -3.2); g.quadraticCurveTo(9.8, -1, 9.6, 1.4); g.stroke(); g.lineCap = 'butt';
+  g.fillStyle = '#ef6fa8'; circle(9.2, 4, 2.5);
+  g.fillStyle = '#ff9dc6'; circle(8.4, 3.2, .9);
+  if (dir !== 'up') {
+    const off = dir === 'left' ? -1.1 : dir === 'right' ? 1.1 : 0;
+    g.fillStyle = 'rgba(243,150,170,.5)'; circle(-4.8 + off, 1.8, 1.5); circle(4.3 + off, 1.8, 1.5);
+    g.fillStyle = '#2d2420'; circle(-2.8 + off, -.2, 1.25); circle(2.8 + off, -.2, 1.25);
+    g.fillStyle = '#ffffff'; circle(-3.1 + off, -.55, .42); circle(2.5 + off, -.55, .42);
+    g.fillStyle = '#f080a8'; circle(off, 1.5, 1.25);
+    g.strokeStyle = '#5a3320'; g.lineWidth = .85; g.lineCap = 'round';
+    g.beginPath(); g.arc(off - 1, 2.9, 1.05, .05 * Math.PI, .85 * Math.PI); g.stroke();
+    g.beginPath(); g.arc(off + 1, 2.9, 1.05, .15 * Math.PI, .95 * Math.PI); g.stroke();
+    g.lineCap = 'butt';
+  } else {
+    g.strokeStyle = '#da8132'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, -8); g.lineTo(0, 7.4); g.stroke();
+  }
+  g.restore();
+  return hy - 8.8;
+}
+function heartPath(x, y, r) {
+  g.beginPath();
+  g.moveTo(x, y + r * .9);
+  g.bezierCurveTo(x - r * 1.35, y - r * .1, x - r * .82, y - r * 1.12, x, y - r * .34);
+  g.bezierCurveTo(x + r * .82, y - r * 1.12, x + r * 1.35, y - r * .1, x, y + r * .9);
+  g.closePath();
+}
+function drawDreamPup(cx, fy, dir, t) { // DreamPup: unicorn pup with popcorn horn, rainbow heart glasses, blanket ears and a glowing nightlight tummy
+  const bob = Math.sin(t * 2.4) * 1.1;
+  const y = fy - 1 - bob;
+  const hy = y - 21;
+  shadow(cx, fy - 1, 9.5);
+  // curly lavender tail
+  g.strokeStyle = '#c98be4'; g.lineWidth = 2.2; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 6.5, y - 8); g.quadraticCurveTo(cx + 11.5, y - 8, cx + 10.5 + Math.sin(t * 3) * 1.1, y - 13); g.stroke();
+  g.lineCap = 'butt';
+  // lavender legs with tiny starry hooves
+  g.fillStyle = '#c58ae0'; rr(cx - 5.4, y - 6.4, 4.2, 5.8, 1.8); g.fill(); rr(cx + 1.2, y - 6.4, 4.2, 5.8, 1.8); g.fill();
+  g.fillStyle = '#9066c8'; g.beginPath(); g.ellipse(cx - 3.3, y - 1.3, 2.7, 1.5, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(cx + 3.3, y - 1.3, 2.7, 1.5, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffe58a'; circle(cx - 3.3, y - 1.4, .55); circle(cx + 3.3, y - 1.4, .55);
+  // arms: lavender sleeves and soft pink hooves
+  g.fillStyle = '#d79ae9'; rr(cx - 10.2, y - 13.4, 3.5, 6, 1.7); g.fill(); rr(cx + 6.7, y - 13.4, 3.5, 6, 1.7); g.fill();
+  g.fillStyle = '#f5b8d9'; circle(cx - 8.45, y - 7.8, 1.9); circle(cx + 8.45, y - 7.8, 1.9);
+  // lilac body
+  g.fillStyle = '#d79ae9'; rr(cx - 7.5, y - 16.8, 15, 12.6, 6.2); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.18)'; rr(cx - 6, y - 16, 12, 4.5, 2.2); g.fill();
+  // glowing cloud nightlight on the tummy
+  const glow = g.createRadialGradient(cx, y - 9.5, 1, cx, y - 9.5, 8.4);
+  glow.addColorStop(0, 'rgba(143,231,255,.8)'); glow.addColorStop(.55, 'rgba(143,231,255,.3)'); glow.addColorStop(1, 'rgba(143,231,255,0)');
+  g.fillStyle = glow; circle(cx, y - 9.5, 8.4);
+  g.fillStyle = '#8fe7ff'; circle(cx - 2.4, y - 9.1, 2.2); circle(cx + 2.4, y - 9.1, 2.2); circle(cx, y - 10.5, 2.6); g.fillRect(cx - 2.6, y - 9.2, 5.2, 2.5);
+  g.fillStyle = 'rgba(255,255,255,.65)'; circle(cx - .9, y - 10.8, .9);
+  // long cozy blanket ears with creamy stitched borders
+  [[-1, -.12], [1, .12]].forEach(([sd, rot]) => {
+    g.save(); g.translate(cx + sd * 10.1, hy + 1.6); g.rotate(rot + Math.sin(t * 1.8 + sd) * .03);
+    g.fillStyle = '#ee7f97'; g.beginPath(); g.ellipse(0, 3.2, 4.2, 9.7, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f7adbe'; g.beginPath(); g.ellipse(-sd * .55, 2.5, 2.1, 6.7, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#ffe9c9'; g.lineWidth = .95; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-3.1, 8.1); g.quadraticCurveTo(0, 9.2, 3.1, 8.1); g.stroke();
+    g.beginPath(); g.moveTo(-2.5, 10.2); g.quadraticCurveTo(0, 11.1, 2.5, 10.2); g.stroke();
+    g.lineCap = 'butt';
+    g.restore();
+  });
+  // head
+  const hg = g.createLinearGradient(cx, hy - 8.5, cx, hy + 8.5);
+  hg.addColorStop(0, '#f1c4f4'); hg.addColorStop(1, '#d99be9');
+  g.fillStyle = hg; g.beginPath(); g.ellipse(cx, hy, 9.6, 8.9, 0, 0, Math.PI * 2); g.fill();
+  // fluffy golden-coral mane puffs behind the rainbow waves
+  g.fillStyle = '#f5bd73'; circle(cx - 7.4, hy - 5.4, 4); circle(cx + 7.2, hy - 5.6, 3.8); circle(cx, hy - 8.2, 4.4);
+  // rainbow waves of hair across the top of the head
+  [['#f7c65f', -8.3], ['#f59e6c', -6.9], ['#f07f9d', -5.5], ['#b88ce6', -4.1]].forEach(([col, yy], i) => {
+    g.strokeStyle = col; g.lineWidth = 2.15; g.lineCap = 'round';
+    g.beginPath();
+    if (i === 3) { g.moveTo(cx - 8.6, hy + yy + .6); g.quadraticCurveTo(cx - 6.6, hy + yy - 1.6, cx - 4.2, hy + yy); }
+    else { g.moveTo(cx - 8.2, hy + yy + 1.5); g.bezierCurveTo(cx - 3.8, hy + yy - 2.1, cx + 2.8, hy + yy + 1.8, cx + 8.1, hy + yy - .9); }
+    g.stroke();
+  });
+  g.lineCap = 'butt';
+  // little swirl curl by one ear
+  g.strokeStyle = '#f59e6c'; g.lineWidth = 1.8; g.lineCap = 'round';
+  g.beginPath(); g.arc(cx - 9.1, hy - 1.6, 2.1, Math.PI * .6, Math.PI * 2.05); g.stroke(); g.lineCap = 'butt';
+  // rainbow striped unicorn horn with a popcorn puff on top
+  const hx = cx - .5;
+  g.save();
+  g.beginPath(); g.moveTo(hx - 2.7, hy - 7.4); g.lineTo(hx + 3.7, hy - 7.4); g.lineTo(hx + .4, hy - 17.4); g.closePath(); g.clip();
+  ['#a78bfa', '#60a5fa', '#4dd6c8', '#fde047', '#f9a8d4'].forEach((col, i) => {
+    g.fillStyle = col; g.fillRect(hx - 5, hy - 17.6 + i * 2.1, 11, 2.2);
+  });
+  g.restore();
+  g.strokeStyle = '#9a6bd1'; g.lineWidth = 1.1; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(hx - 2.7, hy - 7.4); g.lineTo(hx + .4, hy - 17.4); g.lineTo(hx + 3.7, hy - 7.4); g.stroke();
+  g.fillStyle = '#fff7dc'; circle(hx - 1.2, hy - 17.6, 2.1); circle(hx + .9, hy - 18.8, 2); circle(hx + 2.3, hy - 17.4, 1.9); circle(hx + .6, hy - 16.9, 2.1);
+  g.fillStyle = '#ffe066'; circle(hx + .6, hy - 18.3, .9); circle(hx - .6, hy - 17.5, .65);
+  for (let k = 0; k < 3; k++) { const a = k * 2.1 + t * 1.5; g.fillStyle = '#fff7dc'; circle(hx + Math.cos(a) * 2.5, hy - 18 + Math.sin(a) * 1.8, .45); }
+  // face: rainbow heart glasses, eyes, blush, nose and smile
+  const off = dir === 'left' ? -1.3 : dir === 'right' ? 1.3 : 0;
+  if (dir !== 'up') {
+    g.fillStyle = 'rgba(244,138,170,.48)'; circle(cx - 6.7 + off, hy + 3.3, 1.5); circle(cx + 6.7 + off, hy + 3.3, 1.5);
+    const gg = g.createLinearGradient(cx - 8, hy - 4, cx + 8, hy + 4);
+    gg.addColorStop(0, '#ff7eb6'); gg.addColorStop(.5, '#ffd84d'); gg.addColorStop(1, '#4fd8e8');
+    [-3.6, 3.6].forEach(sd => {
+      const ex = cx + sd + off, ey = hy - .2;
+      g.fillStyle = '#2d2420'; circle(ex, ey + .2, 1.4);
+      g.fillStyle = '#ffffff'; circle(ex - .4, ey - .25, .5); circle(ex + .42, ey + .55, .22);
+      g.strokeStyle = gg; g.lineWidth = 2.1; g.lineJoin = 'round';
+      heartPath(ex, ey, 3.45); g.stroke();
+    });
+    g.strokeStyle = '#ffd84d'; g.lineWidth = 1.5; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - .1 + off, hy - .5); g.lineTo(cx + .1 + off, hy - .5); g.stroke();
+    // tiny heart nose and a gentle smile
+    g.fillStyle = '#e86a8f'; heartPath(cx + off, hy + 2, 1); g.fill();
+    g.strokeStyle = '#8a4a66'; g.lineWidth = .8;
+    g.beginPath(); g.arc(cx + off - 1, hy + 3.3, 1.05, .05 * Math.PI, .85 * Math.PI); g.stroke();
+    g.beginPath(); g.arc(cx + off + 1, hy + 3.3, 1.05, .15 * Math.PI, .95 * Math.PI); g.stroke();
+    g.lineCap = 'butt';
+  } else {
+    g.fillStyle = '#b88ce6'; g.beginPath(); g.ellipse(cx, hy - 1.5, 6.4, 4.8, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.38)'; circle(cx - 2.4, hy - 2.8, 1.2);
+  }
+  // floating sleepy sparkles
+  g.globalAlpha = .45 + .45 * Math.sin(t * 3.2);
+  g.fillStyle = '#fff3a8';
+  circle(cx - 13.2, hy - 10.5, 1.4); circle(cx + 13.6, hy - 7, 1.2);
+  g.fillRect(cx - 14.4, hy - 10.9, 2.4, .8); g.fillRect(cx - 13.6, hy - 11.7, .8, 2.4);
+  g.globalAlpha = 1;
+  return hy - 19.2;
+}
+const CREATURES = { catrat: drawPandy, pandy: drawCatRat, mercat: drawMerCat, cakey: drawCakey, kittyfairy: drawKittyFairy, pillowcat: drawPillowCat, doozie: drawDoozie, puggie: drawPuggie, creampup: drawCreamPup, boxpup: drawBoxPup, dreampup: drawDreamPup };
 // The character looks and the recorded voices were deliberately swapped here:
 // the "catrat" slot (painting lines, catrat voice) is now Pandy Paws, and the
 // "pandy" slot (toy-counting lines, pandy voice) is now CatRat.
@@ -1408,12 +2038,58 @@ function drawDoor(s) {
     g.fillStyle = '#b5523b'; rr(px + 12, py + 19, 8, 11, 3); g.fill();
     g.fillStyle = '#f6d48b'; circle(px + 18, py + 25, .9);
     g.fillStyle = '#bfe3f2'; g.fillRect(px + 6, py + 16, 5, 5); g.fillRect(px + 21, py + 16, 5, 5);
+  } else if (s.to === 'doghouse') { // a little red doghouse with a bone over the door
+    shadow(px + 16, py + 30, 14);
+    g.fillStyle = '#e05d5d'; g.fillRect(px + 4, py + 12, 24, 18);
+    g.fillStyle = '#c62828'; g.beginPath(); g.moveTo(px + 1, py + 13); g.lineTo(px + 16, py + 1); g.lineTo(px + 31, py + 13); g.fill();
+    g.fillStyle = '#fff6ec'; circle(px + 16, py + 9, 2.6);
+    g.fillStyle = '#6b5446'; rr(px + 12, py + 19, 8, 11, 3); g.fill();
+    g.fillStyle = '#f6d48b'; circle(px + 18, py + 25, .9);
+    g.fillStyle = '#ffffff'; g.fillRect(px + 6, py + 16, 5, 5); g.fillRect(px + 21, py + 16, 5, 5);
+    // bone above the door
+    g.fillStyle = '#f5deb3'; g.beginPath(); g.moveTo(px + 8, py + 2); g.lineTo(px + 14, py + 2); g.lineTo(px + 16, py + 4); g.lineTo(px + 14, py + 6); g.lineTo(px + 8, py + 6); g.lineTo(px + 6, py + 4); g.closePath(); g.fill();
+    g.fillStyle = '#e0e0e0'; g.fillRect(px + 13, py + 3, 6, 2);
   } else { // the front door inside the dollhouse
     g.fillStyle = '#b98d65'; rr(px + 5, py - 6, 22, 34, 4); g.fill();
     g.fillStyle = '#d9a873'; rr(px + 8, py - 3, 16, 31, 3); g.fill();
     g.fillStyle = '#c99566'; rr(px + 11, py + 1, 10, 9, 2); g.fill(); rr(px + 11, py + 14, 10, 10, 2); g.fill();
     g.fillStyle = '#f6d48b'; circle(px + 21, py + 13, 1.4);
   }
+}
+function drawPawty() { // puppy pawty on the play rug
+  const cx = 10 * TILE, cy = 8 * TILE + 10;
+  g.fillStyle = 'rgba(70,60,50,.15)'; g.beginPath(); g.ellipse(cx, cy + 8, 30, 8, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy, 29, 11, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#f4a98a'; g.lineWidth = 2; g.stroke();
+  g.font = '14px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('🍪', cx - 16, cy - 1); g.fillText('🦴', cx + 1, cy - 2); g.fillText('🎈', cx + 16, cy + 1);
+  ['#e05d5d', '#f6d48b', '#a8d5a2', '#8fb4dc', '#f4a98a'].forEach((c, i) => { // bunting
+    g.fillStyle = c; const bx = 6 * TILE + 8 + i * 18;
+    g.beginPath(); g.moveTo(bx, 6 * TILE + 4); g.lineTo(bx + 12, 6 * TILE + 4); g.lineTo(bx + 6, 6 * TILE + 14); g.fill();
+  });
+}
+function drawCupcakeStation(s) { // CreamPup's little cupcake counter
+  const cx = s.x * TILE + 16, py = s.y * TILE;
+  g.fillStyle = 'rgba(70,60,50,.14)'; g.beginPath(); g.ellipse(cx, py + 28, 13, 3.5, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff'; rr(cx - 14, py + 22, 28, 7, 4); g.fill();
+  g.strokeStyle = '#f4a98a'; g.lineWidth = 1.4; g.stroke();
+  g.fillStyle = '#8fb4dc'; g.beginPath(); g.moveTo(cx - 8, py + 16); g.lineTo(cx + 8, py + 16); g.lineTo(cx + 5.5, py + 27); g.lineTo(cx - 5.5, py + 27); g.closePath(); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 1; for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(cx + i * 4, py + 17); g.lineTo(cx + i * 3, py + 26); g.stroke(); }
+  g.fillStyle = '#f7a8c4'; circle(cx, py + 14, 8.5); circle(cx - 4.5, py + 10, 5); circle(cx + 4.5, py + 10, 5); circle(cx, py + 7.5, 4.2);
+  g.fillStyle = 'rgba(255,255,255,.55)'; circle(cx - 2.5, py + 9, 1.8);
+  g.fillStyle = '#e05a67'; circle(cx, py + 4.5, 2.8);
+  g.fillStyle = '#5f8f54'; g.fillRect(cx, py + 0.8, 1.8, 3.6);
+  g.fillStyle = '#fff'; g.globalAlpha = .85; circle(cx - 11, py + 7, 1.2); circle(cx + 11, py + 12, 1.1); g.globalAlpha = 1;
+}
+function drawServedCupcake() { // today's cupcake sits on the bone table
+  const f = state.cupcake && (CUPCAKE_FROSTS.find(x => x.id === state.cupcake.frost) || CUPCAKE_FROSTS[0]);
+  if (!f) return;
+  const cx = 5 * TILE + 16, py = 4 * TILE;
+  g.fillStyle = 'rgba(70,60,50,.12)'; g.beginPath(); g.ellipse(cx, py + 21, 10, 3, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff'; rr(cx - 9, py + 17, 18, 4.5, 2.2); g.fill();
+  g.fillStyle = '#f6c3d6'; g.beginPath(); g.moveTo(cx - 5.5, py + 12); g.lineTo(cx + 5.5, py + 12); g.lineTo(cx + 3.8, py + 18); g.lineTo(cx - 3.8, py + 18); g.closePath(); g.fill();
+  g.fillStyle = f.color; circle(cx, py + 10, 5.5); circle(cx - 3, py + 7.5, 3.4); circle(cx + 3, py + 7.5, 3.4); circle(cx, py + 6.5, 2.8);
+  g.fillStyle = '#e05a67'; circle(cx, py + 4.5, 1.8);
 }
 function drawParty() { // tea party on the round rug
   const cx = 10 * TILE, cy = 10 * TILE + 10;
@@ -1435,6 +2111,7 @@ function drawLabel(text, cx, y, color) {
 }
 function drawSign(s) {
   if (s.kind === 'door') { drawDoor(s); return; }
+  if (s.kind === 'cupcake') { drawCupcakeStation(s); return; }
   if (s.kind === 'paint' || s.kind === 'bake') return; // the tile itself is the activity
   const cx = s.x * TILE + 16, py = s.y * TILE;
   g.fillStyle = 'rgba(70,90,60,.18)'; g.beginPath(); g.ellipse(cx, py + 29, 6, 2, 0, 0, Math.PI * 2); g.fill();
@@ -1661,7 +2338,130 @@ function mercatPuzzle() { // taking away
     success: `<span class="eq">${a} − ${b} = <span class="hl">${ans}</span></span>`, successSay: `${a} minus ${b} equals ${ans}!` };
 }
 
-/* Kitty Fairy's gentle social questions. Each choice has its own kind feedback. */
+/* ---------- BoxPup: Shapes ---------- */
+const SHAPE_POOL_EASY = [
+  { sides: 3, name: 'triangle', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><polygon points="16,4 4,28 28,28" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { sides: 4, name: 'square', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><rect x="6" y="6" width="20" height="20" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { sides: 4, name: 'rectangle', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><rect x="4" y="10" width="24" height="12" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { sides: 5, name: 'pentagon', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><polygon points="16,4 25,14 22,28 10,28 7,14" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+];
+const SHAPE_POOL_HARD = [
+  { sides: 6, name: 'hexagon', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><polygon points="16,4 24,10 24,22 16,28 8,22 8,10" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { sides: 8, name: 'octagon', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><polygon points="12,4 20,4 28,12 28,20 20,28 12,28 4,20 4,12" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { sides: 4, name: 'diamond', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><polygon points="16,4 28,16 16,28 4,16" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { sides: 4, name: 'trapezoid', svg: '<svg viewBox="0 0 32 32" style="width:64px;height:64px"><polygon points="8,6 24,6 28,26 4,26" fill="none" stroke="#6b5446" stroke-width="4" stroke-linejoin="round"/></svg>' },
+];
+const SIDE_WORD = { 3: 'three', 4: 'four', 5: 'five', 6: 'six', 8: 'eight' };
+function shapeSidesSvg(sides) {
+  // dots that light up one by one while counting
+  let dots = '';
+  for (let i = 0; i < sides; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / sides;
+    const x = 26 + Math.cos(a) * 18 - 3;
+    const y = 26 + Math.sin(a) * 18 - 3;
+    dots += `<span class="corner-dot" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></span>`;
+  }
+  return dots;
+}
+function boxpupPuzzle() {
+  const pool = state.level === 1 ? SHAPE_POOL_EASY : SHAPE_POOL_HARD;
+  const shape = freshPick('boxpup', pool);
+  const correct = shape.sides;
+  const otherSides = [...new Set(pool.filter(s => s.sides !== correct).map(s => s.sides))];
+  const others = shuffle(otherSides).slice(0, 2);
+  const opts = shuffle([correct, ...others]);
+  const dots = shapeSidesSvg(correct);
+  const an = /^[aeiou]/i.test(shape.name);
+  const word = SIDE_WORD[correct] || String(correct);
+  return {
+    who: 'boxpup', shapeMode: true, shapeSvg: shape.svg, shapeSides: correct, shapeDots: dots,
+    question: 'How many sides does this shape have?', say: `How many sides does ${an ? 'an' : 'a'} ${shape.name} have?`,
+    pic: `<div class="shape-card">${shape.svg}<div class="corner-count">${dots}</div></div>`,
+    options: opts.map(String), answer: String(correct),
+    success: `<span class="eq">${correct} sides</span>`,
+    successSay: `${an ? 'An' : 'A'} ${shape.name} has ${word} sides.` };
+}
+
+/* ---------- CreamPup: More or Less ---------- */
+function creampupPuzzle() {
+  const max = state.level === 1 ? 5 : 10;
+  let a, b;
+  do { a = 1 + rnd(max); b = 1 + rnd(max); } while (a === b);
+  const puggieHasMore = a > b;
+  const wantMore = state.level === 1 || rnd(2) === 0; // easy: always "more"; harder: mix
+  const correctSide = wantMore ? (puggieHasMore ? 0 : 1) : (puggieHasMore ? 1 : 0);
+  const correctLabel = correctSide === 0 ? 'Puggie' : 'Raya';
+  const otherCount = correctSide === 0 ? b : a;
+  const correctCount = correctSide === 0 ? a : b;
+  const q = wantMore ? 'Who has more cookies?' : 'Who has fewer cookies?';
+  const plates = `<div class="plates"><div class="plate" data-idx="0">${'🍪'.repeat(a)}<div class="plate-name">🐶 Puggie</div></div><div class="plate" data-idx="1">${'🍪'.repeat(b)}<div class="plate-name">👧 Raya</div></div></div>`;
+  // Sign mode (harder only): show > or < between the plates
+  const signMode = state.level === 2 && rnd(2) === 0;
+  if (signMode) {
+    const correctSign = a > b ? '>' : '<';
+    const pic = `<div class="plates-sign">${plates}<div class="sign-slot">?</div><div class="sign-opts">${['>', '<'].map(s => `<button class="sign-opt" data-sign="${s}">${s}</button>`).join('')}</div></div>`;
+    return {
+      who: 'creampup', plateMode: false, signMode: true, plateA: a, plateB: b,
+      question: 'Which sign goes between the plates?', say: 'Which sign goes between the plates?',
+      pic, options: ['>', '<'], answer: correctSign,
+      success: `<span class="eq">${a} ${correctSign} ${b}</span>`,
+      successSay: `Yes! ${a} is ${correctSign} ${b}.` };
+  }
+  return {
+    who: 'creampup', plateMode: true, signMode: false, plateA: a, plateB: b,
+    question: q, say: q,
+    pic: plates, options: ['Puggie', 'Raya'], answer: correctLabel,
+    success: `<span class="eq">${correctCount} ${correctCount === 1 ? 'cookie' : 'cookies'} vs ${otherCount}</span>`,
+    successSay: `Yes! ${correctLabel} has ${correctCount} ${correctCount === 1 ? 'cookie' : 'cookies'}, which is ${wantMore ? 'more' : 'fewer'} than ${otherCount}!` };
+}
+
+/* ---------- DreamPup: Rhyming ---------- */
+// Each card has a prompt word and three picture choices: one rhyme plus two that do not rhyme.
+// Level 2 uses longer words, blends and vowel teams.
+const RHYME_POOL_EASY = [
+  { word: 'cat',  emoji: '🐱', answer: { w: 'hat',   e: '🎩' }, others: [{ w: 'sun',   e: '☀️' }, { w: 'dog',  e: '🐶' }] },
+  { word: 'dog',  emoji: '🐶', answer: { w: 'log',   e: '🪵' }, others: [{ w: 'cat',   e: '🐱' }, { w: 'cake', e: '🎂' }] },
+  { word: 'sun',  emoji: '☀️', answer: { w: 'bun',   e: '🍞' }, others: [{ w: 'bed',   e: '🛏️' }, { w: 'tree', e: '🌳' }] },
+  { word: 'pig',  emoji: '🐷', answer: { w: 'big',   e: '🐘' }, others: [{ w: 'bus',   e: '🚌' }, { w: 'hat',  e: '🎩' }] },
+  { word: 'bed',  emoji: '🛏️', answer: { w: 'red',   e: '🔴' }, others: [{ w: 'cup',   e: '☕' }, { w: 'star', e: '⭐' }] },
+  { word: 'hen',  emoji: '🐔', answer: { w: 'pen',   e: '🖊️' }, others: [{ w: 'fox',   e: '🦊' }, { w: 'boat', e: '⛵' }] },
+  { word: 'bee',  emoji: '🐝', answer: { w: 'tree',  e: '🌳' }, others: [{ w: 'dog',   e: '🐶' }, { w: 'cake', e: '🎂' }] },
+  { word: 'box',  emoji: '📦', answer: { w: 'fox',   e: '🦊' }, others: [{ w: 'car',   e: '🚗' }, { w: 'moon', e: '🌙' }] },
+  { word: 'bug',  emoji: '🐛', answer: { w: 'hug',   e: '🤗' }, others: [{ w: 'star',  e: '⭐' }, { w: 'pig',  e: '🐷' }] },
+  { word: 'moon', emoji: '🌙', answer: { w: 'spoon', e: '🥄' }, others: [{ w: 'cat',   e: '🐱' }, { w: 'fish', e: '🐟' }] },
+  { word: 'star', emoji: '⭐', answer: { w: 'car',   e: '🚗' }, others: [{ w: 'bee',   e: '🐝' }, { w: 'sock', e: '🧦' }] },
+  { word: 'cake', emoji: '🎂', answer: { w: 'snake', e: '🐍' }, others: [{ w: 'dog',   e: '🐶' }, { w: 'bed',  e: '🛏️' }] },
+];
+const RHYME_POOL_HARD = [
+  { word: 'train', emoji: '🚆', answer: { w: 'rain',  e: '🌧️' }, others: [{ w: 'tree',  e: '🌳' }, { w: 'cat',   e: '🐱' }] },
+  { word: 'boat',  emoji: '⛵', answer: { w: 'goat',  e: '🐐' }, others: [{ w: 'book',  e: '📖' }, { w: 'cup',   e: '☕' }] },
+  { word: 'frog',  emoji: '🐸', answer: { w: 'log',   e: '🪵' }, others: [{ w: 'flag',  e: '🚩' }, { w: 'star',  e: '⭐' }] },
+  { word: 'bear',  emoji: '🐻', answer: { w: 'chair', e: '🪑' }, others: [{ w: 'ball',  e: '⚽' }, { w: 'fish',  e: '🐟' }] },
+  { word: 'mouse', emoji: '🐭', answer: { w: 'house', e: '🏠' }, others: [{ w: 'cheese', e: '🧀' }, { w: 'cat',  e: '🐱' }] },
+  { word: 'light', emoji: '💡', answer: { w: 'kite',  e: '🪁' }, others: [{ w: 'lion',  e: '🦁' }, { w: 'moon',  e: '🌙' }] },
+  { word: 'king',  emoji: '👑', answer: { w: 'ring',  e: '💍' }, others: [{ w: 'star',  e: '⭐' }, { w: 'cake',  e: '🎂' }] },
+  { word: 'night', emoji: '🌙', answer: { w: 'light', e: '💡' }, others: [{ w: 'sun',   e: '☀️' }, { w: 'dog',   e: '🐶' }] },
+  { word: 'snow',  emoji: '❄️', answer: { w: 'bow',   e: '🎀' }, others: [{ w: 'rain',  e: '🌧️' }, { w: 'ball',  e: '⚽' }] },
+  { word: 'goat',  emoji: '🐐', answer: { w: 'boat',  e: '⛵' }, others: [{ w: 'car',   e: '🚗' }, { w: 'cake',  e: '🎂' }] },
+  { word: 'snake', emoji: '🐍', answer: { w: 'cake',  e: '🎂' }, others: [{ w: 'frog',  e: '🐸' }, { w: 'moon',  e: '🌙' }] },
+  { word: 'chair', emoji: '🪑', answer: { w: 'bear',  e: '🐻' }, others: [{ w: 'bed',   e: '🛏️' }, { w: 'cup',   e: '☕' }] },
+];
+const rhymeQuestion = r => `Which word rhymes with ${r.word}?`;
+const rhymeSuccess = r => `Yes! ${r.word[0].toUpperCase() + r.word.slice(1)} and ${r.answer.w} rhyme!`;
+function dreampupPuzzle() {
+  const card = freshPick('dreampup', state.level === 1 ? RHYME_POOL_EASY : RHYME_POOL_HARD);
+  const choices = shuffle([card.answer, ...card.others]);
+  const q = rhymeQuestion(card);
+  return {
+    who: 'dreampup', rhymeMode: true,
+    question: q, say: q,
+    pic: `<div class="rhyme-prompt"><span class="rhyme-pic">${card.emoji}</span><span class="rhyme-word">${card.word}</span></div>`,
+    options: choices.map(c => c.w), optPics: choices.map(c => c.e), answer: card.answer.w,
+    optClass: 'rhyme',
+    success: `<span class="eq">${card.word} + ${card.answer.w} 🎵</span>`,
+    successSay: rhymeSuccess(card),
+  };
+}
 const SOCIAL = [
   { emoji: '🧸', text: 'Two friends are fighting over one toy. What do you do?', choices: [
     { t: 'Ask them to take turns.', ok: true, fb: 'Yes! Taking turns is fair and kind.' },
@@ -1766,6 +2566,8 @@ const STORY = {
   familyIn: { who: 'story', text: 'Your family comes in too! 👨‍👩‍👧' },
   houseHello: { who: 'story', text: 'Raya is in the dollhouse. Lots of friends live here!' },
   toGarden: { who: 'story', text: 'Back to the garden! 🌼' },
+  toDoghouse: { who: 'story', text: "Raya goes into Doozie's Doghouse! 🐶" },
+  toDoghouseHello: { who: 'story', text: "Raya is in the doghouse. Doozie and her puppy friends live here!" },
   swim: { who: 'story', text: 'Splash! Raya can swim in the pool. 🏊' },
   paintHello: { who: 'catrat', text: 'Welcome to the easel! Draw anything you like.' },
   paintDone: { who: 'catrat', text: 'What a beautiful painting! ⭐' },
@@ -1773,6 +2575,11 @@ const STORY = {
   bakeStir: { who: 'cakey', text: 'Stir, stir, stir!' },
   bakeDecorate: { who: 'cakey', text: 'Now decorate the cake!' },
   bakeDone: { who: 'cakey', text: 'Your cake looks yummy! ⭐' },
+  cupcakeHello: { who: 'creampup', text: 'Let us bake cupcakes! Follow the recipe card and tap the ingredients in order.' },
+  cupcakeStir: { who: 'creampup', text: 'Now stir, stir, stir!' },
+  cupcakeBake: { who: 'creampup', text: 'Time to bake! Tap the oven and watch them rise.' },
+  cupcakeFrost: { who: 'creampup', text: 'Now pick a frosting color and decorate your cupcake!' },
+  cupcakeDone: { who: 'creampup', text: 'Yum! Your cupcake looks delicious! ⭐' },
   dance: { who: 'story', text: 'Dance party! Everybody dance! 🎉' },
   danceStop: { who: 'story', text: 'What a fun dance!' },
   party1: [
@@ -1784,6 +2591,18 @@ const STORY = {
     { who: 'cakey', text: 'Thank you, Raya. You are so kind!' },
     { who: 'raya', text: 'I love the dollhouse!' },
     { who: 'story', text: 'Talk to your friends any time for more puzzles. ⭐' },
+  ],
+  pawty1: [
+    { who: 'story', text: 'Raya helped everyone in the doghouse!' },
+    { who: 'doozie', text: "Let's have a puppy pawty!" },
+    { who: 'puggie', text: 'Pawty! Pawty! Snort!' },
+  ],
+  pawty2: [
+    { who: 'creampup', text: 'Thank you, Raya. You are so kind!' },
+    { who: 'boxpup', text: 'You know your shapes and cookies!' },
+    { who: 'dreampup', text: 'Yay! You are a super rhymer, Raya!' },
+    { who: 'raya', text: 'I love the doghouse!' },
+    { who: 'story', text: 'Talk to your puppy friends any time for more puzzles. ⭐' },
   ],
 };
 function signLines(s) {
@@ -1854,6 +2673,36 @@ const TALK = {
     thanks: ['You did it!', 'What a good listener!', 'Hooray! You know your numbers!'],
     make: pillowCatPuzzle,
   },
+  doozie: {
+    hello: [{ who: 'doozie', text: "Hi Raya! Welcome to my doghouse!" }, { who: 'doozie', text: "My puppy friends and I love to play and learn." }, { who: 'raya', text: "I'm excited to play!" }],
+    again: ['Want to play with my puppy friends?', "Let's visit BoxPup and CreamPup!", 'DreamPup has a rhyming game!', "What shall we do next?"],
+    thanks: ['Thank you for playing, Raya!', 'You are such a good friend!', 'Hooray! We had fun!'],
+    friend: true,
+  },
+  puggie: {
+    hello: [{ who: 'puggie', text: 'Snort! Hi Raya! I am Puggie Paws.' }, { who: 'puggie', text: 'I love cookies and I love playing with you!' }, { who: 'raya', text: 'Hi Puggie!' }],
+    again: ['Snort snort! Let us play again!', 'Can we count cookies together?', 'One more game, Raya?'],
+    thanks: ['Thank you, Raya! Snort!', 'You are the best!', 'Hooray!'],
+    friend: true,
+  },
+  creampup: {
+    hello: [{ who: 'creampup', text: 'Hello Raya! I am CreamPup. I make yummy treats!' }, { who: 'creampup', text: 'Puggie and I have cookie plates. Can you tell who has more?' }, { who: 'raya', text: 'Yes, CreamPup!' }],
+    again: ['Here are more cookies!', 'Let us count cookies again!', 'One more plate?'],
+    thanks: ['Thank you for counting with me!', 'You are great at more and less!', 'Hooray! Yummy cookies!'],
+    make: creampupPuzzle,
+  },
+  boxpup: {
+    hello: [{ who: 'boxpup', text: 'Hi Raya! I am BoxPup. I love boxes and shapes!' }, { who: 'boxpup', text: 'Can you tell me how many sides this shape has?' }, { who: 'raya', text: 'I can count sides!' }],
+    again: ['Here is another shape!', 'Let us count sides again!', 'One more shape?'],
+    thanks: ['Thank you for counting sides!', 'You know your shapes!', 'Hooray! Box of shapes!'],
+    make: boxpupPuzzle,
+  },
+  dreampup: {
+    hello: [{ who: 'dreampup', text: 'Hi Raya! I am DreamPup, the boss of bedtime!' }, { who: 'dreampup', text: 'I love cozy stories and words that rhyme. Let us play a rhyming game!' }, { who: 'raya', text: 'I love rhyming!' }],
+    again: ['Fluff, fluff! Let us rhyme again!', 'Want to find another rhyming word?', 'One more sleepy rhyme, Raya?'],
+    thanks: ['Yay! You are a super rhymer, Raya!', 'Fluff! Those words sound the same at the end!', 'Thank you for rhyming with me!'],
+    make: dreampupPuzzle,
+  },
 };
 
 let puzzle = null;
@@ -1874,6 +2723,11 @@ function showPuzzle(p, npc) {
       const txt = document.createElement('span'); txt.className = 'opt-text'; txt.textContent = String(o);
       b.append(num, txt);
       b.setAttribute('aria-label', `Choice ${i + 1}: ${o}`);
+    } else if (p.optPics) {
+      const pic = document.createElement('span'); pic.className = 'opt-pic'; pic.textContent = p.optPics[i];
+      const txt = document.createElement('span'); txt.className = 'opt-word'; txt.textContent = String(o);
+      b.append(pic, txt);
+      b.setAttribute('aria-label', String(o));
     } else b.textContent = String(o);
     b.addEventListener('mousedown', e => e.preventDefault());
     b.addEventListener('click', ev => { ev.stopPropagation(); if (!p.locked) { p.sel = i; choose(i); } });
@@ -1883,6 +2737,18 @@ function showPuzzle(p, npc) {
   el.puzzle.classList.remove('hidden');
   updateSel();
   speakPuzzle(p);
+  // Plate taps: tapping a plate chooses that side (no reading needed)
+  if (p.plateMode) {
+    [...el.pzPic.querySelectorAll('.plate')].forEach(el => {
+      el.addEventListener('click', ev => { ev.stopPropagation(); if (!p.locked) { p.sel = Number(el.dataset.idx); choose(Number(el.dataset.idx)); } });
+    });
+  }
+  // Sign taps: tapping > or < chooses that sign
+  if (p.signMode) {
+    [...el.pzPic.querySelectorAll('.sign-opt')].forEach(el => {
+      el.addEventListener('click', ev => { ev.stopPropagation(); if (!p.locked) { const s = el.dataset.sign; p.sel = p.options.indexOf(s); choose(p.sel); } });
+    });
+  }
 }
 function updateSel() {
   [...el.pzOpts.children].forEach((b, i) => b.classList.toggle('sel', i === puzzle.sel && !puzzle.locked));
@@ -1898,7 +2764,7 @@ function moveSel(d) {
 }
 function choose(i) {
   const p = puzzle;
-  if (!p || p.locked || p.tried.has(i)) return;
+  if (!p || p.locked || i < 0 || !p.options[i] || p.tried.has(i)) return;
   const btns = el.pzOpts.children;
   if (p.options[i] === p.answer) {
     p.locked = true;
@@ -1907,12 +2773,28 @@ function choose(i) {
     chime();
     state.stars++; save();
     p.npc.helped = true; updateHud();
+    // Highlight the tapped plate or sign too
+    if (p.plateMode) {
+      [...el.pzPic.querySelectorAll('.plate')].forEach((el, idx) => {
+        if (idx === i) el.classList.add('right');
+      });
+    }
+    if (p.signMode) {
+      [...el.pzPic.querySelectorAll('.sign-opt')].forEach(el => {
+        if (el.dataset.sign === p.options[i]) el.classList.add('right');
+      });
+    }
     el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap anywhere' : 'Press Space'} to go on</div>`;
     speak(p.successSay, p.who);
   } else {
     p.tried.add(i);
     btns[i].classList.add('tried');
     softNo();
+    if (p.shapeMode) {
+      [...el.pzPic.querySelectorAll('.corner-dot')].forEach((d, idx) => {
+        setTimeout(() => { d.classList.add('lit'); }, idx * 150);
+      });
+    }
     const m = (p.wrong && p.wrong[p.options[i]]) || pick(TRY_AGAIN);
     el.pzMsg.textContent = m; speak(m, p.who);
     moveSel(1);
@@ -1930,6 +2812,14 @@ function speakPuzzle(p) {
   if (!p) return;
   if (p.sayParts) speakParts(p.sayParts, p.who);
   else speak(p.say, p.who);
+  // Shape mode: light up corner dots one by one while counting (visual only)
+  if (p.shapeMode) {
+    const dots = [...el.pzPic.querySelectorAll('.corner-dot')];
+    dots.forEach((d, idx) => {
+      d.classList.remove('lit');
+      setTimeout(() => { d.classList.add('lit'); }, idx * 180);
+    });
+  }
 }
 /* ---------- Painting mini-game ---------- */
 const PAINT_COLORS = ['#e05d5d', '#f4a98a', '#f6d48b', '#a8d5a2', '#8fb4dc', '#b39ae0', '#f5a8c8', '#6b5446', '#2d2420'];
@@ -2105,15 +2995,220 @@ el.bakeCake.addEventListener('pointerdown', ev => {
   if (bake.deco >= 6) el.bakeMsg.textContent = 'Your cake is ready! Tap Done.';
 });
 
+/* ---------- Doghouse cupcake mini-game: recipe, stir, oven, frost and decorate ---------- */
+const CUPCAKE_INGREDIENTS = [
+  { id: 'flour', label: 'Flour', emoji: '🌾' },
+  { id: 'sugar', label: 'Sugar', emoji: '🍬' },
+  { id: 'egg', label: 'Egg', emoji: '🥚' },
+  { id: 'milk', label: 'Milk', emoji: '🥛' },
+];
+const CUPCAKE_FROSTS = [
+  { id: 'strawberry', label: 'Strawberry', color: '#f7a8c4', emoji: '🍓' },
+  { id: 'vanilla', label: 'Vanilla', color: '#f8e7c2', emoji: '🍦' },
+  { id: 'chocolate', label: 'Chocolate', color: '#b97a5c', emoji: '🍫' },
+  { id: 'mint', label: 'Mint', color: '#a8e0c8', emoji: '🌿' },
+  { id: 'blueberry', label: 'Blueberry', color: '#b9c9f5', emoji: '🫐' },
+];
+const CUPCAKE_TOPS = [
+  { id: 'cherry', label: 'Cherry', emoji: '🍒' },
+  { id: 'strawberry', label: 'Strawberry', emoji: '🍓' },
+  { id: 'star', label: 'Star', emoji: '⭐' },
+  { id: 'heart', label: 'Heart', emoji: '💗' },
+  { id: 'candy', label: 'Candy', emoji: '🍬' },
+  { id: 'choc', label: 'Chocolate', emoji: '🍫' },
+];
+const cupcake = { open: false, step: 0, next: 0, order: [], stir: 0, bake: 0, frost: null, top: 'cherry', deco: 0 };
+const cupcakeIngredient = id => CUPCAKE_INGREDIENTS.find(x => x.id === id);
+const cupcakeFrost = id => CUPCAKE_FROSTS.find(x => x.id === id);
+const cupcakeTop = id => CUPCAKE_TOPS.find(x => x.id === id);
+const CUPCAKE_STIR = 6, CUPCAKE_BAKE = 3, CUPCAKE_MIN_TOPS = 2;
+function openCupcake() {
+  cupcake.open = true; cupcake.step = 0; cupcake.next = 0; cupcake.stir = 0; cupcake.bake = 0;
+  cupcake.frost = null; cupcake.top = CUPCAKE_TOPS[0].id; cupcake.deco = 0;
+  cupcake.order = shuffle(CUPCAKE_INGREDIENTS.map(x => x.id));
+  el.cupcake.classList.remove('hidden');
+  el.cupcakeArt.classList.remove('frosted');
+  el.cupcakeArt.style.removeProperty('--frost');
+  el.cupcakeArt.querySelectorAll('.cupcake-deco').forEach(d => d.remove());
+  dirStack.length = 0;
+  renderCupcake();
+  speak(STORY.cupcakeHello.text, STORY.cupcakeHello.who);
+}
+function closeCupcake() { cupcake.open = false; el.cupcake.classList.add('hidden'); }
+function updateCupcakeHint() {
+  const ready = cupcake.step === 3 && !!cupcake.frost && cupcake.deco >= CUPCAKE_MIN_TOPS;
+  el.cupcakeDone.classList.toggle('ready', ready);
+  if (cupcake.step !== 3) return;
+  if (!cupcake.frost) el.cupcakeMsg.textContent = 'Choose a frosting color first!';
+  else if (cupcake.deco < CUPCAKE_MIN_TOPS) el.cupcakeMsg.textContent = `Tap the cupcake to add toppings (${cupcake.deco}/${CUPCAKE_MIN_TOPS}).`;
+  else el.cupcakeMsg.textContent = 'So pretty! Tap Done when your cupcake is ready. ⭐';
+}
+function renderCupcake() {
+  el.cupcakeSteps.innerHTML = '';
+  el.cupcakeIngredients.classList.add('hidden');
+  el.cupcakeBowl.classList.add('hidden');
+  el.cupcakeOven.classList.add('hidden');
+  el.cupcakeStage.classList.add('hidden');
+  el.cupcakeDone.classList.remove('ready');
+  if (cupcake.step === 0) {
+    cupcake.order.forEach((id, i) => {
+      const ing = cupcakeIngredient(id);
+      if (i) el.cupcakeSteps.appendChild(Object.assign(document.createElement('span'), { className: 'bake-chip-arrow', textContent: '→' }));
+      const s = document.createElement('span');
+      s.className = 'bake-chip' + (i < cupcake.next ? ' done' : i === cupcake.next ? ' on' : '');
+      s.title = ing.label;
+      s.innerHTML = `<span>${ing.emoji}</span><span class="chip-lab">${ing.label}</span>`;
+      el.cupcakeSteps.appendChild(s);
+    });
+    el.cupcakeIngredients.classList.remove('hidden');
+    el.cupcakeIngredients.innerHTML = '';
+    shuffle(CUPCAKE_INGREDIENTS.slice()).forEach(ing => {
+      const b = document.createElement('button');
+      b.className = 'bake-ing cupcake-ing'; b.title = ing.label; b.setAttribute('aria-label', ing.label);
+      b.innerHTML = `<span>${ing.emoji}</span><span class="ing-lab">${ing.label}</span>`;
+      b.addEventListener('click', () => {
+        if (!cupcake.open || cupcake.step !== 0) return;
+        if (ing.id === cupcake.order[cupcake.next]) {
+          cupcake.next++; pop();
+          if (cupcake.next >= cupcake.order.length) {
+            cupcake.step = 1; chime();
+            speak(STORY.cupcakeStir.text, STORY.cupcakeStir.who);
+          }
+          renderCupcake();
+        } else {
+          b.classList.add('bad'); softNo();
+          el.cupcakeMsg.textContent = 'Oops! Tap the next ingredient in the recipe.';
+          setTimeout(() => b.classList.remove('bad'), 320);
+        }
+      });
+      el.cupcakeIngredients.appendChild(b);
+    });
+    el.cupcakeMsg.textContent = 'Tap the ingredients in recipe order.';
+  } else if (cupcake.step === 1) {
+    el.cupcakeSteps.textContent = 'Stir, stir, stir!';
+    el.cupcakeBowl.classList.remove('hidden');
+    el.cupcakeBowl.classList.remove('stirring');
+    el.cupcakeBowl.innerHTML = '🥣<span class="spoon">🥄</span> ' + '·'.repeat(Math.max(0, CUPCAKE_STIR - cupcake.stir));
+    el.cupcakeMsg.textContent = `Tap the bowl to stir (${cupcake.stir}/${CUPCAKE_STIR}).`;
+  } else if (cupcake.step === 2) {
+    el.cupcakeSteps.textContent = 'Bake, bake, bake!';
+    el.cupcakeOven.classList.remove('hidden');
+    el.cupcakeOven.className = 'cupcake-oven' + (cupcake.bake >= 1 ? ' warm-' + Math.min(2, cupcake.bake) : '') + (cupcake.bake >= CUPCAKE_BAKE ? ' baked' : '');
+    el.cupcakeOven.innerHTML = `<div class="oven-window"><div class="oven-tray">🧁 🧁 🧁</div></div>
+      <div class="oven-row"><span class="oven-dot"></span><span class="oven-dot"></span><span class="oven-dot"></span></div>`;
+    el.cupcakeMsg.textContent = `Tap the oven to bake (${cupcake.bake}/${CUPCAKE_BAKE}).`;
+  } else {
+    el.cupcakeSteps.textContent = 'Frost and decorate!';
+    el.cupcakeStage.classList.remove('hidden');
+    el.cupcakeFrosts.innerHTML = '';
+    CUPCAKE_FROSTS.forEach(f => {
+      const b = document.createElement('button');
+      b.className = 'frost-btn' + (cupcake.frost === f.id ? ' on' : '');
+      b.title = f.label; b.setAttribute('aria-label', f.label + ' frosting');
+      b.innerHTML = `<span class="dot" style="background:${f.color}"></span><span>${f.emoji} ${f.label}</span>`;
+      b.addEventListener('click', () => {
+        if (!cupcake.open || cupcake.step !== 3) return;
+        cupcake.frost = f.id;
+        el.cupcakeArt.style.setProperty('--frost', f.color);
+        el.cupcakeArt.classList.add('frosted');
+        pop(); renderCupcake();
+      });
+      el.cupcakeFrosts.appendChild(b);
+    });
+    el.cupcakeTops.innerHTML = '';
+    CUPCAKE_TOPS.forEach(t => {
+      const b = document.createElement('button');
+      b.className = 'top-btn' + (cupcake.top === t.id ? ' on' : '');
+      b.title = t.label; b.setAttribute('aria-label', t.label + ' topping');
+      b.textContent = t.emoji;
+      b.addEventListener('click', () => {
+        if (!cupcake.open || cupcake.step !== 3) return;
+        cupcake.top = t.id; pop(); renderCupcake();
+      });
+      el.cupcakeTops.appendChild(b);
+    });
+    el.cupcakeArt.classList.toggle('frosted', !!cupcake.frost);
+    const f = cupcake.frost && cupcakeFrost(cupcake.frost);
+    if (f) el.cupcakeArt.style.setProperty('--frost', f.color);
+    updateCupcakeHint();
+  }
+}
+function finishCupcake() {
+  if (!cupcake.open) return;
+  if (cupcake.step !== 3) { closeCupcake(); return; }
+  if (!cupcake.frost || cupcake.deco < CUPCAKE_MIN_TOPS) {
+    softNo();
+    if (!cupcake.frost) el.cupcakeMsg.textContent = 'Pick a frosting color first!';
+    else {
+      const left = CUPCAKE_MIN_TOPS - cupcake.deco;
+      el.cupcakeMsg.textContent = `Add ${left} more topping${left > 1 ? 's' : ''}!`;
+    }
+    return;
+  }
+  const made = { frost: cupcake.frost, deco: cupcake.deco };
+  closeCupcake();
+  state.cupcake = made; save();
+  if (!cupcakedToday) { cupcakedToday = true; state.stars++; chime(); }
+  updateHud();
+  showDialog([STORY.cupcakeDone], () => { if (!state.celebrated && npcs.every(n => n.helped)) celebrate(); });
+}
+el.cupcakeBowl.addEventListener('click', () => {
+  if (!cupcake.open || cupcake.step !== 1) return;
+  cupcake.stir++; tone(330 + cupcake.stir * 38, 0, .13, .04);
+  if (cupcake.stir >= CUPCAKE_STIR) {
+    cupcake.step = 2; chime();
+    speak(STORY.cupcakeBake.text, STORY.cupcakeBake.who);
+  }
+  renderCupcake();
+  if (cupcake.step === 1) {
+    el.cupcakeBowl.classList.remove('stirring'); void el.cupcakeBowl.offsetWidth; el.cupcakeBowl.classList.add('stirring');
+  }
+});
+el.cupcakeOven.addEventListener('click', () => {
+  if (!cupcake.open || cupcake.step !== 2) return;
+  cupcake.bake++; tone(240 + cupcake.bake * 50, 0, .16, .045);
+  if (cupcake.bake >= CUPCAKE_BAKE) {
+    cupcake.step = 3; chime();
+    speak(STORY.cupcakeFrost.text, STORY.cupcakeFrost.who);
+  }
+  renderCupcake();
+});
+el.cupcakeArt.addEventListener('pointerdown', ev => {
+  if (!cupcake.open || cupcake.step !== 3) return;
+  ev.preventDefault();
+  if (!cupcake.frost) {
+    softNo(); el.cupcakeMsg.textContent = 'Pick a frosting color first!'; return;
+  }
+  if (cupcake.deco >= 30) return;
+  const r = el.cupcakeArt.getBoundingClientRect();
+  const x = Math.max(12, Math.min(88, ((ev.clientX - r.left) / r.width) * 100));
+  const y = Math.max(10, Math.min(82, ((ev.clientY - r.top) / r.height) * 100));
+  const d = document.createElement('span');
+  d.className = 'cupcake-deco';
+  d.textContent = (cupcakeTop(cupcake.top) || CUPCAKE_TOPS[0]).emoji;
+  d.style.left = x + '%'; d.style.top = y + '%';
+  el.cupcakeArt.appendChild(d); cupcake.deco++; pop();
+  updateCupcakeHint();
+});
+
 el.paintDone.addEventListener('click', finishPaint);
 el.bakeDone.addEventListener('click', finishBake);
+el.cupcakeDone.addEventListener('click', finishCupcake);
 
 function talkTo(npc) {
   faceEachOther(npc);
   const T = TALK[npc.id];
   const lines = npc.met ? [{ who: npc.id, text: pick(T.again) }] : T.hello;
   npc.met = true;
-  showDialog(lines, () => { if (T.open) T.open(npc); else showPuzzle(T.make(), npc); });
+  showDialog(lines, () => {
+    if (T.open) T.open(npc);
+    else if (T.make) showPuzzle(T.make(), npc);
+    else {
+      // friend NPCs (doozie, puggie) just chat — no puzzle; mark as done for the Pawty
+      npc.helped = true; updateHud();
+      if (!state.celebrated && npcs.every(n => n.helped)) celebrate();
+    }
+  });
 }
 function readSign(s) {
   faceEachOther(s);
@@ -2126,7 +3221,7 @@ function setWorld(name) {
   curMap = w.map; curSolid = w.solid; npcs = w.npcs; signs = w.signs;
   buildBackground();
   Object.assign(player, { x: w.start[0], y: w.start[1], dir: name === 'house' ? 'right' : 'down', moving: false, hop: 0, swim: false });
-  followersActive = name === 'house';
+  followersActive = name === 'house' || name === 'doghouse';
   swimHinted = false;
   if (followersActive) resetFollowers(); else trail.length = 0;
   const t = $('title'); if (t) t.textContent = w.title;
@@ -2135,9 +3230,10 @@ function setWorld(name) {
 function useDoor(d) {
   faceEachOther(d);
   whoosh();
-  const line = d.to === 'house' ? STORY.toHouse : STORY.toGarden;
+  const line = d.to === 'house' ? STORY.toHouse : d.to === 'doghouse' ? STORY.toDoghouse : STORY.toGarden;
   showDialog([line], () => startFade(() => setWorld(d.to), () => {
     if (d.to === 'house' && !houseNpcs.some(n => n.met)) showDialog([STORY.familyIn, STORY.houseHello]);
+    if (d.to === 'doghouse' && !doghouseNpcs.some(n => n.met)) showDialog([STORY.toDoghouseHello]);
   }));
 }
 
@@ -2146,15 +3242,18 @@ let fade = null, hearts = [];
 function startFade(mid, end) { fade = { t: 0, dur: 1.8, mid, end, midDone: false }; }
 function celebrate() {
   const house = worldName === 'house';
-  showDialog(house ? STORY.party1 : STORY.picnic1, () => startFade(() => {
+  const doghouse = worldName === 'doghouse';
+  showDialog(doghouse ? STORY.pawty1 : house ? STORY.party1 : STORY.picnic1, () => startFade(() => {
     state.celebrated = true;
     npcs.forEach(n => { n.x = n.picnic[0]; n.y = n.picnic[1]; n.dir = n.picnicDir; });
-    if (house) { player.x = 9; player.y = 11; player.dir = 'up'; } else { player.x = 8; player.y = 10; player.dir = 'right'; }
+    if (house) { player.x = 9; player.y = 11; player.dir = 'up'; }
+    else if (doghouse) { player.x = 10; player.y = 11; player.dir = 'up'; }
+    else { player.x = 8; player.y = 10; player.dir = 'right'; }
     player.moving = false;
   }, () => {
     npcs.concat([player]).forEach(e => { for (let k = 0; k < 3; k++) hearts.push({ x: e.x * TILE + 10 + Math.random() * 12, y: e.y * TILE - 8 - k * 9, life: 0, max: 3 + Math.random() }); });
     chime();
-    showDialog(house ? STORY.party2 : STORY.picnic2);
+    showDialog(doghouse ? STORY.pawty2 : house ? STORY.party2 : STORY.picnic2);
   }));
 }
 
@@ -2256,10 +3355,11 @@ noFocus(el.btnStart, startGame);
 
 function newDay() {
   hearts = []; fade = null; tapMarker = null;
-  paintedToday = false; bakedToday = false; swimHinted = false;
-  closePaint(); closeBake(); closeLooks();
+  paintedToday = false; bakedToday = false; cupcakedToday = false; swimHinted = false;
+  state.cupcake = null; save();
+  closePaint(); closeBake(); closeCupcake(); closeLooks();
   Object.values(WORLDS).forEach(w => { w.celebrated = false; });
-  gardenNpcs.concat(houseNpcs).forEach(n => { n.helped = false; n.met = false; n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; });
+  gardenNpcs.concat(houseNpcs, doghouseNpcs).forEach(n => { n.helped = false; n.met = false; n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; });
   setWorld('garden');
   puzzle = null; el.puzzle.classList.add('hidden');
   dialog = null; el.dialog.classList.add('hidden');
@@ -2351,12 +3451,13 @@ function keyDir(e) {
   return null;
 }
 const isAction = e => e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad0' || e.code === 'Numpad5' || e.code === 'NumpadEnter';
-const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open;
+const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open || cupcake.open;
 
 function pressAction() {
   if (lk.open) { closeLooks(); return; }
   if (paint.open) { finishPaint(); return; }
   if (bake.open) { finishBake(); return; }
+  if (cupcake.open) { finishCupcake(); return; }
   if (!started) { startGame(); return; }
   if (puzzle) { if (puzzle.locked) finishPuzzle(); else choose(puzzle.sel); return; }
   if (dialog) { advanceDialog(); return; }
@@ -2368,6 +3469,7 @@ function useEntity(e) {
   else if (e.kind === 'door') useDoor(e);
   else if (e.kind === 'paint') openPaint();
   else if (e.kind === 'bake') openBake();
+  else if (e.kind === 'cupcake') openCupcake();
   else readSign(e);
 }
 function interact() {
@@ -2380,6 +3482,7 @@ window.addEventListener('keydown', e => {
   if (lk.open) { if (e.key === 'Escape' || (isAction(e) && !e.repeat)) { e.preventDefault(); closeLooks(); } return; }
   if (paint.open) { if (e.key === 'Escape') { e.preventDefault(); closePaint(); } return; }
   if (bake.open) { if (e.key === 'Escape') { e.preventDefault(); closeBake(); } return; }
+  if (cupcake.open) { if (e.key === 'Escape') { e.preventDefault(); closeCupcake(); } return; }
   if (d || isAction(e)) e.preventDefault();
   if (puzzle && !puzzle.locked) {
     if (d === 'left' || d === 'up') { moveSel(-1); return; }
@@ -2622,9 +3725,10 @@ function draw() {
   g = ctx;
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   ctx.drawImage(bg, 0, 0, W, H);
+  if (worldName === 'doghouse' && state.cupcake) drawServedCupcake();
   const inHouse = worldName === 'house';
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (curMap[y][x] === 'W') drawWater(x, y, T);
-  if (state.celebrated) { if (inHouse) drawParty(); else drawBlanket(); }
+  if (state.celebrated) { if (inHouse) drawParty(); else if (worldName === 'doghouse') drawPawty(); else drawBlanket(); }
   if (!inHouse) {
     drawDuck((14.5 + 1.2 * Math.sin(T * 0.25)) * TILE, 10.55 * TILE, Math.cos(T * 0.25) < 0, T);
     drawDuck((14.6 + 0.9 * Math.sin(T * 0.19 + 2)) * TILE, 9.6 * TILE, Math.cos(T * 0.19 + 2) < 0, T + 1);
@@ -2744,7 +3848,7 @@ function fixedLines() {
   const out = [];
   const add = l => out.push([l.who, l.say || l.text]);
   Object.values(STORY).forEach(v => (Array.isArray(v) ? v : [v]).forEach(add));
-  gardenSigns.concat(houseSigns).filter(sg => sg.kind !== 'door' && sg.word).forEach(sg => signLines(sg).forEach(add));
+  gardenSigns.concat(houseSigns, doghouseSigns).filter(sg => sg.kind !== 'door' && sg.word).forEach(sg => signLines(sg).forEach(add));
   for (const id in TALK) {
     TALK[id].hello.forEach(add);
     TALK[id].again.concat(TALK[id].thanks, TRY_AGAIN).forEach(t => out.push([id, t]));
@@ -2755,17 +3859,24 @@ function fixedLines() {
   });
   out.push(['pillowcat', NUM_ASK], ['pillowcat', 'Yes!']);
   for (let v = 11; v <= 50; v++) out.push(['pillowcat', capWord(v)]);
+  RHYME_POOL_EASY.concat(RHYME_POOL_HARD).forEach(r => {
+    out.push(['dreampup', rhymeQuestion(r)]);
+    out.push(['dreampup', rhymeSuccess(r)]);
+  });
   return out;
 }
 window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitSay, CLIPS, lk, WORLDS, setWorld,
   get npcs() { return npcs; }, get signs() { return signs; }, get curMap() { return curMap; }, get curSolid() { return curSolid; },
   get worldName() { return worldName; }, get dialog() { return dialog; }, get puzzle() { return puzzle; }, get fade() { return fade; }, pressAction,
   get followers() { return followers; }, get paint() { return paint; }, get bake() { return bake; },
+  get cupcake() { return cupcake; }, get cupcakedToday() { return cupcakedToday; },
+  CUPCAKE_INGREDIENTS, CUPCAKE_FROSTS, CUPCAKE_TOPS,
   get dance() { return dance; }, toggleDance, tapWalkTo, get tapPath() { return tapPath; }, get tapPending() { return tapPending; }, fitGame, enableTouch,
   get isTouch() { return isTouch; }, get tapMarker() { return tapMarker; },
   get audio() { return { ctx: !!actx, state: actx && actx.state, step: musicStep, t: musicT }; },
-  openPaint, closePaint, openBake, closeBake, kittyFairyPuzzle, pillowCatPuzzle,
-  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, gabbyPuzzle, catratPuzzle, pandyPuzzle, mercatPuzzle, cakeyPuzzle, kittyFairyPuzzle, pillowCatPuzzle } };
+  openPaint, closePaint, openBake, closeBake, openCupcake, closeCupcake, finishCupcake, kittyFairyPuzzle, pillowCatPuzzle,
+  RHYME_POOL_EASY, RHYME_POOL_HARD, rhymeQuestion, rhymeSuccess,
+  makers: { mamaPuzzle, babaPuzzle, joylinaPuzzle, gabbyPuzzle, catratPuzzle, pandyPuzzle, mercatPuzzle, cakeyPuzzle, kittyFairyPuzzle, pillowCatPuzzle, boxpupPuzzle, creampupPuzzle, dreampupPuzzle } };
 })();
 </script>
 </body>

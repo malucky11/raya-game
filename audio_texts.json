@@ -445,6 +445,219 @@
   "text": "You are so good at adding!",
   "voice": "baba"
  },
+ "boxpup-001": {
+  "text": "Hi Raya! I am BoxPup. I love boxes and shapes!",
+  "tts": "Hi <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! I am BoxPup. I love boxes and shapes!",
+  "voice": "boxpup"
+ },
+ "boxpup-002": {
+  "text": "Can you tell me how many sides this shape has?",
+  "voice": "boxpup"
+ },
+ "boxpup-003": {
+  "text": "I can count sides!",
+  "voice": "boxpup"
+ },
+ "boxpup-004": {
+  "text": "Here is another shape!",
+  "voice": "boxpup"
+ },
+ "boxpup-005": {
+  "text": "Let us count sides again!",
+  "voice": "boxpup"
+ },
+ "boxpup-006": {
+  "text": "One more shape?",
+  "voice": "boxpup"
+ },
+ "boxpup-007": {
+  "text": "Thank you for counting sides!",
+  "voice": "boxpup"
+ },
+ "boxpup-008": {
+  "text": "You know your shapes!",
+  "voice": "boxpup"
+ },
+ "boxpup-009": {
+  "text": "Hooray! Box of shapes!",
+  "voice": "boxpup"
+ },
+ "boxpup-010": {
+  "text": "How many sides does this shape have?",
+  "voice": "boxpup"
+ },
+ "boxpup-011": {
+  "text": "Can you count the sides?",
+  "voice": "boxpup"
+ },
+ "boxpup-012": {
+  "text": "Let me count the corners together.",
+  "voice": "boxpup"
+ },
+ "boxpup-013": {
+  "text": "Good try!",
+  "voice": "boxpup"
+ },
+ "boxpup-014": {
+  "text": "Try again!",
+  "voice": "boxpup"
+ },
+ "boxpup-015": {
+  "text": "Pick another one.",
+  "voice": "boxpup"
+ },
+ "boxpup-016": {
+  "text": "BoxPup loves shapes!",
+  "voice": "boxpup"
+ },
+ "boxpup-017": {
+  "text": "Triangles are my favorite.",
+  "voice": "boxpup"
+ },
+ "boxpup-018": {
+  "text": "I can stack my boxes high.",
+  "voice": "boxpup"
+ },
+ "boxpup-019": {
+  "text": "Square shapes are sturdy.",
+  "voice": "boxpup"
+ },
+ "boxpup-020": {
+  "text": "Count with me: one, two!",
+  "voice": "boxpup"
+ },
+ "boxpup-021": {
+  "text": "Round and round we go!",
+  "voice": "boxpup"
+ },
+ "boxpup-022": {
+  "text": "What shape is this?",
+  "voice": "boxpup"
+ },
+ "boxpup-023": {
+  "text": "I love my box home.",
+  "voice": "boxpup"
+ },
+ "boxpup-024": {
+  "text": "Shapes make everything fun.",
+  "voice": "boxpup"
+ },
+ "boxpup-025": {
+  "text": "Can you guess the shape?",
+  "voice": "boxpup"
+ },
+ "boxpup-026": {
+  "text": "BoxPup is happy!",
+  "voice": "boxpup"
+ },
+ "boxpup-027": {
+  "text": "Boxes are the best.",
+  "voice": "boxpup"
+ },
+ "boxpup-028": {
+  "text": "How many sides does a triangle have?",
+  "voice": "boxpup"
+ },
+ "boxpup-029": {
+  "text": "How many sides does a square have?",
+  "voice": "boxpup"
+ },
+ "boxpup-030": {
+  "text": "How many sides does a rectangle have?",
+  "voice": "boxpup"
+ },
+ "boxpup-031": {
+  "text": "How many sides does a pentagon have?",
+  "voice": "boxpup"
+ },
+ "boxpup-032": {
+  "text": "How many sides does a hexagon have?",
+  "voice": "boxpup"
+ },
+ "boxpup-033": {
+  "text": "How many sides does an octagon have?",
+  "voice": "boxpup"
+ },
+ "boxpup-034": {
+  "text": "How many sides does a diamond have?",
+  "voice": "boxpup"
+ },
+ "boxpup-035": {
+  "text": "How many sides does a trapezoid have?",
+  "voice": "boxpup"
+ },
+ "boxpup-036": {
+  "text": "A triangle has three sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-037": {
+  "text": "A square has four sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-038": {
+  "text": "A rectangle has four sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-039": {
+  "text": "A pentagon has five sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-040": {
+  "text": "A hexagon has six sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-041": {
+  "text": "An octagon has eight sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-042": {
+  "text": "A diamond has four sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-043": {
+  "text": "A trapezoid has four sides.",
+  "voice": "boxpup"
+ },
+ "boxpup-044": {
+  "text": "Three!",
+  "voice": "boxpup"
+ },
+ "boxpup-045": {
+  "text": "Four!",
+  "voice": "boxpup"
+ },
+ "boxpup-046": {
+  "text": "Five!",
+  "voice": "boxpup"
+ },
+ "boxpup-047": {
+  "text": "Six!",
+  "voice": "boxpup"
+ },
+ "boxpup-048": {
+  "text": "Eight!",
+  "voice": "boxpup"
+ },
+ "boxpup-049": {
+  "text": "Hmm, not that one.",
+  "voice": "boxpup"
+ },
+ "boxpup-050": {
+  "text": "Let me count again.",
+  "voice": "boxpup"
+ },
+ "boxpup-051": {
+  "text": "You know your shapes and cookies!",
+  "voice": "boxpup"
+ },
+ "boxpup-052": {
+  "text": "Almost!",
+  "voice": "boxpup"
+ },
+ "boxpup-053": {
+  "text": "Try again.",
+  "voice": "boxpup"
+ },
  "cakey-001": {
   "text": "Almost!",
   "voice": "cakey"
@@ -857,6 +1070,547 @@
  "catrat-043": {
   "text": "What a beautiful painting! ⭐",
   "voice": "catrat"
+ },
+ "creampup-001": {
+  "text": "Hello Raya! I am CreamPup. I make yummy treats!",
+  "tts": "Hello <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! I am CreamPup. I make yummy treats!",
+  "voice": "creampup"
+ },
+ "creampup-002": {
+  "text": "Puggie and I have cookie plates. Can you tell who has more?",
+  "voice": "creampup"
+ },
+ "creampup-003": {
+  "text": "Yes, CreamPup!",
+  "voice": "creampup"
+ },
+ "creampup-004": {
+  "text": "Here are more cookies!",
+  "voice": "creampup"
+ },
+ "creampup-005": {
+  "text": "Let us count cookies again!",
+  "voice": "creampup"
+ },
+ "creampup-006": {
+  "text": "One more plate?",
+  "voice": "creampup"
+ },
+ "creampup-007": {
+  "text": "Thank you for counting with me!",
+  "voice": "creampup"
+ },
+ "creampup-008": {
+  "text": "You are great at more and less!",
+  "voice": "creampup"
+ },
+ "creampup-009": {
+  "text": "Hooray! Yummy cookies!",
+  "voice": "creampup"
+ },
+ "creampup-010": {
+  "text": "Who has more cookies?",
+  "voice": "creampup"
+ },
+ "creampup-011": {
+  "text": "Who has fewer cookies?",
+  "voice": "creampup"
+ },
+ "creampup-012": {
+  "text": "Can you tell who has more?",
+  "voice": "creampup"
+ },
+ "creampup-013": {
+  "text": "Good try!",
+  "voice": "creampup"
+ },
+ "creampup-014": {
+  "text": "Try again!",
+  "voice": "creampup"
+ },
+ "creampup-016": {
+  "text": "CreamPup loves baking!",
+  "voice": "creampup"
+ },
+ "creampup-017": {
+  "text": "What will we bake today?",
+  "voice": "creampup"
+ },
+ "creampup-018": {
+  "text": "Yummy cookies are the best!",
+  "voice": "creampup"
+ },
+ "creampup-019": {
+  "text": "Raya has good taste!",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> has good taste!",
+  "voice": "creampup"
+ },
+ "creampup-020": {
+  "text": "Sprinkles make everything better.",
+  "voice": "creampup"
+ },
+ "creampup-021": {
+  "text": "I made these just for you!",
+  "voice": "creampup"
+ },
+ "creampup-022": {
+  "text": "Sweet treats for a sweet friend!",
+  "voice": "creampup"
+ },
+ "creampup-023": {
+  "text": "More cookies?",
+  "voice": "creampup"
+ },
+ "creampup-024": {
+  "text": "Yum! That was delicious.",
+  "voice": "creampup"
+ },
+ "creampup-025": {
+  "text": "Thank you for baking with me!",
+  "voice": "creampup"
+ },
+ "creampup-026": {
+  "text": "Baking is fun!",
+  "voice": "creampup"
+ },
+ "creampup-027": {
+  "text": "Cookies for everyone!",
+  "voice": "creampup"
+ },
+ "creampup-028": {
+  "text": "Who has less?",
+  "voice": "creampup"
+ },
+ "creampup-029": {
+  "text": "Pick another one.",
+  "voice": "creampup"
+ },
+ "creampup-030": {
+  "text": "Hmm, not that one.",
+  "voice": "creampup"
+ },
+ "creampup-031": {
+  "text": "Let me count the cookies.",
+  "voice": "creampup"
+ },
+ "creampup-032": {
+  "text": "Thank you, Raya.",
+  "tts": "Thank you, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>.",
+  "voice": "creampup"
+ },
+ "creampup-033": {
+  "text": "You are so kind!",
+  "voice": "creampup"
+ },
+ "creampup-034": {
+  "text": "Almost!",
+  "voice": "creampup"
+ },
+ "creampup-035": {
+  "text": "Which sign goes between the plates?",
+  "voice": "creampup"
+ },
+ "creampup-036": {
+  "text": "Try again.",
+  "voice": "creampup"
+ },
+ "creampup-037": {
+  "text": "Let us bake cupcakes! Follow the recipe card and tap the ingredients in order.",
+  "voice": "creampup"
+ },
+ "creampup-038": {
+  "text": "Now stir, stir, stir!",
+  "voice": "creampup"
+ },
+ "creampup-039": {
+  "text": "Time to bake! Tap the oven and watch them rise.",
+  "voice": "creampup"
+ },
+ "creampup-040": {
+  "text": "Now pick a frosting color and decorate your cupcake!",
+  "voice": "creampup"
+ },
+ "creampup-041": {
+  "text": "Yum! Your cupcake looks delicious! ⭐",
+  "voice": "creampup"
+ },
+ "doozie-001": {
+  "text": "Hi Raya! Welcome to my doghouse!",
+  "tts": "Hi <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! Welcome to my doghouse!",
+  "voice": "doozie"
+ },
+ "doozie-002": {
+  "text": "My puppy friends and I love to play and learn.",
+  "voice": "doozie"
+ },
+ "doozie-003": {
+  "text": "I'm excited to play!",
+  "voice": "doozie"
+ },
+ "doozie-004": {
+  "text": "Want to play with my puppy friends?",
+  "voice": "doozie"
+ },
+ "doozie-005": {
+  "text": "Let's visit BoxPup and CreamPup!",
+  "voice": "doozie"
+ },
+ "doozie-006": {
+  "text": "What shall we do next?",
+  "voice": "doozie"
+ },
+ "doozie-007": {
+  "text": "Thank you for playing, Raya!",
+  "tts": "Thank you for playing, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>!",
+  "voice": "doozie"
+ },
+ "doozie-008": {
+  "text": "You are such a good friend!",
+  "voice": "doozie"
+ },
+ "doozie-009": {
+  "text": "Hooray! We had fun!",
+  "voice": "doozie"
+ },
+ "doozie-010": {
+  "text": "How many sides does this shape have?",
+  "voice": "doozie"
+ },
+ "doozie-011": {
+  "text": "Can you count the sides?",
+  "voice": "doozie"
+ },
+ "doozie-012": {
+  "text": "Let me count the corners together.",
+  "voice": "doozie"
+ },
+ "doozie-013": {
+  "text": "Good try!",
+  "voice": "doozie"
+ },
+ "doozie-014": {
+  "text": "Try again!",
+  "voice": "doozie"
+ },
+ "doozie-015": {
+  "text": "Pick another one.",
+  "voice": "doozie"
+ },
+ "doozie-016": {
+  "text": "Doozie says hi!",
+  "voice": "doozie"
+ },
+ "doozie-017": {
+  "text": "Come play with me!",
+  "voice": "doozie"
+ },
+ "doozie-018": {
+  "text": "My favorite toy is a bone.",
+  "voice": "doozie"
+ },
+ "doozie-019": {
+  "text": "What is your favorite game?",
+  "voice": "doozie"
+ },
+ "doozie-020": {
+  "text": "I love exploring the doghouse.",
+  "voice": "doozie"
+ },
+ "doozie-021": {
+  "text": "The garden is so much fun.",
+  "voice": "doozie"
+ },
+ "doozie-022": {
+  "text": "Raya is the best explorer.",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> is the best explorer.",
+  "voice": "doozie"
+ },
+ "doozie-023": {
+  "text": "Do you want to explore?",
+  "voice": "doozie"
+ },
+ "doozie-024": {
+  "text": "My puppy friends are waiting.",
+  "voice": "doozie"
+ },
+ "doozie-025": {
+  "text": "Let us be friends!",
+  "voice": "doozie"
+ },
+ "doozie-026": {
+  "text": "Doozie is happy today.",
+  "voice": "doozie"
+ },
+ "doozie-027": {
+  "text": "I love puppies.",
+  "voice": "doozie"
+ },
+ "doozie-028": {
+  "text": "Doghouse is cozy.",
+  "voice": "doozie"
+ },
+ "doozie-029": {
+  "text": "Hmm, not that one.",
+  "voice": "doozie"
+ },
+ "doozie-030": {
+  "text": "Not quite.",
+  "voice": "doozie"
+ },
+ "doozie-031": {
+  "text": "Let's have a puppy pawty!",
+  "voice": "doozie"
+ },
+ "doozie-032": {
+  "text": "Almost!",
+  "voice": "doozie"
+ },
+ "doozie-033": {
+  "text": "Try again.",
+  "voice": "doozie"
+ },
+ "doozie-034": {
+  "text": "DreamPup has a rhyming game!",
+  "voice": "doozie"
+ },
+ "dreampup-001": {
+  "text": "Hi Raya! I am DreamPup, the boss of bedtime!",
+  "tts": "Hi <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! I am DreamPup, the boss of bedtime!",
+  "voice": "dreampup"
+ },
+ "dreampup-002": {
+  "text": "I love cozy stories and words that rhyme. Let us play a rhyming game!",
+  "voice": "dreampup"
+ },
+ "dreampup-004": {
+  "text": "Fluff, fluff! Let us rhyme again!",
+  "voice": "dreampup"
+ },
+ "dreampup-005": {
+  "text": "Want to find another rhyming word?",
+  "voice": "dreampup"
+ },
+ "dreampup-006": {
+  "text": "One more sleepy rhyme, Raya?",
+  "tts": "One more sleepy rhyme, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>?",
+  "voice": "dreampup"
+ },
+ "dreampup-007": {
+  "text": "Yay! You are a super rhymer, Raya!",
+  "tts": "Yay! You are a super rhymer, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>!",
+  "voice": "dreampup"
+ },
+ "dreampup-008": {
+  "text": "Fluff! Those words sound the same at the end!",
+  "voice": "dreampup"
+ },
+ "dreampup-009": {
+  "text": "Thank you for rhyming with me!",
+  "voice": "dreampup"
+ },
+ "dreampup-010": {
+  "text": "Hmm, not that one. Try again!",
+  "voice": "dreampup"
+ },
+ "dreampup-011": {
+  "text": "Good try! Pick another one.",
+  "voice": "dreampup"
+ },
+ "dreampup-012": {
+  "text": "Almost! Try again.",
+  "voice": "dreampup"
+ },
+ "dreampup-013": {
+  "text": "Which word rhymes with cat?",
+  "voice": "dreampup"
+ },
+ "dreampup-014": {
+  "text": "Which word rhymes with dog?",
+  "voice": "dreampup"
+ },
+ "dreampup-015": {
+  "text": "Which word rhymes with sun?",
+  "voice": "dreampup"
+ },
+ "dreampup-016": {
+  "text": "Which word rhymes with pig?",
+  "voice": "dreampup"
+ },
+ "dreampup-017": {
+  "text": "Which word rhymes with bed?",
+  "voice": "dreampup"
+ },
+ "dreampup-018": {
+  "text": "Which word rhymes with hen?",
+  "voice": "dreampup"
+ },
+ "dreampup-019": {
+  "text": "Which word rhymes with bee?",
+  "voice": "dreampup"
+ },
+ "dreampup-020": {
+  "text": "Which word rhymes with box?",
+  "voice": "dreampup"
+ },
+ "dreampup-021": {
+  "text": "Which word rhymes with bug?",
+  "voice": "dreampup"
+ },
+ "dreampup-022": {
+  "text": "Which word rhymes with moon?",
+  "voice": "dreampup"
+ },
+ "dreampup-023": {
+  "text": "Which word rhymes with star?",
+  "voice": "dreampup"
+ },
+ "dreampup-024": {
+  "text": "Which word rhymes with cake?",
+  "voice": "dreampup"
+ },
+ "dreampup-025": {
+  "text": "Which word rhymes with train?",
+  "voice": "dreampup"
+ },
+ "dreampup-026": {
+  "text": "Which word rhymes with boat?",
+  "voice": "dreampup"
+ },
+ "dreampup-027": {
+  "text": "Which word rhymes with frog?",
+  "voice": "dreampup"
+ },
+ "dreampup-028": {
+  "text": "Which word rhymes with bear?",
+  "voice": "dreampup"
+ },
+ "dreampup-029": {
+  "text": "Which word rhymes with mouse?",
+  "voice": "dreampup"
+ },
+ "dreampup-030": {
+  "text": "Which word rhymes with light?",
+  "voice": "dreampup"
+ },
+ "dreampup-031": {
+  "text": "Which word rhymes with king?",
+  "voice": "dreampup"
+ },
+ "dreampup-032": {
+  "text": "Which word rhymes with night?",
+  "voice": "dreampup"
+ },
+ "dreampup-033": {
+  "text": "Which word rhymes with snow?",
+  "voice": "dreampup"
+ },
+ "dreampup-034": {
+  "text": "Which word rhymes with goat?",
+  "voice": "dreampup"
+ },
+ "dreampup-035": {
+  "text": "Which word rhymes with snake?",
+  "voice": "dreampup"
+ },
+ "dreampup-036": {
+  "text": "Which word rhymes with chair?",
+  "voice": "dreampup"
+ },
+ "dreampup-037": {
+  "text": "Yes! Cat and hat rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-038": {
+  "text": "Yes! Dog and log rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-039": {
+  "text": "Yes! Sun and bun rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-040": {
+  "text": "Yes! Pig and big rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-041": {
+  "text": "Yes! Bed and red rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-042": {
+  "text": "Yes! Hen and pen rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-043": {
+  "text": "Yes! Bee and tree rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-044": {
+  "text": "Yes! Box and fox rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-045": {
+  "text": "Yes! Bug and hug rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-046": {
+  "text": "Yes! Moon and spoon rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-047": {
+  "text": "Yes! Star and car rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-048": {
+  "text": "Yes! Cake and snake rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-049": {
+  "text": "Yes! Train and rain rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-050": {
+  "text": "Yes! Boat and goat rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-051": {
+  "text": "Yes! Frog and log rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-052": {
+  "text": "Yes! Bear and chair rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-053": {
+  "text": "Yes! Mouse and house rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-054": {
+  "text": "Yes! Light and kite rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-055": {
+  "text": "Yes! King and ring rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-056": {
+  "text": "Yes! Night and light rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-057": {
+  "text": "Yes! Snow and bow rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-058": {
+  "text": "Yes! Goat and boat rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-059": {
+  "text": "Yes! Snake and cake rhyme!",
+  "voice": "dreampup"
+ },
+ "dreampup-060": {
+  "text": "Yes! Chair and bear rhyme!",
+  "voice": "dreampup"
  },
  "gabby-001": {
   "text": "Almost!",
@@ -3948,6 +4702,148 @@
   "text": "Try again.",
   "voice": "pillowcat"
  },
+ "puggie-001": {
+  "text": "Snort! Hi Raya! I am Puggie Paws.",
+  "tts": "Snort! Hi <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! I am Puggie Paws.",
+  "voice": "puggie"
+ },
+ "puggie-002": {
+  "text": "I love cookies and I love playing with you!",
+  "voice": "puggie"
+ },
+ "puggie-003": {
+  "text": "Hi Puggie!",
+  "tts": "Hi Puggie!",
+  "voice": "puggie"
+ },
+ "puggie-004": {
+  "text": "Snort snort! Let us play again!",
+  "voice": "puggie"
+ },
+ "puggie-005": {
+  "text": "Can we count cookies together?",
+  "voice": "puggie"
+ },
+ "puggie-006": {
+  "text": "One more game, Raya?",
+  "tts": "One more game, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>?",
+  "voice": "puggie"
+ },
+ "puggie-007": {
+  "text": "Thank you, Raya! Snort!",
+  "tts": "Thank you, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>! Snort!",
+  "voice": "puggie"
+ },
+ "puggie-008": {
+  "text": "You are the best!",
+  "voice": "puggie"
+ },
+ "puggie-009": {
+  "text": "Hooray!",
+  "voice": "puggie"
+ },
+ "puggie-010": {
+  "text": "Who has more cookies?",
+  "voice": "puggie"
+ },
+ "puggie-011": {
+  "text": "Who has fewer cookies?",
+  "voice": "puggie"
+ },
+ "puggie-012": {
+  "text": "Can you tell who has more?",
+  "voice": "puggie"
+ },
+ "puggie-013": {
+  "text": "Good try!",
+  "voice": "puggie"
+ },
+ "puggie-014": {
+  "text": "Try again!",
+  "voice": "puggie"
+ },
+ "puggie-016": {
+  "text": "Puggie loves snacks!",
+  "voice": "puggie"
+ },
+ "puggie-017": {
+  "text": "Cookie time is the best!",
+  "voice": "puggie"
+ },
+ "puggie-018": {
+  "text": "Sniff sniff... yummy!",
+  "voice": "puggie"
+ },
+ "puggie-019": {
+  "text": "Do you have treats?",
+  "voice": "puggie"
+ },
+ "puggie-020": {
+  "text": "I love running around!",
+  "voice": "puggie"
+ },
+ "puggie-021": {
+  "text": "Wag wag wag!",
+  "voice": "puggie"
+ },
+ "puggie-022": {
+  "text": "Puggie is happy today!",
+  "voice": "puggie"
+ },
+ "puggie-023": {
+  "text": "Raya makes me smile.",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> makes me smile.",
+  "voice": "puggie"
+ },
+ "puggie-024": {
+  "text": "Can we play later?",
+  "voice": "puggie"
+ },
+ "puggie-025": {
+  "text": "Bye bye for now!",
+  "voice": "puggie"
+ },
+ "puggie-026": {
+  "text": "Puggie loves you, Raya!",
+  "tts": "Puggie loves you, <phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme>!",
+  "voice": "puggie"
+ },
+ "puggie-027": {
+  "text": "Snort snort hello!",
+  "voice": "puggie"
+ },
+ "puggie-028": {
+  "text": "Pick another one.",
+  "voice": "puggie"
+ },
+ "puggie-029": {
+  "text": "Snort! Not that one.",
+  "voice": "puggie"
+ },
+ "puggie-030": {
+  "text": "Let me try again.",
+  "voice": "puggie"
+ },
+ "puggie-031": {
+  "text": "Pawty!",
+  "voice": "puggie"
+ },
+ "puggie-032": {
+  "text": "Snort!",
+  "voice": "puggie"
+ },
+ "puggie-033": {
+  "text": "Almost!",
+  "voice": "puggie"
+ },
+ "puggie-034": {
+  "text": "Hmm, not that one.",
+  "voice": "puggie"
+ },
+ "puggie-035": {
+  "text": "Try again.",
+  "voice": "puggie"
+ },
  "raya-001": {
   "text": "A, P, P, L, E.",
   "voice": "raya"
@@ -4074,6 +4970,66 @@
  },
  "raya-032": {
   "text": "garden!",
+  "voice": "raya"
+ },
+ "raya-033": {
+  "text": "T, R, E, A, T.",
+  "tts": "tee, ar, ee, A, tee.",
+  "voice": "raya"
+ },
+ "raya-034": {
+  "text": "treat!",
+  "voice": "raya"
+ },
+ "raya-035": {
+  "text": "C, R, A, F, T.",
+  "tts": "see, ar, A, eff, tee.",
+  "voice": "raya"
+ },
+ "raya-036": {
+  "text": "craft!",
+  "voice": "raya"
+ },
+ "raya-037": {
+  "text": "P, L, A, Y.",
+  "tts": "pee, el, A, why.",
+  "voice": "raya"
+ },
+ "raya-038": {
+  "text": "play!",
+  "voice": "raya"
+ },
+ "raya-039": {
+  "text": "I'm excited to play!",
+  "voice": "raya"
+ },
+ "raya-040": {
+  "text": "Hi Puggie!",
+  "voice": "raya"
+ },
+ "raya-041": {
+  "text": "Yes, CreamPup!",
+  "voice": "raya"
+ },
+ "raya-042": {
+  "text": "I can count sides!",
+  "voice": "raya"
+ },
+ "raya-043": {
+  "text": "I love the doghouse!",
+  "voice": "raya"
+ },
+ "raya-044": {
+  "text": "D, R, E, A, M.",
+  "tts": "dee, ar, ee, A, em.",
+  "voice": "raya"
+ },
+ "raya-045": {
+  "text": "dream!",
+  "voice": "raya"
+ },
+ "raya-046": {
+  "text": "I love rhyming!",
   "voice": "raya"
  },
  "story-001": {
@@ -4209,6 +5165,45 @@
  },
  "story-032": {
   "text": "Tap your family to talk to them.",
+  "voice": "story"
+ },
+ "story-033": {
+  "text": "Raya goes into Doozie's Doghouse!",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> goes into Doozie's Doghouse!",
+  "voice": "story"
+ },
+ "story-034": {
+  "text": "Raya is in the doghouse.",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> is in the doghouse.",
+  "voice": "story"
+ },
+ "story-035": {
+  "text": "Doozie and her puppy friends live here!",
+  "voice": "story"
+ },
+ "story-036": {
+  "text": "Raya helped everyone in the doghouse!",
+  "tts": "<phoneme alphabet=\"cmu-arpabet\" ph=\"R AY1 AH0\">Raya</phoneme> helped everyone in the doghouse!",
+  "voice": "story"
+ },
+ "story-037": {
+  "text": "Talk to your puppy friends any time for more puzzles.",
+  "voice": "story"
+ },
+ "story-038": {
+  "text": "The sign says treat.",
+  "voice": "story"
+ },
+ "story-039": {
+  "text": "The sign says craft.",
+  "voice": "story"
+ },
+ "story-040": {
+  "text": "The sign says play.",
+  "voice": "story"
+ },
+ "story-041": {
+  "text": "The sign says dream.",
   "voice": "story"
  }
 }

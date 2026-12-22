@@ -38,6 +38,11 @@ VOICES = {
     'cakey':      'TX3LPaxmHKxFdv7VOQHJ',  # Liam: young, American (played higher, below)
     'kittyfairy': 'MF3mGyEYCl7XYWbV9V6O',  # Elli: young, gentle (played higher, below)
     'pillowcat':  'ThT5KcBeYPX3keUQqHPh',  # Dorothy: soft, young (played higher, below)
+  'doozie':     'jBpfuIE2acCO8z3wKNLl',  # Gigi: young, American, playful/childlike
+  'puggie':     'iP95p4xoKVk53GoZ742B',  # Chris: casual, American
+  'creampup':   'Xb7hH8MSUJpSbSDYk0k2',  # Alice: clear, British
+  'boxpup':     'Xb7hH8MSUJpSbSDYk0k2',  # Alice: clear, British
+  'dreampup':   'jsCqWAovK2LkecY7zXl4',  # Freya: youthful, warm and dreamy
 }
 # Other default voices: Charlie (Australian) IKne3meq5aSn9XLyUdCD, George (British) JBFqnCBsd6RMkjVDRZzb.
 # Run "python3 make_voices.py voices" to see every voice your account can use.
@@ -46,12 +51,18 @@ VOICES = {
 # A character who is played higher (PITCH_UP) also plays faster, so they get a lower speed here to even it out.
 SPEED = {'story': 0.9, 'mama': 1.0, 'baba': 1.0, 'raya': 1.0, 'joylina': 0.85,
          'gabby': 1.0, 'catrat': 0.95, 'pandy': 0.79, 'mercat': 0.89, 'cakey': 0.84,
-         'kittyfairy': 0.95, 'pillowcat': 0.9}
+         'kittyfairy': 0.95, 'pillowcat': 0.9,
+  'doozie': 1.0,
+  'puggie': 1.0,
+  'creampup': 0.95,
+  'boxpup': 0.95,
+  'dreampup': 0.95}
 
 # ElevenLabs has no pitch setting, so the game plays these characters' clips a
 # little faster, which also makes them higher. 3 semitones = about 19% faster.
 # Change it and run "python3 make_voices.py game" again; no credits needed.
-PITCH_UP = {'joylina': 3, 'pandy': 4, 'mercat': 2, 'cakey': 5, 'kittyfairy': 3, 'pillowcat': 2}
+PITCH_UP = {'joylina': 3, 'pandy': 4, 'mercat': 2, 'cakey': 5, 'kittyfairy': 3, 'pillowcat': 2,
+            'doozie': 3, 'puggie': 2, 'creampup': 3, 'boxpup': 3, 'dreampup': 2}
 
 # eleven_multilingual_v2 is ElevenLabs' default and steadiest model.
 # eleven_v4 is its newest and most expressive, at the same price per character.
@@ -76,7 +87,7 @@ RAYA_WAYS = {
 # One letter for every voice, or a dict to choose for one voice only, e.g.
 # RAYA_PICK = {'joylina': 'B'}  (voices not listed use 'A').
 # The narrator (story) says "Rye-uh" as "rai-oh", so it uses the phoneme tag.
-RAYA_PICK = {'story': 'D'}
+RAYA_PICK = {'story': 'D', 'doozie': 'D', 'puggie': 'D', 'creampup': 'D', 'boxpup': 'D', 'dreampup': 'D'}
 NAME_TEST = 'Good job, Raya! You did it.'
 
 OUTPUT_FORMAT = 'mp3_44100_128'   # standard MP3, allowed on the free plan
@@ -88,7 +99,8 @@ SAMPLE_IDS = ['story-005', 'mama-048', 'baba-085', 'raya-007', 'joylina-131']  #
 SAMPLE_TEXT = {'gabby': 'Welcome to the dollhouse!', 'catrat': 'I love to paint.', 'pandy': 'I have lots of toys.',
                'mercat': 'I am swimming in my pool.', 'cakey': 'I am baking yummy treats.',
                'kittyfairy': 'Hello! I am the little garden fairy.',
-               'pillowcat': 'Yawn... hello! I am the rainbow pillow cat.'}
+               'pillowcat': 'Yawn... hello! I am the rainbow pillow cat.',
+               'dreampup': 'Fluff, fluff! I am DreamPup, the boss of bedtime!'}
 
 
 class OutOfCredits(Exception):

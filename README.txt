@@ -1,16 +1,16 @@
 Raya's Garden Day: voices kit for ElevenLabs
 =============================================
 
-This folder makes all 985 spoken lines of the game (the garden and the
-dollhouse) with ElevenLabs, using your own account. It needs only Python 3, with nothing to install. Your API key stays in
+This folder makes all 1,278 spoken lines of the game (the garden, the
+dollhouse and Doozie's Doghouse) with ElevenLabs, using your own account. It needs only Python 3, with nothing to install. Your API key stays in
 your terminal; the script never saves it anywhere.
 
-985 lines come to about 18,000 characters. If you already made the original
-904 lines, "all" makes only the 81 new ones (the two new dollhouse friends and
-the swimming, painting, baking and dance-party fun), about 2,500 characters; "python3
-make_voices.py count" shows exactly what is left. The free plan gives 10,000
-credits a month. If credits run out, the script stops, keeps everything it
-made, and carries on next time.
+1,278 lines come to about 24,200 characters. If you already made earlier
+lines, "all" makes only the new ones (Doozie's Doghouse: Doozie, Puggie Paws,
+CreamPup, BoxPup and DreamPup, with the cupcake baking game and the rhyming
+game), and "python3 make_voices.py count" shows exactly what is left. The free
+plan gives 10,000 credits a month. If credits run out, the script stops, keeps
+everything it made, and carries on next time.
 
 Steps
 -----
@@ -39,7 +39,8 @@ Steps
                letter (or e.g. RAYA_PICK = {'joylina': 'B'} for one voice) and
                run: python3 make_voices.py redo raya-name
      PITCH_UP  how much higher a character is played (Joylina, Pandy, MerCat,
-               Cakey, Kitty Fairy, Pillow Cat); changing it needs no remaking, only step 7
+               Cakey, Kitty Fairy, Pillow Cat and the doghouse pups); changing
+               it needs no remaking, only step 7
    Then run sample again.
 5. Make every line:
      python3 make_voices.py all
@@ -113,3 +114,15 @@ If you change a character's name or words, old audio is never played by mistake:
 the game uses the computer voice for those lines until you remake them.
 Run "python3 make_voices.py redo stale" with your key to remake them in their
 own voices.
+
+Doghouse friends
+----------------
+Through the garden door is Doozie's Doghouse, home of Doozie, Puggie Paws,
+CreamPup, BoxPup and DreamPup. In lines.json their voice ids are doozie,
+puggie, creampup, boxpup and dreampup (line ids start with those names too).
+CreamPup and BoxPup share the Alice voice, and DreamPup uses Freya, played a
+little higher. The doghouse voices are written with the D spelling of "Raya"
+(see RAYA_PICK) so her name sounds the same as in the rest of the game.
+Visit BoxPup for Shapes, CreamPup for More or Less (and cupcakes in the
+kitchen) and DreamPup in the starry Sweet Dream Zone for Rhyming. Talk to all
+five friends to start the Pawty.
