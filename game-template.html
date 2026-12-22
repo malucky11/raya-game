@@ -2405,14 +2405,18 @@ function creampupPuzzle() {
       question: 'Which sign goes between the plates?', say: 'Which sign goes between the plates?',
       pic, options: ['>', '<'], answer: correctSign,
       success: `<span class="eq">${a} ${correctSign} ${b}</span>`,
-      successSay: `Yes! ${a} is ${correctSign} ${b}.` };
+      successSay: `Yes! ${a} is ${correctSign} ${b}.`,
+      successParts: ['Yes!', numberWord(a), correctSign === '>' ? 'is greater than' : 'is less than', numberWord(b)] };
   }
+  const cookieWord = correctCount === 1 ? 'cookie' : 'cookies';
+  const rel = wantMore ? 'more' : 'fewer';
   return {
     who: 'creampup', plateMode: true, signMode: false, plateA: a, plateB: b,
     question: q, say: q,
     pic: plates, options: ['Puggie', 'Raya'], answer: correctLabel,
-    success: `<span class="eq">${correctCount} ${correctCount === 1 ? 'cookie' : 'cookies'} vs ${otherCount}</span>`,
-    successSay: `Yes! ${correctLabel} has ${correctCount} ${correctCount === 1 ? 'cookie' : 'cookies'}, which is ${wantMore ? 'more' : 'fewer'} than ${otherCount}!` };
+    success: `<span class="eq">${correctCount} ${cookieWord} vs ${otherCount}</span>`,
+    successSay: `Yes! ${correctLabel} has ${correctCount} ${cookieWord}, which is ${rel} than ${otherCount}!`,
+    successParts: [`Yes! ${correctLabel} has`, numberWord(correctCount), `${cookieWord}, which is ${rel} than`, numberWord(otherCount)] };
 }
 
 /* ---------- DreamPup: Rhyming ---------- */
@@ -2706,8 +2710,8 @@ const TALK = {
 };
 
 let puzzle = null;
-function showPuzzle(p, npc) {
-  puzzle = p; p.npc = npc; p.sel = 0; p.tried = new Set(); p.locked = false;
+function showPuzzle(p, npc, round) {
+  puzzle = p; p.npc = npc; p.round = round || 1; p.sel = 0; p.tried = new Set(); p.locked = false;
   const w = WHO[p.who];
   el.pzWho.textContent = w.anon ? (w.icon || '★') : w.name; el.pzWho.style.background = w.color;
   el.pzQ.textContent = p.question;
@@ -2764,7 +2768,7 @@ function moveSel(d) {
 }
 function choose(i) {
   const p = puzzle;
-  if (!p || p.locked || i < 0 || !p.options[i] || p.tried.has(i)) return;
+  if (!p || p.locked || i < 0 || i >= p.options.length || p.options[i] == null || p.tried.has(i)) return;
   const btns = el.pzOpts.children;
   if (p.options[i] === p.answer) {
     p.locked = true;
@@ -2772,7 +2776,9 @@ function choose(i) {
     updateSel();
     chime();
     state.stars++; save();
-    p.npc.helped = true; updateHud();
+    const lastQ = p.round >= 2;
+    if (lastQ) p.npc.helped = true;
+    updateHud();
     // Highlight the tapped plate or sign too
     if (p.plateMode) {
       [...el.pzPic.querySelectorAll('.plate')].forEach((el, idx) => {
@@ -2784,8 +2790,8 @@ function choose(i) {
         if (el.dataset.sign === p.options[i]) el.classList.add('right');
       });
     }
-    el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap anywhere' : 'Press Space'} to go on</div>`;
-    speak(p.successSay, p.who);
+    el.pzMsg.innerHTML = `${p.success}<div id="pz-next">⭐ ${isTouch ? 'Tap anywhere' : 'Press Space'} ${lastQ ? 'to go on' : 'for one more question'}</div>`;
+    if (p.successParts) speakParts(p.successParts, p.who); else speak(p.successSay, p.who);
   } else {
     p.tried.add(i);
     btns[i].classList.add('tried');
@@ -2800,10 +2806,23 @@ function choose(i) {
     moveSel(1);
   }
 }
+const puzzleSig = p => [p.question, p.pic, p.options.join(','), p.answer].join('|');
 function finishPuzzle() {
   const p = puzzle; if (!p || !p.locked) return;
-  puzzle = null; el.puzzle.classList.add('hidden');
   const npc = p.npc;
+  puzzle = null; el.puzzle.classList.add('hidden');
+  if (p.round < 2) { // every friend asks one more question before going back to the game
+    const oldSig = puzzleSig(p);
+    showDialog([{ who: npc.id, text: pick(TALK[npc.id].again) }], () => {
+      let next = null;
+      for (let k = 0; k < 20; k++) {
+        next = TALK[npc.id].make();
+        if (puzzleSig(next) !== oldSig) break;
+      }
+      showPuzzle(next, npc, 2);
+    });
+    return;
+  }
   showDialog([{ who: npc.id, text: pick(TALK[npc.id].thanks) }], () => {
     if (!state.celebrated && npcs.every(n => n.helped)) celebrate();
   });

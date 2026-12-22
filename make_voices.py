@@ -87,7 +87,7 @@ RAYA_WAYS = {
 # One letter for every voice, or a dict to choose for one voice only, e.g.
 # RAYA_PICK = {'joylina': 'B'}  (voices not listed use 'A').
 # The narrator (story) says "Rye-uh" as "rai-oh", so it uses the phoneme tag.
-RAYA_PICK = {'story': 'D', 'doozie': 'D', 'puggie': 'D', 'creampup': 'D', 'boxpup': 'D', 'dreampup': 'D'}
+RAYA_PICK = {'story': 'D', 'doozie': 'A', 'puggie': 'D', 'creampup': 'D', 'boxpup': 'A', 'dreampup': 'D'}
 NAME_TEST = 'Good job, Raya! You did it.'
 
 OUTPUT_FORMAT = 'mp3_44100_128'   # standard MP3, allowed on the free plan
@@ -147,8 +147,8 @@ def load_lines():
     with open(os.path.join(HERE, 'lines.json'), encoding='utf-8') as f:
         lines = json.load(f)
     for ln in lines:
-        ln['tts'] = ln['say']
-        if 'Raya' in ln['say']:
+        ln['tts'] = ln.get('tts') or ln['say']  # a line may respell a word just for the voice
+        if 'Raya' in ln['tts']:
             pick = RAYA_PICK.get(ln['voice'], 'A') if isinstance(RAYA_PICK, dict) else RAYA_PICK
             say_name(ln, pick)
     return lines
@@ -158,7 +158,7 @@ def say_name(ln, way):
     if way not in RAYA_WAYS:
         sys.exit(f'Unknown RAYA_PICK "{way}"; choose one of: ' + ', '.join(RAYA_WAYS))
     text, model = RAYA_WAYS[way]
-    ln['tts'] = ln['say'].replace('Raya', text)
+    ln['tts'] = ln.get('tts', ln['say']).replace('Raya', text)
     if model:
         ln['tts_model'] = model
     else:

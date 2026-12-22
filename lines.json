@@ -7173,7 +7173,8 @@
     "id": "doozie-031",
     "voice": "doozie",
     "text": "Let's have a puppy pawty!",
-    "say": "Let's have a puppy pawty!"
+    "say": "Let's have a puppy pawty!",
+    "tts": "Let's have a puppy party!"
   },
   {
     "id": "doozie-032",
@@ -7185,7 +7186,8 @@
     "id": "puggie-031",
     "voice": "puggie",
     "text": "Pawty!",
-    "say": "Pawty!"
+    "say": "Pawty!",
+    "tts": "Party!"
   },
   {
     "id": "puggie-032",
@@ -7678,5 +7680,120 @@
     "voice": "dreampup",
     "text": "Yes! Chair and bear rhyme!",
     "say": "Yes! Chair and bear rhyme!"
+  },
+  {
+    "id": "creampup-042",
+    "voice": "creampup",
+    "text": "Yes! Puggie has",
+    "say": "Yes! Puggie has"
+  },
+  {
+    "id": "creampup-043",
+    "voice": "creampup",
+    "text": "Yes! Raya has",
+    "say": "Yes! Raya has",
+    "tts": "Yes! Rye-uh has"
+  },
+  {
+    "id": "creampup-044",
+    "voice": "creampup",
+    "text": "Yes!",
+    "say": "Yes!"
+  },
+  {
+    "id": "creampup-045",
+    "voice": "creampup",
+    "text": "cookies, which is more than",
+    "say": "cookies, which is more than"
+  },
+  {
+    "id": "creampup-046",
+    "voice": "creampup",
+    "text": "cookie, which is more than",
+    "say": "cookie, which is more than"
+  },
+  {
+    "id": "creampup-047",
+    "voice": "creampup",
+    "text": "cookies, which is fewer than",
+    "say": "cookies, which is fewer than"
+  },
+  {
+    "id": "creampup-048",
+    "voice": "creampup",
+    "text": "cookie, which is fewer than",
+    "say": "cookie, which is fewer than"
+  },
+  {
+    "id": "creampup-049",
+    "voice": "creampup",
+    "text": "is greater than",
+    "say": "is greater than"
+  },
+  {
+    "id": "creampup-050",
+    "voice": "creampup",
+    "text": "is less than",
+    "say": "is less than"
+  },
+  {
+    "id": "creampup-051",
+    "voice": "creampup",
+    "text": "one",
+    "say": "one"
+  },
+  {
+    "id": "creampup-052",
+    "voice": "creampup",
+    "text": "two",
+    "say": "two"
+  },
+  {
+    "id": "creampup-053",
+    "voice": "creampup",
+    "text": "three",
+    "say": "three"
+  },
+  {
+    "id": "creampup-054",
+    "voice": "creampup",
+    "text": "four",
+    "say": "four"
+  },
+  {
+    "id": "creampup-055",
+    "voice": "creampup",
+    "text": "five",
+    "say": "five"
+  },
+  {
+    "id": "creampup-056",
+    "voice": "creampup",
+    "text": "six",
+    "say": "six"
+  },
+  {
+    "id": "creampup-057",
+    "voice": "creampup",
+    "text": "seven",
+    "say": "seven"
+  },
+  {
+    "id": "creampup-058",
+    "voice": "creampup",
+    "text": "eight",
+    "say": "eight"
+  },
+  {
+    "id": "creampup-059",
+    "voice": "creampup",
+    "text": "nine",
+    "say": "nine"
+  },
+  {
+    "id": "creampup-060",
+    "voice": "creampup",
+    "text": "ten",
+    "say": "ten"
   }
 ]
