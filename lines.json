@@ -7831,5 +7831,107 @@
     "voice": "creampup",
     "text": "ten",
     "say": "ten"
+  },
+  {
+    "id": "boxpup-054",
+    "voice": "boxpup",
+    "text": "Let us draw together! Trace the sparkly dots, and the picture appears!",
+    "say": "Let us draw together! Trace the sparkly dots, and the picture appears!"
+  },
+  {
+    "id": "boxpup-055",
+    "voice": "boxpup",
+    "text": "Now let us draw a sun!",
+    "say": "Now let us draw a sun!"
+  },
+  {
+    "id": "boxpup-056",
+    "voice": "boxpup",
+    "text": "Now let us draw a house!",
+    "say": "Now let us draw a house!"
+  },
+  {
+    "id": "boxpup-057",
+    "voice": "boxpup",
+    "text": "Now let us draw a flower!",
+    "say": "Now let us draw a flower!"
+  },
+  {
+    "id": "boxpup-058",
+    "voice": "boxpup",
+    "text": "Now let us draw a balloon!",
+    "say": "Now let us draw a balloon!"
+  },
+  {
+    "id": "boxpup-059",
+    "voice": "boxpup",
+    "text": "Now let us draw a fish!",
+    "say": "Now let us draw a fish!"
+  },
+  {
+    "id": "boxpup-060",
+    "voice": "boxpup",
+    "text": "Now let us draw a tree!",
+    "say": "Now let us draw a tree!"
+  },
+  {
+    "id": "boxpup-061",
+    "voice": "boxpup",
+    "text": "Now let us draw a cat!",
+    "say": "Now let us draw a cat!"
+  },
+  {
+    "id": "boxpup-062",
+    "voice": "boxpup",
+    "text": "Now let us draw a boat!",
+    "say": "Now let us draw a boat!"
+  },
+  {
+    "id": "boxpup-063",
+    "voice": "boxpup",
+    "text": "Now let us draw a kite!",
+    "say": "Now let us draw a kite!"
+  },
+  {
+    "id": "boxpup-064",
+    "voice": "boxpup",
+    "text": "Now let us draw a rocket!",
+    "say": "Now let us draw a rocket!"
+  },
+  {
+    "id": "boxpup-065",
+    "voice": "boxpup",
+    "text": "Now let us draw a butterfly!",
+    "say": "Now let us draw a butterfly!"
+  },
+  {
+    "id": "boxpup-066",
+    "voice": "boxpup",
+    "text": "Ta-da! Beautiful!",
+    "say": "Ta-da! Beautiful!"
+  },
+  {
+    "id": "boxpup-067",
+    "voice": "boxpup",
+    "text": "Wow! What a picture!",
+    "say": "Wow! What a picture!"
+  },
+  {
+    "id": "boxpup-068",
+    "voice": "boxpup",
+    "text": "Box-tastic! You drew it!",
+    "say": "Box-tastic! You drew it!"
+  },
+  {
+    "id": "boxpup-069",
+    "voice": "boxpup",
+    "text": "You are an artist, Raya! ⭐",
+    "say": "You are an artist, Raya! ⭐"
+  },
+  {
+    "id": "doozie-036",
+    "voice": "doozie",
+    "text": "The craft corner has a magic easel!",
+    "say": "The craft corner has a magic easel!"
   }
 ]

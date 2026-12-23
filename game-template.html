@@ -194,7 +194,7 @@
   body.touch .sw { width:40px; height:40px; }
   body.touch .opt { min-height:48px; }
   body.touch .opt.social { min-height:44px; padding:.45em .7em; font-size:clamp(13px, calc(var(--u) * 2.4), 24px); }
-  body.touch #puzzle, body.touch #paint, body.touch #bake, body.touch #cupcake { gap:.35em; padding:.45em .65em; }
+  body.touch #puzzle, body.touch #paint, body.touch #bake, body.touch #cupcake, body.touch #easel { gap:.35em; padding:.45em .65em; }
   body.touch #paint-canvas { max-width:min(100%, 540px); }
   body.touch .opt:active, body.touch .tb-btn:active,
   body.touch .mini-btn:active, body.touch .bake-ing:active, body.touch .ch:active,
@@ -229,7 +229,7 @@
   }
   /* Phone held upright: the game is small, so puzzles and activities use the whole screen below the top bar */
   @media (orientation: portrait) and (max-width: 600px) {
-    body.compact #puzzle, body.compact #looks, body.compact #paint, body.compact #bake, body.compact #cupcake {
+    body.compact #puzzle, body.compact #looks, body.compact #paint, body.compact #bake, body.compact #cupcake, body.compact #easel {
       position:fixed; left:max(8px, env(safe-area-inset-left)); right:max(8px, env(safe-area-inset-right));
       top:calc(max(4px, env(safe-area-inset-top)) + 58px); bottom:max(10px, env(safe-area-inset-bottom));
       z-index:20; --u: 7px; }
@@ -245,8 +245,8 @@
     body.compact #title { font-size:15px; }
   }
 
-  /* Painting, baking and copy-the-moves mini-games */
-  #paint, #bake, #cupcake { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
+  /* Painting, baking and draw-along mini-games */
+  #paint, #bake, #cupcake, #easel { position:absolute; inset:2.5%; z-index:7; background:rgba(255,250,240,.98);
     border:3px solid var(--line); border-radius:20px; padding:.6em .8em; display:flex; flex-direction:column;
     gap:.45em; overflow:auto; font-size:clamp(12px, calc(var(--u) * 1.9), 17px); }
   .mini-head { display:flex; align-items:center; justify-content:space-between; gap:.5em; flex-wrap:wrap; }
@@ -262,7 +262,7 @@
   #paint-area { flex:1 1 0; min-height:0; display:flex; justify-content:center; align-items:center; }
   #paint-canvas { width:auto; max-width:min(100%, 660px); height:auto; max-height:100%; aspect-ratio:16/9; background:#fffdf7;
     border:3px solid #e4d3b8; border-radius:14px; touch-action:none; cursor:crosshair; }
-  #paint-msg, #bake-msg, #cupcake-msg { min-height:1.4em; }
+  #paint-msg, #bake-msg, #cupcake-msg, #easel-msg { min-height:1.4em; }
   #bake-steps { display:flex; gap:.5em; align-items:center; justify-content:center; flex-wrap:wrap;
     font-size:clamp(20px, calc(var(--u) * 4.7), 44px); min-height:1.6em; }
   .bake-chip { padding:.1em .35em; border-radius:14px; border:3px solid transparent; opacity:.35; }
@@ -331,6 +331,17 @@
   #cupcake-bowl.stirring { animation:bowl-stir .22s ease; }
   @keyframes bowl-stir { 25% { transform:rotate(-7deg) scale(.97); } 75% { transform:rotate(7deg) scale(.97); } }
   .mini-btn.ready { border-color:#6a9a6a; background:#c7ecc3; box-shadow:0 0 0 3px rgba(124,182,124,.25); }
+
+  /* Craft corner draw-along easel */
+  #easel-frame { position:relative; flex:1 1 0; min-height:0; display:flex; justify-content:center; align-items:center; }
+  #easel-board { position:relative; box-sizing:border-box; width:486px; height:366px; max-width:100%; max-height:100%;
+    background:#fffdf7; border:3px solid #e4d3b8; border-radius:14px; }
+  #easel-canvas { display:block; width:100%; height:100%; border-radius:10px; background:#fffdf7; }
+  #easel-crayon { position:absolute; inset:0; width:100%; height:100%; border-radius:10px; touch-action:none; cursor:crosshair; }
+  .easel-spark { position:absolute; z-index:3; font-size:26px; transform:translate(-50%,-50%); pointer-events:none;
+    animation:easel-spark .95s ease forwards; }
+  @keyframes easel-spark { 0% { opacity:0; transform:translate(-50%,-50%) scale(.3); } 25% { opacity:1; }
+    100% { opacity:0; transform:translate(-50%,-95%) scale(1.2); } }
 </style>
 </head>
 <body>
@@ -445,6 +456,17 @@
     </div>
     <div id="cupcake-msg"></div>
   </div>
+  <div id="easel" class="hidden">
+    <div class="mini-head"><b>✏️ Draw along</b><div><button id="easel-new" class="mini-btn" title="New picture">✨ New picture</button>
+      <button id="easel-done" class="mini-btn good">Done ✓</button></div></div>
+    <div id="easel-frame">
+      <div id="easel-board">
+        <canvas id="easel-canvas" width="480" height="360" aria-label="A dotted picture to trace"></canvas>
+        <canvas id="easel-crayon" width="480" height="360" aria-label="Trace the sparkly dots with your finger"></canvas>
+      </div>
+    </div>
+    <div id="easel-msg"></div>
+  </div>
   <div id="intro">
     <h1>🌼 Raya's Garden Day 🌼</h1>
     <p>Help Mama, Baba and Joylina on a sunny day, then visit the dollhouse or Doozie's Doghouse to play and learn.</p>
@@ -550,6 +572,8 @@ const el = {
   cupcakeIngredients: $('cupcake-ingredients'), cupcakeBowl: $('cupcake-bowl'), cupcakeOven: $('cupcake-oven'),
   cupcakeStage: $('cupcake-stage'), cupcakeFrosts: $('cupcake-frosts'), cupcakeTops: $('cupcake-tops'),
   cupcakeArt: $('cupcake-art'), cupcakeMsg: $('cupcake-msg'),
+  easel: $('easel'), easelFrame: $('easel-frame'), easelBoard: $('easel-board'), easelCanvas: $('easel-canvas'), easelCrayon: $('easel-crayon'),
+  easelNew: $('easel-new'), easelDone: $('easel-done'), easelMsg: $('easel-msg'),
 };
 
 /* ---------- Saved settings ---------- */
@@ -878,6 +902,7 @@ const doghouseSigns = [
   { kind: 'cupcake', x: 2, y: 2 },  // CreamPup's cupcake counter
   { kind: 'sign', x: 17, y: 2,  word: 'CRAFT',  emoji: '📦' },
   { kind: 'sign', x: 10, y: 2,  word: 'DREAM',  emoji: '🌙' },
+  { kind: 'easel', x: 17, y: 3 },  // BoxPup's magic draw-along easel in the craft corner
   { kind: 'sign', x: 10, y: 6,  word: 'PLAY',   emoji: '🐾' },
   { kind: 'door', x: 1,  y: 7, to: 'garden' },
 ];
@@ -898,7 +923,7 @@ const FAMILY_SPAWN = { mama: [2, 7], baba: [1, 7], joylina: [2, 8] };
 const followers = FAMILY_IDS.map(id => ({ id, x: 0, y: 0, dir: 'right', moving: false, t: 0, fx: 0, fy: 0, tx: 0, ty: 0, swim: false }));
 let followersActive = false;
 const trail = [];
-let paintedToday = false, bakedToday = false, cupcakedToday = false, swimHinted = false;
+let paintedToday = false, bakedToday = false, cupcakedToday = false, drawnToday = false, swimHinted = false;
 let swimSoundT = 0;
 
 function resetFollowers() {
@@ -2145,9 +2170,31 @@ function drawLabel(text, cx, y, color) {
   g.fillStyle = 'rgba(255,252,245,.92)'; rr(cx - w / 2, y - 12, w, 12, 6); g.fill();
   g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, cx, y - 5.6);
 }
+function drawEaselStation(s) { // BoxPup's cardboard magic easel in the craft corner
+  const cx = s.x * TILE + 16, py = s.y * TILE;
+  g.fillStyle = 'rgba(70,60,50,.14)'; g.beginPath(); g.ellipse(cx, py + 29, 13, 3.5, 0, 0, Math.PI * 2); g.fill();
+  // cardboard A-frame legs
+  g.fillStyle = '#c9a86a'; g.fillRect(cx - 9, py + 8, 3, 19); g.fillRect(cx + 6, py + 8, 3, 19);
+  g.fillStyle = '#b88f5f'; g.fillRect(cx - 1.5, py + 8, 3, 21);
+  // paper canvas with a half-drawn sun and sparkles
+  g.fillStyle = '#fffdf7'; g.fillRect(cx - 11, py + 2, 22, 16);
+  g.strokeStyle = '#d9b48c'; g.lineWidth = 1; g.strokeRect(cx - 11, py + 2, 22, 16);
+  g.fillStyle = '#f2c14e'; circle(cx - 3, py + 10, 4);
+  g.strokeStyle = '#f2a541'; g.lineWidth = 1.4; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx + 3, py + 7); g.lineTo(cx + 6, py + 4); g.stroke();
+  g.beginPath(); g.moveTo(cx + 4, py + 12); g.lineTo(cx + 7, py + 15); g.stroke();
+  g.lineCap = 'butt';
+  // crayon tray with three crayons
+  g.fillStyle = '#d9b48c'; g.fillRect(cx - 11, py + 19, 22, 4);
+  g.fillStyle = '#e05d5d'; g.fillRect(cx - 8, py + 16, 2.6, 4);
+  g.fillStyle = '#5f8f54'; g.fillRect(cx - 2, py + 16, 2.6, 4);
+  g.fillStyle = '#8fb4dc'; g.fillRect(cx + 4, py + 16, 2.6, 4);
+  g.fillStyle = '#fff6c2'; circle(cx + 10, py + 3, 1.2);
+}
 function drawSign(s) {
   if (s.kind === 'door') { drawDoor(s); return; }
   if (s.kind === 'cupcake') { drawCupcakeStation(s); return; }
+  if (s.kind === 'easel') { drawEaselStation(s); return; }
   if (s.kind === 'paint' || s.kind === 'bake') return; // the tile itself is the activity
   const cx = s.x * TILE + 16, py = s.y * TILE;
   g.fillStyle = 'rgba(70,90,60,.18)'; g.beginPath(); g.ellipse(cx, py + 29, 6, 2, 0, 0, Math.PI * 2); g.fill();
@@ -2686,6 +2733,8 @@ const STORY = {
   cupcakeBake: { who: 'creampup', text: 'Time to bake! Tap the oven and watch them rise.' },
   cupcakeFrost: { who: 'creampup', text: 'Now pick a frosting color and decorate your cupcake!' },
   cupcakeDone: { who: 'creampup', text: 'Yum! Your cupcake looks delicious! ⭐' },
+  easelHello: { who: 'boxpup', text: 'Let us draw together! Trace the sparkly dots, and the picture appears!' },
+  easelDone: { who: 'boxpup', text: 'You are an artist, Raya! ⭐' },
   dance: { who: 'story', text: 'Dance party! Everybody dance! 🎉' },
   danceStop: { who: 'story', text: 'What a fun dance!' },
   party1: [
@@ -2781,7 +2830,7 @@ const TALK = {
   },
   doozie: {
     hello: [{ who: 'doozie', text: "Hi Raya! Welcome to my doghouse!" }, { who: 'doozie', text: "My puppy friends and I love to play and learn." }, { who: 'raya', text: "I'm excited to play!" }],
-    again: ['Want to play with my puppy friends?', "Let's visit BoxPup and CreamPup!", 'Puggie has a pattern game!', 'DreamPup has a rhyming game!', "What shall we do next?"],
+    again: ['Want to play with my puppy friends?', "Let's visit BoxPup and CreamPup!", 'Puggie has a pattern game!', 'DreamPup has a rhyming game!', 'The craft corner has a magic easel!', "What shall we do next?"],
     thanks: ['Thank you for playing, Raya!', 'You are such a good friend!', 'Hooray! We had fun!'],
     friend: true,
   },
@@ -3312,6 +3361,297 @@ el.cupcakeArt.addEventListener('pointerdown', ev => {
   updateCupcakeHint();
 });
 
+/* ---------- Craft corner: BoxPup's magic draw-along easel ---------- */
+// Trace the sparkly dots and each line of the picture appears. Easy pictures
+// have a few simple lines; harder ones have more lines and need a tidier finger.
+function ringPts(cx, cy, rx, ry, n) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) { const a = i * Math.PI * 2 / n; pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); }
+  return pts;
+}
+const EASEL_PICTURES_EASY = [
+  { name: 'sun', strokes: [
+    { color: '#f6b84b', pts: ringPts(200, 150, 60, 60, 26) },
+    { color: '#f2a541', pts: [[251, 99], [272, 78]] },
+    { color: '#f2a541', pts: [[149, 99], [128, 78]] },
+    { color: '#f2a541', pts: [[251, 201], [272, 222]] },
+    { color: '#f2a541', pts: [[149, 201], [128, 222]] },
+  ] },
+  { name: 'house', strokes: [
+    { color: '#c98a5f', pts: [[110, 245], [110, 160], [290, 160], [290, 245], [110, 245]] },
+    { color: '#e05d5d', pts: [[90, 160], [200, 85], [310, 160], [90, 160]] },
+    { color: '#8a5f3c', pts: [[175, 245], [175, 195], [225, 195], [225, 245]] },
+    { color: '#8fb4dc', pts: [[245, 175], [285, 175], [285, 215], [245, 215], [245, 175]] },
+  ] },
+  { name: 'flower', strokes: [
+    { color: '#f27ab0', pts: ringPts(200, 88, 20, 20, 18) },
+    { color: '#f27ab0', pts: ringPts(200, 172, 20, 20, 18) },
+    { color: '#f27ab0', pts: ringPts(156, 130, 20, 20, 18) },
+    { color: '#f27ab0', pts: ringPts(244, 130, 20, 20, 18) },
+    { color: '#f6d48b', pts: ringPts(200, 130, 18, 18, 18) },
+    { color: '#5f8f54', pts: [[200, 152], [200, 268]] },
+  ] },
+  { name: 'balloon', strokes: [
+    { color: '#f27ab0', pts: ringPts(200, 118, 58, 68, 28) },
+    { color: '#b9784f', pts: [[200, 188], [186, 220], [214, 250], [198, 278]] },
+  ] },
+  { name: 'fish', strokes: [
+    { color: '#8fb4dc', pts: ringPts(180, 150, 85, 52, 30) },
+    { color: '#5b85b3', pts: [[97, 150], [58, 116], [58, 184], [97, 150]] },
+    { color: '#3a2e28', pts: ringPts(222, 132, 7, 7, 12) },
+    { color: '#a8d5e0', pts: ringPts(300, 104, 9, 9, 12) },
+    { color: '#a8d5e0', pts: ringPts(326, 74, 7, 7, 10) },
+  ] },
+];
+const EASEL_PICTURES_HARD = [
+  { name: 'tree', strokes: [
+    { color: '#a27b56', pts: [[182, 262], [182, 186]] },
+    { color: '#a27b56', pts: [[218, 262], [218, 186]] },
+    { color: '#5f8f54', pts: ringPts(200, 120, 78, 72, 30) },
+    { color: '#e05d5d', pts: ringPts(170, 100, 9, 9, 12) },
+    { color: '#e05d5d', pts: ringPts(232, 136, 9, 9, 12) },
+    { color: '#e05d5d', pts: ringPts(196, 158, 9, 9, 12) },
+  ] },
+  { name: 'cat', strokes: [
+    { color: '#f4a98a', pts: ringPts(200, 165, 72, 62, 30) },
+    { color: '#f4a98a', pts: [[140, 122], [127, 62], [188, 104]] },
+    { color: '#f4a98a', pts: [[260, 122], [273, 62], [212, 104]] },
+    { color: '#3a2e28', pts: ringPts(172, 152, 8, 8, 12) },
+    { color: '#3a2e28', pts: ringPts(228, 152, 8, 8, 12) },
+    { color: '#e8728f', pts: ringPts(200, 178, 6, 6, 10) },
+    { color: '#8a5f3c', pts: [[182, 198], [200, 208], [218, 198]] },
+  ] },
+  { name: 'boat', strokes: [
+    { color: '#b9784f', pts: [[105, 205], [130, 252], [270, 252], [295, 205], [105, 205]] },
+    { color: '#8a5f3c', pts: [[200, 205], [200, 105]] },
+    { color: '#f6d48b', pts: [[200, 115], [200, 195], [285, 195], [200, 115]] },
+    { color: '#e05d5d', pts: [[200, 105], [168, 117], [200, 129]] },
+    { color: '#8fb4dc', pts: [[64, 268], [94, 258], [124, 268], [154, 258], [184, 268]] },
+    { color: '#8fb4dc', pts: [[216, 268], [246, 258], [276, 268], [306, 258], [336, 268]] },
+  ] },
+  { name: 'kite', strokes: [
+    { color: '#f27ab0', pts: [[200, 70], [270, 145], [200, 220], [130, 145], [200, 70]] },
+    { color: '#b9784f', pts: [[200, 86], [200, 204]] },
+    { color: '#b9784f', pts: [[147, 145], [253, 145]] },
+    { color: '#5b85b3', pts: [[200, 220], [222, 252], [196, 286]] },
+    { color: '#f6d48b', pts: ringPts(216, 248, 7, 7, 10) },
+    { color: '#a8d5a2', pts: ringPts(201, 272, 6, 6, 10) },
+  ] },
+  { name: 'rocket', strokes: [
+    { color: '#cbb08a', pts: [[168, 115], [168, 205], [200, 238], [232, 205], [232, 115]] },
+    { color: '#e05d5d', pts: [[168, 115], [200, 72], [232, 115], [168, 115]] },
+    { color: '#8fb4dc', pts: ringPts(200, 146, 17, 17, 18) },
+    { color: '#f6d48b', pts: [[168, 178], [136, 222], [168, 208]] },
+    { color: '#f6d48b', pts: [[232, 178], [264, 222], [232, 208]] },
+    { color: '#f2a541', pts: [[184, 244], [200, 284], [216, 244]] },
+  ] },
+  { name: 'butterfly', strokes: [
+    { color: '#6b5446', pts: [[200, 114], [200, 200]] },
+    { color: '#6b5446', pts: ringPts(200, 102, 10, 10, 14) },
+    { color: '#6b5446', pts: [[193, 94], [176, 70]] },
+    { color: '#6b5446', pts: [[207, 94], [224, 70]] },
+    { color: '#f27ab0', pts: ringPts(148, 130, 46, 36, 26) },
+    { color: '#f27ab0', pts: ringPts(252, 130, 46, 36, 26) },
+    { color: '#b39ae0', pts: ringPts(158, 194, 34, 28, 22) },
+    { color: '#b39ae0', pts: ringPts(242, 194, 34, 28, 22) },
+  ] },
+];
+const EASEL_PRAISE = ['Ta-da! Beautiful!', 'Wow! What a picture!', 'Box-tastic! You drew it!'];
+const EASEL_W = 400, EASEL_H = 300, EASEL_SCALE = 1.2;
+function fitEasel() { // size the paper board (and its tracing layer) to the room in the panel
+  if (!easel.open) return;
+  const fw = el.easelFrame.clientWidth, fh = el.easelFrame.clientHeight;
+  if (!fw || !fh) return;
+  const baseW = EASEL_W * EASEL_SCALE, baseH = EASEL_H * EASEL_SCALE; // native 480x360 canvas, crisp at 1:1
+  const scale = Math.min(1, (fw - 6) / baseW, (fh - 6) / baseH);
+  el.easelBoard.style.width = Math.round(baseW * scale) + 6 + 'px';
+  el.easelBoard.style.height = Math.round(baseH * scale) + 6 + 'px';
+}
+const easel = { open: false, pic: null, strokes: [], madeAny: false, drawing: false, pointer: null, last: null, crayonColor: '#a08a70', crayonMute: false };
+const easelArtCtx = el.easelCanvas.getContext('2d');
+const easelCrayonCtx = el.easelCrayon.getContext('2d');
+function easelResample(pts, step) { // evenly spaced points along a path, about `step` apart
+  const dense = [];
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+    const d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 2));
+    for (let k = 0; k < n; k++) dense.push([ax + (bx - ax) * k / n, ay + (by - ay) * k / n]);
+  }
+  dense.push(pts[pts.length - 1].slice());
+  const out = [dense[0]];
+  let since = 0;
+  for (let i = 1; i < dense.length; i++) {
+    since += Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]);
+    if (since >= step) { out.push(dense[i]); since = 0; }
+  }
+  const last = pts[pts.length - 1];
+  if (Math.hypot(last[0] - out[out.length - 1][0], last[1] - out[out.length - 1][1]) > step * 0.45) out.push([last[0], last[1]]);
+  return out;
+}
+function renderEaselArt() {
+  const c = easelArtCtx;
+  c.setTransform(EASEL_SCALE, 0, 0, EASEL_SCALE, 0, 0);
+  c.fillStyle = '#fffdf7'; c.fillRect(0, 0, EASEL_W, EASEL_H);
+  easel.strokes.forEach(s => {
+    if (s.done) {
+      c.strokeStyle = s.color; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath();
+      s.samples.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]));
+      c.stroke();
+      return;
+    }
+    s.samples.forEach((p, i) => {
+      if (s.hits[i]) { // dot already covered: a soft little mark
+        c.fillStyle = 'rgba(200,170,130,.6)'; c.beginPath(); c.arc(p[0], p[1], 1.5, 0, Math.PI * 2); c.fill();
+        return;
+      }
+      c.fillStyle = 'rgba(255,214,120,.42)'; c.beginPath(); c.arc(p[0], p[1], 4.8, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#f2c14e'; c.beginPath(); c.arc(p[0], p[1], 2.7, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.arc(p[0] - .8, p[1] - .8, .9, 0, Math.PI * 2); c.fill();
+    });
+  });
+}
+function easelCrayonClear() {
+  easelCrayonCtx.setTransform(1, 0, 0, 1, 0, 0);
+  easelCrayonCtx.clearRect(0, 0, el.easelCrayon.width, el.easelCrayon.height);
+}
+function easelCrayonSegment(a, b) {
+  const c = easelCrayonCtx;
+  c.setTransform(EASEL_SCALE, 0, 0, EASEL_SCALE, 0, 0);
+  c.globalAlpha = .5; c.strokeStyle = easel.crayonColor; c.lineWidth = 13; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+  c.globalAlpha = 1;
+}
+function easelPoint(ev) {
+  const r = el.easelCrayon.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) * EASEL_W / r.width, y: (ev.clientY - r.top) * EASEL_H / r.height };
+}
+function easelTrace(p, prev) {
+  if (!easel.open || !easel.strokes.length) return;
+  const R = state.level === 1 ? 30 : 20; // sideways tolerance around each dot
+  let nearest = null, nearD = Infinity, finished = null;
+  easel.strokes.forEach(s => {
+    if (s.done) return;
+    const hit = i => { if (!s.hits[i]) { s.hits[i] = true; s.hitCount++; } };
+    if (!prev) {
+      // Touching down counts only the nearest dot, not every dot within reach of the finger.
+      let best = -1, bestD = R;
+      for (let i = 0; i < s.samples.length; i++) {
+        const q = s.samples[i], d = Math.hypot(q[0] - p.x, q[1] - p.y);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best >= 0) hit(best);
+    } else {
+      // Dragging counts dots beside the stretch the finger has actually passed. The dot radius
+      // gives sideways tolerance, but dots ahead of the finger are not counted for free.
+      const dx = p.x - prev.x, dy = p.y - prev.y, l2 = dx * dx + dy * dy;
+      if (l2 > 0) for (let i = 0; i < s.samples.length; i++) {
+        const q = s.samples[i];
+        const t = ((q[0] - prev.x) * dx + (q[1] - prev.y) * dy) / l2;
+        if (t < -1e-6 || t > 1 + 1e-6) continue;
+        const tc = Math.max(0, Math.min(1, t));
+        if (Math.hypot(q[0] - (prev.x + dx * tc), q[1] - (prev.y + dy * tc)) < R) hit(i);
+      }
+    }
+    for (let i = 0; i < s.samples.length; i++) {
+      const q = s.samples[i], d = Math.hypot(q[0] - p.x, q[1] - p.y);
+      if (d < nearD) { nearD = d; nearest = s; }
+    }
+    if (s.hitCount >= s.samples.length * 0.92) { s.done = true; finished = s; }
+  });
+  easel.crayonColor = nearest && nearD < 90 ? nearest.color : '#a08a70';
+  if (!finished) return;
+  pop();
+  easelCrayonClear();
+  easel.crayonMute = true; // no stray crayon trail over the finished line while the finger keeps moving
+  renderEaselArt();
+  if (easel.strokes.every(s => s.done)) easelComplete();
+  else el.easelMsg.textContent = `${easel.strokes.filter(s => s.done).length} of ${easel.strokes.length} lines drawn!`;
+}
+function easelComplete() {
+  chime();
+  easel.madeAny = true;
+  el.easelDone.classList.add('ready');
+  el.easelMsg.textContent = `You drew a ${easel.pic.name}! Tap Done ⭐`;
+  const fr = el.easelFrame.getBoundingClientRect(), cr = el.easelCanvas.getBoundingClientRect();
+  for (let i = 0; i < 7; i++) {
+    const sp = document.createElement('span');
+    sp.className = 'easel-spark';
+    sp.textContent = pick(['✨', '⭐', '🌟', '💫']);
+    sp.style.left = (cr.left - fr.left + Math.random() * cr.width) + 'px';
+    sp.style.top = (cr.top - fr.top + Math.random() * cr.height) + 'px';
+    el.easelFrame.appendChild(sp);
+    setTimeout(() => sp.remove(), 1000);
+  }
+  speak(pick(EASEL_PRAISE), 'boxpup');
+}
+function easelPickPicture() {
+  easel.madeAny = false;
+  const pool = state.level === 1 ? EASEL_PICTURES_EASY : EASEL_PICTURES_HARD;
+  let pic;
+  do { pic = pick(pool); } while (pool.length > 1 && easel.pic && pic.name === easel.pic.name);
+  easel.pic = pic;
+  easel.strokes = pic.strokes.map(st => {
+    const samples = easelResample(st.pts, 10);
+    return { color: st.color, samples, hits: new Array(samples.length).fill(false), hitCount: 0, done: false };
+  });
+  easelCrayonClear();
+  easel.crayonMute = false;
+  renderEaselArt();
+  el.easelMsg.textContent = 'Trace the sparkly dots!';
+}
+const easelNameLine = () => `Now let us draw a ${easel.pic.name}!`;
+function openEasel() {
+  easel.open = true; easel.madeAny = false; easel.drawing = false; easel.pointer = null; easel.crayonMute = false;
+  el.easel.classList.remove('hidden');
+  el.easelDone.classList.remove('ready');
+  fitEasel();
+  dirStack.length = 0;
+  easelPickPicture();
+  speakParts([{ text: STORY.easelHello.text, gapAfter: .34 }, { text: easelNameLine() }], 'boxpup');
+}
+function closeEasel() {
+  easel.open = false; easel.drawing = false; easel.pointer = null; easel.crayonMute = false;
+  el.easel.classList.add('hidden');
+}
+function finishEasel() {
+  if (!easel.open) return;
+  const made = easel.madeAny;
+  closeEasel();
+  if (!made) return;
+  if (!drawnToday) { drawnToday = true; state.stars++; save(); updateHud(); chime(); }
+  showDialog([STORY.easelDone], () => { if (!state.celebrated && npcs.every(n => n.helped)) celebrate(); });
+}
+el.easelCrayon.addEventListener('pointerdown', ev => {
+  if (!easel.open || easel.pointer !== null) return;
+  ev.preventDefault();
+  easel.pointer = ev.pointerId;
+  try { el.easelCrayon.setPointerCapture(ev.pointerId); } catch (e) {}
+  easel.drawing = true; easel.crayonMute = false;
+  easel.last = easelPoint(ev);
+  brushStroke();
+  easelTrace(easel.last);
+});
+el.easelCrayon.addEventListener('pointermove', ev => {
+  if (!easel.drawing || ev.pointerId !== easel.pointer) return;
+  ev.preventDefault();
+  const p = easelPoint(ev);
+  if (Math.hypot(p.x - easel.last.x, p.y - easel.last.y) < 1.5) return;
+  if (!easel.crayonMute) easelCrayonSegment(easel.last, p);
+  easelTrace(p, easel.last);
+  easel.last = p;
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.easelCrayon.addEventListener(t, ev => {
+  if (ev.pointerId === easel.pointer) { easel.pointer = null; easel.drawing = false; easel.crayonMute = false; }
+}));
+el.easelNew.addEventListener('click', () => {
+  if (!easel.open) return;
+  easelPickPicture();
+  el.easelDone.classList.remove('ready');
+  speak(easelNameLine(), 'boxpup');
+});
+el.easelDone.addEventListener('click', finishEasel);
+
 el.paintDone.addEventListener('click', finishPaint);
 el.bakeDone.addEventListener('click', finishBake);
 el.cupcakeDone.addEventListener('click', finishCupcake);
@@ -3476,9 +3816,9 @@ noFocus(el.btnStart, startGame);
 
 function newDay() {
   hearts = []; fade = null; tapMarker = null;
-  paintedToday = false; bakedToday = false; cupcakedToday = false; swimHinted = false;
+  paintedToday = false; bakedToday = false; cupcakedToday = false; drawnToday = false; swimHinted = false;
   state.cupcake = null; save();
-  closePaint(); closeBake(); closeCupcake(); closeLooks();
+  closePaint(); closeBake(); closeCupcake(); closeEasel(); closeLooks();
   Object.values(WORLDS).forEach(w => { w.celebrated = false; });
   gardenNpcs.concat(houseNpcs, doghouseNpcs).forEach(n => { n.helped = false; n.met = false; n.x = n.home[0]; n.y = n.home[1]; n.dir = n.homeDir; });
   setWorld('garden');
@@ -3572,13 +3912,14 @@ function keyDir(e) {
   return null;
 }
 const isAction = e => e.key === ' ' || e.key === 'Enter' || e.code === 'Numpad0' || e.code === 'Numpad5' || e.code === 'NumpadEnter';
-const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open || cupcake.open;
+const busy = () => !started || !!dialog || !!puzzle || !!fade || lk.open || paint.open || bake.open || cupcake.open || easel.open;
 
 function pressAction() {
   if (lk.open) { closeLooks(); return; }
   if (paint.open) { finishPaint(); return; }
   if (bake.open) { finishBake(); return; }
   if (cupcake.open) { finishCupcake(); return; }
+  if (easel.open) { finishEasel(); return; }
   if (!started) { startGame(); return; }
   if (puzzle) { if (puzzle.locked) finishPuzzle(); else choose(puzzle.sel); return; }
   if (dialog) { advanceDialog(); return; }
@@ -3591,6 +3932,7 @@ function useEntity(e) {
   else if (e.kind === 'paint') openPaint();
   else if (e.kind === 'bake') openBake();
   else if (e.kind === 'cupcake') openCupcake();
+  else if (e.kind === 'easel') openEasel();
   else readSign(e);
 }
 function interact() {
@@ -3604,6 +3946,7 @@ window.addEventListener('keydown', e => {
   if (paint.open) { if (e.key === 'Escape') { e.preventDefault(); closePaint(); } return; }
   if (bake.open) { if (e.key === 'Escape') { e.preventDefault(); closeBake(); } return; }
   if (cupcake.open) { if (e.key === 'Escape') { e.preventDefault(); closeCupcake(); } return; }
+  if (easel.open) { if (e.key === 'Escape') { e.preventDefault(); closeEasel(); } return; }
   if (d || isAction(e)) e.preventDefault();
   if (puzzle && !puzzle.locked) {
     if (d === 'left' || d === 'up') { moveSel(-1); return; }
@@ -3725,6 +4068,7 @@ function fitGame() {
   wrap.style.width = Math.round(w) + 'px';
   wrap.style.setProperty('--u', (Math.round(w) / 100).toFixed(2) + 'px');
   wrap.style.height = Math.round(w / ratio) + 'px';
+  if (easel.open) fitEasel();
 }
 function scheduleFit() { requestAnimationFrame(fitGame); }
 
@@ -3986,6 +4330,8 @@ function fixedLines() {
   });
   out.push(['puggie', PUGGIE_PATTERN_QUESTION]);
   PUGGIE_PATTERN_SUCCESS.forEach(t => out.push(['puggie', t]));
+  EASEL_PICTURES_EASY.concat(EASEL_PICTURES_HARD).forEach(p => out.push(['boxpup', `Now let us draw a ${p.name}!`]));
+  EASEL_PRAISE.forEach(t => out.push(['boxpup', t]));
   return out;
 }
 window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitSay, CLIPS, lk, WORLDS, setWorld,
@@ -3993,6 +4339,9 @@ window.__game = { fixedLines, state, player, LOOK, openLooks, closeLooks, splitS
   get worldName() { return worldName; }, get dialog() { return dialog; }, get puzzle() { return puzzle; }, get fade() { return fade; }, pressAction,
   get followers() { return followers; }, get paint() { return paint; }, get bake() { return bake; },
   get cupcake() { return cupcake; }, get cupcakedToday() { return cupcakedToday; },
+  get easel() { return easel; }, get drawnToday() { return drawnToday; },
+  openEasel, closeEasel, finishEasel, easelTrace, easelPickPicture,
+  EASEL_PICTURES_EASY, EASEL_PICTURES_HARD, EASEL_PRAISE,
   CUPCAKE_INGREDIENTS, CUPCAKE_FROSTS, CUPCAKE_TOPS,
   get dance() { return dance; }, toggleDance, tapWalkTo, get tapPath() { return tapPath; }, get tapPending() { return tapPending; }, fitGame, enableTouch,
   get isTouch() { return isTouch; }, get tapMarker() { return tapMarker; },

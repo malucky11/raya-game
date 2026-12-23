@@ -658,6 +658,71 @@
   "text": "Try again.",
   "voice": "boxpup"
  },
+ "boxpup-054": {
+  "text": "Let us draw together! Trace the sparkly dots, and the picture appears!",
+  "voice": "boxpup"
+ },
+ "boxpup-055": {
+  "text": "Now let us draw a sun!",
+  "voice": "boxpup"
+ },
+ "boxpup-056": {
+  "text": "Now let us draw a house!",
+  "voice": "boxpup"
+ },
+ "boxpup-057": {
+  "text": "Now let us draw a flower!",
+  "voice": "boxpup"
+ },
+ "boxpup-058": {
+  "text": "Now let us draw a balloon!",
+  "voice": "boxpup"
+ },
+ "boxpup-059": {
+  "text": "Now let us draw a fish!",
+  "voice": "boxpup"
+ },
+ "boxpup-060": {
+  "text": "Now let us draw a tree!",
+  "voice": "boxpup"
+ },
+ "boxpup-061": {
+  "text": "Now let us draw a cat!",
+  "voice": "boxpup"
+ },
+ "boxpup-062": {
+  "text": "Now let us draw a boat!",
+  "voice": "boxpup"
+ },
+ "boxpup-063": {
+  "text": "Now let us draw a kite!",
+  "voice": "boxpup"
+ },
+ "boxpup-064": {
+  "text": "Now let us draw a rocket!",
+  "voice": "boxpup"
+ },
+ "boxpup-065": {
+  "text": "Now let us draw a butterfly!",
+  "voice": "boxpup"
+ },
+ "boxpup-066": {
+  "text": "Ta-da! Beautiful!",
+  "voice": "boxpup"
+ },
+ "boxpup-067": {
+  "text": "Wow! What a picture!",
+  "voice": "boxpup"
+ },
+ "boxpup-068": {
+  "text": "Box-tastic! You drew it!",
+  "voice": "boxpup"
+ },
+ "boxpup-069": {
+  "text": "You are an artist, Raya! ⭐",
+  "tts": "You are an artist, Rye-uh! ⭐",
+  "voice": "boxpup"
+ },
  "cakey-001": {
   "text": "Almost!",
   "voice": "cakey"
@@ -1453,6 +1518,10 @@
  },
  "doozie-035": {
   "text": "Puggie has a pattern game!",
+  "voice": "doozie"
+ },
+ "doozie-036": {
+  "text": "The craft corner has a magic easel!",
   "voice": "doozie"
  },
  "dreampup-001": {

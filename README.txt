@@ -1,15 +1,15 @@
 Raya's Garden Day: voices kit for ElevenLabs
 =============================================
 
-This folder makes all 1,303 spoken lines of the game (the garden, the
+This folder makes all 1,320 spoken lines of the game (the garden, the
 dollhouse and Doozie's Doghouse) with ElevenLabs, using your own account. It needs only Python 3, with nothing to install. Your API key stays in
 your terminal; the script never saves it anywhere.
 
-1,303 lines come to about 24,600 characters. If you already made earlier
+1,320 lines come to about 25,000 characters. If you already made earlier
 lines, "all" makes only the new ones (Doozie's Doghouse: Doozie, Puggie Paws,
-CreamPup, BoxPup and DreamPup, with the cupcake baking game and the rhyming
-game), and "python3 make_voices.py count" shows exactly what is left. The free
-plan gives 10,000 credits a month. If credits run out, the script stops, keeps
+CreamPup, BoxPup and DreamPup, with the cupcake baking game, the draw-along
+easel and the rhyming game), and "python3 make_voices.py count" shows exactly
+what is left. The free plan gives 10,000 credits a month. If credits run out, the script stops, keeps
 everything it made, and carries on next time.
 
 Steps
@@ -127,6 +127,10 @@ her name sounds the same as in the rest of the game.
 Visit Puggie Paws for Patterns, BoxPup for Shapes, CreamPup for More or
 Less (and cupcakes in the kitchen) and DreamPup in the starry Sweet Dream
 Zone for Rhyming. Patterns shows picture patterns: easy is an alternating
-AB pattern, and harder adds AAB, ABB, ABC, AABB and ABAC patterns. Talk to
-all five friends to start the Pawty. Every puzzle friend asks two questions
-before Raya goes back to exploring.
+AB pattern, and harder adds AAB, ABB, ABC, AABB and ABAC patterns. BoxPup
+also keeps a magic draw-along easel in the craft corner: trace the sparkly
+dots and the picture appears. Easy pictures have a few simple lines and a
+wide tracing path; harder pictures have more lines and need a tidier
+finger. Finish a picture to earn a star, once a day. Talk to all five
+friends to start the Pawty. Every puzzle friend asks two questions before
+Raya goes back to exploring.
